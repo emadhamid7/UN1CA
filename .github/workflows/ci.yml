@@ -134,14 +134,19 @@ jobs:
         run: ./scripts/extract_fw.sh
 
       - name: Build ROM
-        run: ./scripts/make_rom.sh -i
+        run: ./scripts/make_rom.sh -z
 
-      - name: Upload images to GoFile
+      - name: Upload ROM zip to GoFile
         run: |
-          cd out/images
-          zip -r -1 "${{ matrix.target }}-images.zip" "${{ matrix.target }}"
+          ZIP="$(find out -maxdepth 1 -name "UN1CA_*.zip" ! -name "*target_files*" | head -n 1)"
+          if [ -z "$ZIP" ]; then
+            echo "Flashable zip not found in out/"
+            ls -la out
+            exit 1
+          fi
+          ls -lh "$ZIP"
           for i in 1 2 3; do
-            RESPONSE="$(curl -sS -F "file=@${{ matrix.target }}-images.zip" https://upload.gofile.io/uploadfile)" && break
+            RESPONSE="$(curl -sS -F "file=@$ZIP" https://upload.gofile.io/uploadfile)" && break
             sleep 10
           done
           echo "$RESPONSE"

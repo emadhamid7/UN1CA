@@ -9,9 +9,6 @@ FORCE=false
 BUILD_ROM=false
 BUILD_TARGET_FILES=true
 BUILD_FLASHABLE_ZIP=false
-BUILD_RAW_IMAGES=false
-RAW_STOCK_SIZE=false
-DOWNLOAD_KERNEL=false
 
 START_TIME="$(date +%s)"
 
@@ -59,14 +56,6 @@ PREPARE_SCRIPT()
         elif [[ "$1" == "--no-target-files" ]] || [[ "$1" == "-x" ]]; then
             BUILD_TARGET_FILES=false
             BUILD_FLASHABLE_ZIP=false
-        elif [[ "$1" == "--build-images" ]] || [[ "$1" == "-i" ]]; then
-            BUILD_RAW_IMAGES=true
-            BUILD_TARGET_FILES=false
-            BUILD_FLASHABLE_ZIP=false
-        elif [[ "$1" == "--stock-size" ]]; then
-            RAW_STOCK_SIZE=true
-        elif [[ "$1" == "--download-kernel" ]] || [[ "$1" == "-k" ]]; then
-            DOWNLOAD_KERNEL=true
         elif [[ "$1" == "--build-rom-zip" ]] || [[ "$1" == "-z" ]]; then
             BUILD_TARGET_FILES=true
             BUILD_FLASHABLE_ZIP=true
@@ -106,9 +95,6 @@ PRINT_USAGE()
     echo " -f, --force : Force ROM build" >&2
     echo " -x, --no-target-files : Do not build target-files zip" >&2
     echo " -z, --build-rom-zip : Build flashable zip" >&2
-    echo " -i, --build-images : Build raw ext4 images (system/vendor/product/odm/optics/prism) in out/images/<device>" >&2
-    echo "     --stock-size : With -i, pad images to the stock partition size" >&2
-    echo " -k, --download-kernel : With -i, download the kernel release for the device first" >&2
 }
 # ]
 
@@ -201,19 +187,6 @@ if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
         "$SRC_DIR/scripts/build_flashable_zip.sh" "$OUT_DIR/$ZIP_FILE_NAME" || exit 1
         LOG_STEP_OUT
     fi
-fi
-
-if $BUILD_RAW_IMAGES; then
-    if $DOWNLOAD_KERNEL; then
-        LOG_STEP_IN true "Downloading kernel"
-        "$SRC_DIR/scripts/download_kernel.sh" || exit 1
-        LOG_STEP_OUT
-    fi
-    LOG_STEP_IN true "Creating raw ext4 images"
-    RAW_ARGS=()
-    $RAW_STOCK_SIZE && RAW_ARGS+=("--stock-size")
-    "$SRC_DIR/scripts/internal/create_raw_images.sh" "$OUT_DIR/images/$TARGET_CODENAME" "${RAW_ARGS[@]}" || exit 1
-    LOG_STEP_OUT
 fi
 
 exit 0
