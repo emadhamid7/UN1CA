@@ -1,11 +1,7 @@
-name: CI
+name: Build UNICA ROM
 
 on:
   workflow_dispatch:
-  pull_request:
-  push:
-    branches:
-      - '9820'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

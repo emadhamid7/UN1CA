@@ -151,8 +151,6 @@ SYSTEM_DEBLOAT+="
 system/priv-app/YourPhone_P1_5
 "
 
-ADD_TO_WORK_DIR "gta9pxxx" "system" "system/priv-app/YourPhone_Stub/YourPhone_Stub.apk" 0 0 644 "u:object_r:system_file:s0"
-
 # Live Transcribe
 SYSTEM_DEBLOAT+="
 system/app/LiveTranscribe
@@ -201,8 +199,11 @@ system/etc/default-permissions/default-permissions-com.sec.android.mimage.avatar
 system/etc/permissions/privapp-permissions-com.samsung.android.aremojieditor.xml
 system/etc/permissions/privapp-permissions-com.sec.android.mimage.avatarstickers.xml
 system/etc/permissions/signature-permissions-com.sec.android.mimage.avatarstickers.xml
+system/app/ARCore
+system/priv-app/AREmoji
 system/priv-app/AREmojiEditor
 system/priv-app/AvatarEmojiSticker
+system/priv-app/StickerFaceARAvatar
 "
 
 # Samsung Calendar
@@ -224,13 +225,6 @@ system/app/MinusOnePage
 SYSTEM_DEBLOAT+="
 system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
 system/priv-app/OfflineLanguageModel_stub
-"
-
-# Samsung Messages
-SYSTEM_DEBLOAT+="
-system/etc/default-permissions/default-permissions-com.samsung.android.messaging.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.messaging.xml
-system/priv-app/SamsungMessages
 "
 
 # Samsung Pass
@@ -332,7 +326,58 @@ system/app/VoiceAccess
 system/etc/sysconfig/feature-a11y-preload-voacc.xml
 "
 
-# YouTube
+# Bixby
+SYSTEM_DEBLOAT+="
+system/app/BixbyWakeup
+system/app/VisionIntelligence3.7
+system/priv-app/Bixby
+system/priv-app/BixbyInterpreter
+system/priv-app/BixbyVisionFramework3.5
+system/etc/sysconfig/bixbyagent.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.bixby.agent.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.bixby.wakeup.xml
+system/etc/permissions/signature-permissions-com.samsung.android.bixby.agent.xml
+system/etc/preferred-apps/com.samsung.android.bixby.agent.xml
+"
+
+# Product extra debloat
 PRODUCT_DEBLOAT+="
 app/YouTube
+priv-app/AiWallpaper
+priv-app/CarrierWifi
+priv-app/FamilyLinkParentalControls
+priv-app/GoogleOneTimeInitializer
+priv-app/Messages
+priv-app/Turbo
+"
+
+# System extra debloat
+SYSTEM_DEBLOAT+="
+system/app/CarrierDefaultApp
+system/app/ccinfo
+system/app/ChromeCustomizations
+system/app/Fast
+system/app/GearManagerStub
+system/app/GooglePrintRecommendationService
+system/app/KidsHome_Installer
+system/app/PrivateAccessTokens
+system/app/ParentalCare
+system/app/Rampart
+system/app/SafetyInformation
+system/app/SilentLog
+system/app/SimAppDialog
+system/app/SmartTethering
+system/app/WifiGuider
+system/priv-app/BudsUniteManager
+system/priv-app/DigitalWellbeing
+system/priv-app/EnhancedAttestationAgent
+system/priv-app/ImsLogger
+system/priv-app/NetworkDiagnostic
+system/priv-app/OdaService
+system/priv-app/OMCAgent5
+system/priv-app/SamsungBilling
+system/priv-app/SamsungPositioning
+system/priv-app/SecAppSeparation
+system/priv-app/SKMSAgent
+system/priv-app/SPPPushClient
 "
