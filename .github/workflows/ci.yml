@@ -134,7 +134,7 @@ jobs:
         run: ./scripts/extract_fw.sh
 
       - name: Build ROM
-        run: ./scripts/make_rom.sh -i -k
+        run: ./scripts/make_rom.sh -i
 
       - name: Upload images to GoFile
         run: |
