@@ -63,6 +63,7 @@
 /dev/block/bootdevice/by-name/keyrefuge   /keyrefuge      ext4        defaults                  recoveryonly
 
 #Auto-generated code by FOTA Portal
+/dev/block/bootdevice/by-name/dtb    /dtb    emmc    defaults    recoveryonly
 /dev/block/bootdevice/by-name/dtbo        /dtbo           emmc        defaults                  recoveryonly
 /dev/block/bootdevice/by-name/vbmeta_samsung	/vbmeta_samsung	emmc	default	recoveryonly
 /dev/block/bootdevice/by-name/vbmeta_system    /vbmeta_system    emmc    default    recoveryonly

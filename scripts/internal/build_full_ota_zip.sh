@@ -236,6 +236,13 @@ if [ ! -d "$SRC_DIR/target/$TARGET_CODENAME" ]; then
     exit 1
 fi
 
+# Include Prism and Optics in full ROM builds for Exynos 9820 devices.
+case "$TARGET_CODENAME" in
+    beyond0lte|beyond1lte|beyond2lte|beyondx)
+        PARTITIONS_LIST+=" prism optics"
+        ;;
+esac
+
 TARGET_USE_DYNAMIC_PARTITIONS="$(grep "^use_dynamic_partitions" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
 if $TARGET_USE_DYNAMIC_PARTITIONS; then
