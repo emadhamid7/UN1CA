@@ -556,6 +556,15 @@ IS_VALID_PARTITION_NAME()
         [[ "$PARTITION" == "odm_dlkm" ]] || [[ "$PARTITION" == "system_dlkm" ]]
 }
 
+# IS_VALID_RAW_PARTITION_NAME <partition>
+# Same as IS_VALID_PARTITION_NAME, but also accepts the non-AOSP Samsung "optics" and "prism"
+# partitions, which are only handled when building raw ext4 images (make_rom --build-images).
+IS_VALID_RAW_PARTITION_NAME()
+{
+    local PARTITION="$1"
+    IS_VALID_PARTITION_NAME "$PARTITION" || [[ "$PARTITION" == "optics" ]] || [[ "$PARTITION" == "prism" ]]
+}
+
 # READ_BYTES_AT <file> <offset> <bytes>
 # Reads the desired amount of bytes from the supplied file.
 READ_BYTES_AT()

@@ -14,6 +14,7 @@ LATEST_FIRMWARE=""
 DOWNLOADED_FIRMWARE=""
 BL_TAR=""
 AP_TAR=""
+CSC_TAR=""
 
 TMP_DIR="$(mktemp -d)"
 
@@ -93,6 +94,17 @@ EXTRACT_OS_PARTITIONS()
             UNSPARSE_IMAGE "$FW_DIR/${MODEL}_${CSC}/$f" || exit 1
             STORE_OS_PARTITION_METADATA "$FW_DIR/${MODEL}_${CSC}/$f"
         done
+
+        # Non-dynamic Samsung devices (e.g. Exynos 9820) ship optics/prism as separate partitions inside the CSC tar
+        if [ "$CSC_TAR" ]; then
+            for f in optics.img prism.img; do
+                EXTRACT_FILE_FROM_TAR "$CSC_TAR" "$f" || exit 1
+                [ -f "$FW_DIR/${MODEL}_${CSC}/$f" ] || continue
+                UNSPARSE_IMAGE "$FW_DIR/${MODEL}_${CSC}/$f" || exit 1
+                STORE_OS_PARTITION_METADATA "$FW_DIR/${MODEL}_${CSC}/$f"
+                FILES+=" $f"
+            done
+        fi
     fi
 
     local PARTITION
@@ -394,6 +406,9 @@ for i in "${FIRMWARES[@]}"; do
 
     BL_TAR="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "BL_$(cut -d "/" -f 1 -s <<< "$DOWNLOADED_FIRMWARE")*.md5" | sort -r | head -n 1)"
     AP_TAR="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "AP_$(cut -d "/" -f 1 -s <<< "$DOWNLOADED_FIRMWARE")*.md5" | sort -r | head -n 1)"
+
+    # CSC_ (not HOME_CSC_) holds optics/prism on non-dynamic devices, it is optional
+    CSC_TAR="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "CSC_*.md5" | sort -r | head -n 1)"
 
     if [ ! "$BL_TAR" ]; then
         LOG "\033[0;31m! No BL tar found\033[0m"
