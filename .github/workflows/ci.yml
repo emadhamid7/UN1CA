@@ -85,8 +85,11 @@ jobs:
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
             attr ccache clang ffmpeg libbrotli-dev libbz2-dev \
             libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-            libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp
-          sudo modprobe erofs f2fs
+            libzstd-dev lld protobuf-compiler webp
+          sudo apt install -yq "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe erofs || true
+          sudo modprobe f2fs || true
+          grep -E "erofs|f2fs" /proc/filesystems
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo -n "${{ secrets.PLATFORM_KEY_PK8 }}" | base64 --decode > security/unica_platform.pk8
@@ -131,4 +134,17 @@ jobs:
         run: ./scripts/extract_fw.sh
 
       - name: Build ROM
-        run: ./scripts/make_rom.sh
+        run: ./scripts/make_rom.sh -i -k
+
+      - name: Upload images to GoFile
+        run: |
+          cd out/images
+          zip -r -1 "${{ matrix.target }}-images.zip" "${{ matrix.target }}"
+          for i in 1 2 3; do
+            RESPONSE="$(curl -sS -F "file=@${{ matrix.target }}-images.zip" https://upload.gofile.io/uploadfile)" && break
+            sleep 10
+          done
+          echo "$RESPONSE"
+          LINK="$(jq -r '.data.downloadPage' <<< "$RESPONSE")"
+          echo "Download: $LINK"
+          echo "### ${{ matrix.target }}: $LINK" >> "$GITHUB_STEP_SUMMARY"
