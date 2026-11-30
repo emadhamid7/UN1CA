@@ -82,3 +82,39 @@ SET_PROP "product" "bluetooth.profile.pbap.server.enabled" "true"
 SET_PROP "product" "bluetooth.profile.sap.server.enabled" "true"
 SET_PROP "product" "bluetooth.profile.ccp.server.enabled" "false"
 SET_PROP "product" "bluetooth.profile.vcp.controller.enabled" "false"
+
+LOG "- Setting key code 703 to VOICE_ASSIST"
+sed -i "s/WINK/VOICE_ASSIST/g" "$WORK_DIR/system/system/usr/keylayout/Generic_internal.kl"
+
+# Fix Edge lighting corner radius
+SET_PROP "system" "ro.factory.model" "$(GET_PROP "vendor" "ro.product.vendor.model")"
+
+FW_PATH="$FW_DIR/$(cut -d "/" -f 1 <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 <<< "$TARGET_FIRMWARE")"
+
+HAS_HRM=false
+for f in "$FW_PATH/system/system/priv-app/HealthServicePAR" \
+         "$FW_PATH/system/priv-app/HealthServicePAR" \
+         "$FW_PATH/system/system/etc/permissions/android.hardware.sensor.heartrate.xml" \
+         "$FW_PATH/system/etc/permissions/android.hardware.sensor.heartrate.xml"; do
+    [ -e "$f" ] && HAS_HRM=true
+done
+
+if $HAS_HRM; then
+    LOG_STEP_IN "- Adding stock HRM blobs"
+    BLOBS_LIST="
+    system/priv-app/HealthServicePAR
+    system/etc/permissions/privapp-permissions-com.sec.android.service.health.xml
+    system/etc/permissions/android.hardware.sensor.heartrate.xml
+    system/etc/permissions/com.sec.feature.spo2.xml
+    system/lib64/libhr.so
+    "
+    for blob in $BLOBS_LIST
+    do
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "$blob"
+    done
+    LOG_STEP_OUT
+else
+    LOG "- HRM is not supported on $TARGET_CODENAME. Skipping."
+fi
+
+unset FW_PATH HAS_HRM
