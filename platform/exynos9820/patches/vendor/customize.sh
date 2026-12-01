@@ -1,18 +1,5 @@
 LOG_STEP_IN "- Updating Vendor HALs"
 BLOBS_LIST="
-lib/android.hardware.audio.common@5.0-util.so
-lib/hw/android.hardware.audio.effect@5.0-impl.so
-lib/hw/android.hardware.audio@5.0-impl.so
-lib64/android.hardware.audio.common@5.0-util.so
-lib64/hw/android.hardware.audio.effect@5.0-impl.so
-lib64/hw/android.hardware.audio@5.0-impl.so
-"
-for blob in $BLOBS_LIST
-do
-    DELETE_FROM_WORK_DIR "vendor" "$blob"
-done
-
-BLOBS_LIST="
 bin/hw/vendor.samsung.hardware.vibrator@2.2-service
 bin/hw/vendor.samsung.hardware.sysinput@1.2-service
 bin/hw/vendor.samsung.hardware.snap@1.2-service
@@ -63,4 +50,4 @@ LOG "- Fixing SNAP AIDL SELinux rule"
 sed -i "s/(allow snap_hidl hal_snap_service (service_manager (find)))/(allow snap_hidl hal_snap_service (service_manager (add find)))/g" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
 
 LOG "- Fixing JSQZ node permission"
-echo "/dev/jsqz                 0660   mediacodec     camera" >> "$WORK_DIR/vendor/ueventd.rc"
+echo "/dev/jsqz                 0660   mediacodec     camera" >> $WORK_DIR/vendor/ueventd.rc
