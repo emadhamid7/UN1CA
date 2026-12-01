@@ -1,4 +1,4 @@
-name: Build UNICA ROM
+name: Build UN1CA
 
 on:
   workflow_dispatch:
