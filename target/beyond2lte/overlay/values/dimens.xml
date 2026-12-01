@@ -17,6 +17,6 @@
     <dimen name="rounded_corner_radius_top">32.0dip</dimen>
     <dimen name="status_bar_camera_side_padding">2.1166382mm</dimen>
     <dimen name="status_bar_camera_top_margin">1.7638855mm</dimen>
-    <dimen name="status_bar_height_portrait">6.701935mm</dimen>
+    <dimen name="status_bar_height_portrait">6.911194mm</dimen>
     <dimen name="status_bar_indicator_corner_padding">4.0921936mm</dimen>
 </resources>
