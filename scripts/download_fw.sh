@@ -119,6 +119,16 @@ for i in "${FIRMWARES[@]}"; do
         exit 1
     fi
 
+    # HACK: source firmware comes from Google Drive instead of FUS, until the
+    # patches are regenerated for the newest build. Target is untouched.
+    # Overrides from env: SOURCE_FW_DRIVE_URL, PIN_SOURCE_FW="PDA/CSC/MODEM"
+    DRIVE_SRC=false
+    if [[ "$i" == "$SOURCE_FIRMWARE" ]]; then
+        DRIVE_SRC=true
+        SOURCE_FW_DRIVE_URL="${SOURCE_FW_DRIVE_URL:-https://drive.google.com/file/d/1SX7US-Yw1M5QkILfKnC0X7N23En2cAem/view?usp=drivesdk}"
+        LATEST_FIRMWARE="${PIN_SOURCE_FW:-S901BXXSOGZH3/S901BOXMOGZH3/S901BXXSOGZH3}"
+    fi
+
     LOG_STEP_IN "- Processing $MODEL firmware with $CSC CSC"
     LOG "- Downloaded firmware: $(cat "$ODIN_DIR/${MODEL}_${CSC}/.downloaded" 2> /dev/null)"
     LOG "- Extracted firmware: $(cat "$FW_DIR/${MODEL}_${CSC}/.extracted" 2> /dev/null)"
@@ -151,11 +161,19 @@ for i in "${FIRMWARES[@]}"; do
     LOG "- Downloading firmware..."
     [ -f "$ODIN_DIR/${MODEL}_${CSC}/.downloaded" ] && rm -rf "$ODIN_DIR/${MODEL}_${CSC}"
     mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
+    if $DRIVE_SRC; then
+        command -v gdown > /dev/null || pip install -q gdown || exit 1
+        gdown --fuzzy "$SOURCE_FW_DRIVE_URL" -O "$ODIN_DIR/${MODEL}_${CSC}/" || {
+            LOG "\033[0;31m! Download failed\033[0m"
+            exit 1
+        }
+    else
     # Anan's samloader stores its logs in the current working directory, let's move into OUT_DIR just for this time
     (
     cd "$OUT_DIR" || exit 1
     samloader -m "$MODEL" -r "$CSC" -i "$IMEI" -s "$SERIAL_NO" download -O "$ODIN_DIR/${MODEL}_${CSC}" 1> /dev/null || exit 1
     )
+    fi
 
     ZIP_FILE="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "*.zip" | sort -r | head -n 1)"
     if [ ! "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
