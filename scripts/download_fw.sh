@@ -113,15 +113,18 @@ PREPARE_SCRIPT "$@"
 for i in "${FIRMWARES[@]}"; do
     PARSE_FIRMWARE_STRING "$i" || exit 1
 
-    # TEMPORARY: Pin the Galaxy S22 source firmware instead of using latest.
-    if [[ "$i" == "$SOURCE_FIRMWARE" ]]; then
-        LATEST_FIRMWARE="S901BXXSOGZH3/S901BOXMOGZH3/S901BXXSOGZH3"
-    else
-        LATEST_FIRMWARE="$(GET_LATEST_FIRMWARE "$MODEL" "$CSC")"
-    fi
+    LATEST_FIRMWARE="$(GET_LATEST_FIRMWARE "$MODEL" "$CSC")"
     if [ ! "$LATEST_FIRMWARE" ]; then
         LOGE "Latest available firmware could not be fetched"
         exit 1
+    fi
+
+    # HACK: pin SM-S901B to an older build until the patches are regenerated
+    # Override from env: PIN_S901B_FW="PDA/CSC/MODEM"
+    FORCE_VER=""
+    if [[ "$MODEL" == "SM-S901B" ]]; then
+        FORCE_VER="${PIN_S901B_FW:-S901BXXSOGZH3/S901BOXMOGZH3/S901BXXSOGZH3}"
+        LATEST_FIRMWARE="$FORCE_VER"
     fi
 
     LOG_STEP_IN "- Processing $MODEL firmware with $CSC CSC"
@@ -159,7 +162,7 @@ for i in "${FIRMWARES[@]}"; do
     # Anan's samloader stores its logs in the current working directory, let's move into OUT_DIR just for this time
     (
     cd "$OUT_DIR" || exit 1
-    samloader -m "$MODEL" -r "$CSC" -i "$IMEI" -s "$SERIAL_NO" download -v "$LATEST_FIRMWARE" -O "$ODIN_DIR/${MODEL}_${CSC}" 1> /dev/null || exit 1
+    samloader -m "$MODEL" -r "$CSC" -i "$IMEI" -s "$SERIAL_NO" download ${FORCE_VER:+-v "$FORCE_VER"} -O "$ODIN_DIR/${MODEL}_${CSC}" 1> /dev/null || exit 1
     )
 
     ZIP_FILE="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "*.zip" | sort -r | head -n 1)"
