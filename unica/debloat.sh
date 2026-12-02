@@ -52,6 +52,7 @@ system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
 system/priv-app/EsimKeyString
+system/priv-app/EsimClient
 system/priv-app/EuiccService
 "
 
@@ -347,6 +348,7 @@ priv-app/AiWallpaper
 priv-app/CarrierWifi
 priv-app/FamilyLinkParentalControls
 priv-app/GoogleOneTimeInitializer
+priv-app/GoogleRestore
 priv-app/Messages
 priv-app/Turbo
 "
