@@ -27,3 +27,12 @@ system/etc/sysconfig/preinstalled-packages-com.samsung.android.hwresourceshare.s
 system/etc/ksmbd.conf
 system/priv-app/StorageShare
 "
+
+# Live effect debloat
+SYSTEM_DEBLOAT+="
+system/etc/permissions/privapp-permissions-com.samsung.android.liveeffectservice.xml
+system/priv-app/LiveEffectService
+"
+
+SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SAIV_SUPPORT_3DPHOTO" --delete
+    
