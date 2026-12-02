@@ -163,7 +163,7 @@ for i in "${FIRMWARES[@]}"; do
     mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
     if $DRIVE_SRC; then
         command -v gdown > /dev/null || pip install -q gdown || exit 1
-        gdown --fuzzy "$SOURCE_FW_DRIVE_URL" -O "$ODIN_DIR/${MODEL}_${CSC}/" || {
+        gdown "$SOURCE_FW_DRIVE_URL" -O "$ODIN_DIR/${MODEL}_${CSC}/" || {
             LOG "\033[0;31m! Download failed\033[0m"
             exit 1
         }
