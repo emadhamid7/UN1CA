@@ -138,6 +138,8 @@ jobs:
         run: ./scripts/extract_fw.sh
 
       - name: Build ROM
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./scripts/make_rom.sh -z
 
       - name: Upload ROM zip to GoFile

@@ -7,8 +7,13 @@ if [[ -z "$TARGET_CODENAME" ]]; then
     ABORT "TARGET_CODENAME is not defined"
 fi
 
-# Fetch latest release
-RELEASE_JSON="$(curl -fsSL "$KERNEL_API_URL")" || \
+# Fetch latest release (authenticated when GITHUB_TOKEN is set, to avoid API rate limits)
+CURL_AUTH=()
+if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    CURL_AUTH=(-H "Authorization: Bearer $GITHUB_TOKEN")
+fi
+
+RELEASE_JSON="$(curl -fsSL "${CURL_AUTH[@]}" "$KERNEL_API_URL")" || \
     ABORT "Unable to retrieve latest kernel release"
 
 LATEST_TAG="$(jq -r '.tag_name // empty' <<< "$RELEASE_JSON")"
@@ -88,5 +93,5 @@ LOG "- Kernel successfully installed"
 
 LOG_STEP_OUT
 
-unset KERNEL_API_URL RELEASE_JSON LATEST_TAG
+unset KERNEL_API_URL RELEASE_JSON LATEST_TAG CURL_AUTH
 unset KERNEL_ASSET KERNEL_ARCHIVE KERNEL_URL
