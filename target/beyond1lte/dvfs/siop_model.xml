@@ -59,11 +59,11 @@
 
     <overheatcontrol>
         <complex>
-            <LTB formula="AP*BAT*LRP" temp="650.450.550" />
-            <SS  formula="AP*BAT*PA*LRP" temp="660.470.620.550" />
-            <GDM formula="AP*BAT*LRP" temp="590.440.530" delta="10"/>
-            <GDMLTB formula="AP*BAT*LRP" temp="610.480.550"/>
-            <DEX formula="AP*BAT" temp="670.430" />
+            <LTB formula="AP*BAT*LRP" temp="660.460.550" />
+            <SS  formula="AP*BAT*PA*LRP" temp="650.470.650.550" />
+            <GDM formula="AP*BAT*LRP" temp="580.460.530" delta="10"/>
+            <GDMLTB formula="AP*BAT*LRP" temp="610.490.550"/>
+            <DEX formula="AP*BAT" temp="670.440" />
         </complex>
     </overheatcontrol>
 
@@ -85,7 +85,7 @@
         </levels>
         <releaseSTS temp="450" />
         <sensors>
-            <LTB_SENSOR type="(PALM*LIGHT*FLICKER)+(POSITION*LIGHT*FLICKER)" />
+            <LTB_SENSOR type="(PALM*LIGHT*RPROXY)+(POSITION*LIGHT*RPROXY)" />
         </sensors>
     </modelsettings>
 
@@ -111,6 +111,10 @@
         <component name="WIFI" tempType="AP">
             <limiter name="WifiTput" temp="580" gap="20" value="-1:50:30:10" />
             <limiter name="SmartBonding" temp="610" value="-1:1" />
+        </component>
+
+        <component name="CAM" tempType="AP">
+            <limiter name="DualRecording" temp="560" value="-1:1" />
         </component>
 
         <component name="AP+DISPLAY" tempType="AP" >
@@ -231,15 +235,15 @@
         </scenario>
 
         <scenario name="HeadMountedTheater" tempType="AP">
-            <limiter name="CPUFreqMax" temp="550:715:720" value="-1:289250:30468" />
-            <limiter name="GPUFreqMax" temp="550:715:720" value="-1:260000:200000" />
-            <limiter name="HmtLevel" temp="550:715:720" value="-1:1:2" />
+            <limiter name="CPUFreqMax" temp="550:705:710" value="-1:289250:30468" />
+            <limiter name="GPUFreqMax" temp="550:705:710" value="-1:260000:200000" />
+            <limiter name="HmtLevel" temp="550:705:710" value="-1:1:2" />
         </scenario>
 
         <scenario name="HeadMountedTheater_2" tempType="AP">
-            <limiter name="CPUFreqMax" temp="550:710:720" value="-1:289250:30468" />
-            <limiter name="GPUFreqMax" temp="550:710:720" value="-1:260000:200000" />
-            <limiter name="HmtLevel" temp="550:710:720" value="-1:1:2" />
+            <limiter name="CPUFreqMax" temp="550:700:710" value="-1:289250:30468" />
+            <limiter name="GPUFreqMax" temp="550:700:710" value="-1:260000:200000" />
+            <limiter name="HmtLevel" temp="550:700:710" value="-1:1:2" />
         </scenario>
 
         <scenario name="OverheatComplexControlForLowTemp" tempType="AP" priority="2" >
