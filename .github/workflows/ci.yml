@@ -118,6 +118,14 @@ jobs:
       - name: Build dependencies
         run: ./scripts/build_dependencies.sh
 
+      - name: Setup rclone
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+
       - name: Download stock firmwares
         uses: nick-fields/retry@v4
         with:

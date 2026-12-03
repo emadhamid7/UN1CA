@@ -121,7 +121,7 @@ for i in "${FIRMWARES[@]}"; do
 
     # HACK: source firmware comes from Google Drive instead of FUS, until the
     # patches are regenerated for the newest build. Target is untouched.
-    # Overrides from env: SOURCE_FW_DRIVE_URL, PIN_SOURCE_FW="PDA/CSC/MODEM"
+    # Overrides from env: SOURCE_FW_DRIVE_URL, RCLONE_REMOTE, PIN_SOURCE_FW="PDA/CSC/MODEM"
     DRIVE_SRC=false
     if [[ "$i" == "$SOURCE_FIRMWARE" ]]; then
         DRIVE_SRC=true
@@ -162,8 +162,9 @@ for i in "${FIRMWARES[@]}"; do
     [ -f "$ODIN_DIR/${MODEL}_${CSC}/.downloaded" ] && rm -rf "$ODIN_DIR/${MODEL}_${CSC}"
     mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
     if $DRIVE_SRC; then
-        command -v gdown > /dev/null || pip install -q gdown || exit 1
-        gdown "$SOURCE_FW_DRIVE_URL" -O "$ODIN_DIR/${MODEL}_${CSC}/" || {
+        SOURCE_FW_DRIVE_ID="$(sed -E 's#.*/d/([^/?]+).*#\1#' <<< "$SOURCE_FW_DRIVE_URL")"
+        mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
+        rclone backend copyid "${RCLONE_REMOTE:-mydrive}:" "$SOURCE_FW_DRIVE_ID" "$ODIN_DIR/${MODEL}_${CSC}/" || {
             LOG "\033[0;31m! Download failed\033[0m"
             exit 1
         }
