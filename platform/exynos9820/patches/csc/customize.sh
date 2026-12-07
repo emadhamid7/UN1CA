@@ -11,6 +11,7 @@ LOG_STEP_IN "- Building optics/prism images"
 
 # build_fs_image.sh only accepts OS partition names, a throwaway copy skips that check
 CSC_BUILD_FS="$CSC_STAGE/build_fs_image.sh"
+# shellcheck disable=SC2016
 sed 's/! IS_VALID_PARTITION_NAME "\$PARTITION"/false/' "$SRC_DIR/scripts/build_fs_image.sh" > "$CSC_BUILD_FS"
 if grep -q '! IS_VALID_PARTITION_NAME' "$CSC_BUILD_FS"; then
     ABORT "build_fs_image.sh changed upstream, update the sed in csc_partitions/customize.sh"
