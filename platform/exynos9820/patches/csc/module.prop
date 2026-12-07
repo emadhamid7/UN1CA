@@ -1,0 +1,4 @@
+id=csc
+name=CSC partitions support
+author=Emad
+description=Builds optics/prism imgs from the source firmware CSC.

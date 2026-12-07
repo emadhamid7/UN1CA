@@ -68,9 +68,13 @@ if [[ ! -f "$TMP_DIR/kernel.zip" ]]; then
 fi
 
 # Extract and replace boot, dtb and dtbo images
+# The kernel zip ships files/dtb.img, UN1CA calls the same image dt.img
 for i in "boot" "dtb" "dtbo"; do
 
-    LOG "- Replacing $i.img"
+    OUT="$i"
+    [[ "$i" == "dtb" ]] && OUT="dt"
+
+    LOG "- Replacing $OUT.img"
 
     EVAL "unzip -o \"$TMP_DIR/kernel.zip\" \"files/$i.img\" -d \"$TMP_DIR\""
 
@@ -78,11 +82,11 @@ for i in "boot" "dtb" "dtbo"; do
         ABORT "Missing $i.img in kernel archive"
     fi
 
-    if [[ -f "$WORK_DIR/kernel/$i.img" ]]; then
-        EVAL "rm -f \"$WORK_DIR/kernel/$i.img\""
+    if [[ -f "$WORK_DIR/kernel/$OUT.img" ]]; then
+        EVAL "rm -f \"$WORK_DIR/kernel/$OUT.img\""
     fi
 
-    EVAL "mv \"$TMP_DIR/files/$i.img\" \"$WORK_DIR/kernel/$i.img\""
+    EVAL "mv \"$TMP_DIR/files/$i.img\" \"$WORK_DIR/kernel/$OUT.img\""
 
 done
 
@@ -94,4 +98,4 @@ LOG "- Kernel successfully installed"
 LOG_STEP_OUT
 
 unset KERNEL_API_URL RELEASE_JSON LATEST_TAG CURL_AUTH
-unset KERNEL_ASSET KERNEL_ARCHIVE KERNEL_URL
+unset KERNEL_ASSET KERNEL_ARCHIVE KERNEL_URL OUT
