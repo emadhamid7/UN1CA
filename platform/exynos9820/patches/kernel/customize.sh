@@ -1,4 +1,4 @@
-KERNEL_API_URL="https://api.github.com/repos/emadhamid7/exynos9820-kernel/releases/latest"
+KERNEL_API_URL="https://api.github.com/repos/emadhamid7/Devandroid_kernel/releases/latest"
 
 LOG_STEP_IN "- Downloading latest Exynos9820 kernel"
 
@@ -67,8 +67,8 @@ if [[ ! -f "$TMP_DIR/kernel.zip" ]]; then
     ABORT "Kernel download failed"
 fi
 
-# Extract and replace boot and dtbo images
-for i in "boot" "dtbo"; do
+# Extract and replace boot, dtb and dtbo images
+for i in "boot" "dtb" "dtbo"; do
 
     LOG "- Replacing $i.img"
 

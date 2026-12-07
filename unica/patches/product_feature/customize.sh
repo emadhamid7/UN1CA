@@ -1207,15 +1207,5 @@ elif $SOURCE_WLAN_SUPPORT_WIFI_TO_CELLULAR && ! $TARGET_WLAN_SUPPORT_WIFI_TO_CEL
         "false"
 fi
 
-# Exynos 9820 devices - Right cutout support
-if [[ "$TARGET_CODENAME" == "beyond0lte" ]] || \
-   [[ "$TARGET_CODENAME" == "beyond1lte" ]] || \
-   [[ "$TARGET_CODENAME" == "beyond2lte" ]] || \
-   [[ "$TARGET_CODENAME" == "beyondx" ]]; then
-
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-        "$MODPATH/cutout/SystemUI.apk/0001-Add-back-right-cutout-support.patch"
-fi
-
 unset TARGET_FIRMWARE_PATH
 unset -f GET_FINGERPRINT_SENSOR_TYPE LOG_MISSING_PATCHES
