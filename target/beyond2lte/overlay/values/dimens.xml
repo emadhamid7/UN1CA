@@ -12,10 +12,10 @@
     <dimen name="cover_clear_view_rounded_corner">33.0dip</dimen>
     <dimen name="cover_clear_view_top">1.0dip</dimen>
     <dimen name="physical_power_button_center_screen_location_y">1140.0px</dimen>
-    <dimen name="rounded_corner_radius_bottom">34.0dip</dimen>
-    <dimen name="rounded_corner_radius_top">34.0dip</dimen>
-    <dimen name="status_bar_camera_side_padding">34.0px</dimen>
-    <dimen name="status_bar_camera_top_margin">32.0px</dimen>
+    <dimen name="rounded_corner_radius_bottom">32.0dip</dimen>
+    <dimen name="rounded_corner_radius_top">32.0dip</dimen>
+    <dimen name="status_bar_camera_side_padding">2.1011963mm</dimen>
+    <dimen name="status_bar_camera_top_margin">1.9776001mm</dimen>
     <dimen name="status_bar_height_portrait">6.911194mm</dimen>
-    <dimen name="status_bar_indicator_corner_padding">75.0px</dimen>
+    <dimen name="status_bar_indicator_corner_padding">4.63501mm</dimen>
 </resources>
