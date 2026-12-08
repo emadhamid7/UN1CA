@@ -1,0 +1,7 @@
+ui_print("Cleaning partitions...");
+ifelse(is_mounted("/optics"), unmount("/optics"));
+ifelse(is_mounted("/prism"), unmount("/prism"));
+ifelse(is_mounted("/odm"), unmount("/odm"));
+format("ext4", "EMMC", "/dev/block/by-name/optics", "0", "/optics");
+format("ext4", "EMMC", "/dev/block/by-name/prism", "0", "/prism");
+format("ext4", "EMMC", "/dev/block/by-name/odm", "0", "/odm");
