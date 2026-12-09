@@ -29,6 +29,8 @@ fi
 
 # Hotword enrollment
 LOG_STEP_IN "- Replacing OK Google Hotword Enrollment blobs"
+DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentOKGoogleEx4CORTEXM55"
+DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentXGoogleEx4CORTEXM55"
 mkdir -p "$WORK_DIR/product/priv-app/HotwordEnrollmentOKGoogleExCORTEXM4"
 mkdir -p "$WORK_DIR/product/priv-app/HotwordEnrollmentXGoogleExCORTEXM4"
 cp -a --preserve=all "$FW_PATH/system/system/priv-app/HotwordEnrollmentOKGoogleExCORTEXM4/HotwordEnrollmentOKGoogleExCORTEXM4.apk" "$WORK_DIR/product/priv-app/HotwordEnrollmentOKGoogleExCORTEXM4/HotwordEnrollmentOKGoogleExCORTEXM4.apk"
@@ -43,8 +45,8 @@ unset FW_PATH HAS_HRM
 
 # Game driver
 LOG_STEP_IN "- Replacing GameDriver"
-DELETE_FROM_WORK_DIR "system" "priv-app/DevGPUDriver-EX2200"
-DELETE_FROM_WORK_DIR "system" "priv-app/GameDriver-EX2200"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/DevGPUDriver-EX2200"
+DELETE_FROM_WORK_DIR "system" "system/priv-app/GameDriver-EX2200"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/GameDriver-EX9820/GameDriver-EX9820.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/DevGPUDriver-EX9820/DevGPUDriver-EX9820.apk" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
