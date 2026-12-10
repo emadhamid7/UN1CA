@@ -262,7 +262,7 @@
     
     <local name="QUICK_SETTING_INDICATOR_GUIDE_LINE" value="0.098f"/>
     <local name="TOP_GUIDE_LINE" value="0.094f"/>
-    <local name="BOTTOM_GUIDE_LINE" value="0.745f"/>
+    <local name="BOTTOM_GUIDE_LINE" value="0.700f"/>
     <local name="SHUTTER_AREA_GUIDE_LINE" value="0.800f"/>
     
     <!-- camera assistant features -->
