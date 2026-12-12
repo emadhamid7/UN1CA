@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:title="@7F142617"
+    settings:hierarchicalParentFragment="com.samsung.android.settings.usefulfeature.Usefulfeature"
+    settings:topLevelPreferenceKey="top_level_advanced_features">
+    <PreferenceCategory
+        android:title="Bixby button">
+        <SecPreference
+            android:title="Single press"
+            android:key="bixby_key_short_press"
+            android:fragment="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyShortPressSettings"
+            settings:controller="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyShortPressPreferenceController"/>
+        <SecSwitchPreferenceScreen
+            android:title="Double press"
+            android:key="bixby_key_double_press"
+            android:fragment="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyDoublePressSettings"
+            settings:controller="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyDoublePressPreferenceController"/>
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="Power button">
+        <SecSwitchPreferenceScreen
+            android:title="@7F142611"
+            android:key="function_key_double_press"
+            android:fragment="com.samsung.android.settings.usefulfeature.functionkey.FunctionKeyDoublePressSettings"
+            settings:controller="com.samsung.android.settings.usefulfeature.functionkey.FunctionKeyDoublePressPreferenceController"
+            settings:keywords="@7F1414FF"/>
+        <SecSwitchPreferenceScreen
+            android:title="@7F14292E"
+            android:key="short_press_dedicated_app"
+            android:fragment="com.samsung.android.settings.activekey.DedicatedAppView"
+            settings:controller="com.samsung.android.settings.usefulfeature.functionkey.FunctionKeyShortPressDedicatedAppPreferenceController">
+            <extra
+                android:name="pressed_type"
+                android:value="sidekey"/>
+        </SecSwitchPreferenceScreen>
+    </PreferenceCategory>
+</PreferenceScreen>

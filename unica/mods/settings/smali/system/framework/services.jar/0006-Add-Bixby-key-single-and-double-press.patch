@@ -1,0 +1,790 @@
+From 7b0065bffaf27f2d632d0f5de694b1c0c6269856 Mon Sep 17 00:00:00 2001
+From: Emad Hamid
+Date: Sat, 12 Dec 2026 19:47:00 +0000
+Subject: [PATCH] Add Bixby key single/double press handling
+
+Physical Bixby key (scan code 0x2bf) is handled by the new BixbyKeyHandler
+from interceptKeyBeforeQueueing: single press, double press, no long press.
+The side key long press is always the power menu now.
+---
+ .../server/policy/BixbyKeyHandler.smali       | 720 ++++++++++++++++++
+ .../policy/KeyCustomizationInfoManager.smali  |   3 +
+ .../server/policy/PhoneWindowManager.smali    |  21 +
+ 3 files changed, 744 insertions(+)
+ create mode 100644 smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
+
+diff --git a/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
+new file mode 100644
+index 0000000..a250a3a
+--- /dev/null
++++ b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
+@@ -0,0 +1,720 @@
++# classes2.dex
++.class public final Lcom/android/server/policy/BixbyKeyHandler;
++.super Ljava/lang/Object;
++.implements Ljava/lang/Runnable;
++
++
++# static fields
++.field private static sDoublePending:Z
++
++.field private static sHandler:Landroid/os/Handler;
++
++.field private static sLongFired:Z
++
++.field private static sLongRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++.field private static sPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++.field private static sSecondTap:Z
++
++.field private static sSingleRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++
++# instance fields
++.field private final mKind:I
++
++
++# direct methods
++.method private constructor <init>(I)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput p1, p0, Lcom/android/server/policy/BixbyKeyHandler;->mKind:I
++
++    return-void
++.end method
++
++.method private static camera()V
++    .locals 3
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->ctx()Landroid/content/Context;
++
++    move-result-object v0
++
++    new-instance v1, Landroid/content/Intent;
++
++    const-string v2, "android.media.action.STILL_IMAGE_CAMERA"
++
++    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    const/high16 v2, 0x10000000
++
++    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
++
++    sget-object v2, Landroid/os/UserHandle;->CURRENT:Landroid/os/UserHandle;
++
++    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->startActivityAsUser(Landroid/content/Intent;Landroid/os/UserHandle;)V
++
++    return-void
++.end method
++
++.method private static ctx()Landroid/content/Context;
++    .locals 1
++
++    sget-object v0, Lcom/android/server/policy/BixbyKeyHandler;->sPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;
++
++    return-object v0
++.end method
++
++.method private static flashlight()V
++    .locals 2
++
++    sget-object v0, Lcom/android/server/policy/BixbyKeyHandler;->sPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManager;->mExt:Lcom/android/server/policy/PhoneWindowManagerExt;
++
++    if-eqz v0, :cond_0
++
++    const/16 v1, 0x1a
++
++    invoke-virtual {v0, v1}, Lcom/android/server/policy/PhoneWindowManagerExt;->onFlashlightKeyPressed(I)V
++
++    :cond_0
++    return-void
++.end method
++
++.method public static handle(Lcom/android/server/policy/PhoneWindowManager;Landroid/view/KeyEvent;)Z
++    .locals 6
++
++    sput-object p0, Lcom/android/server/policy/BixbyKeyHandler;->sPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    sget-object v0, Lcom/android/server/policy/BixbyKeyHandler;->sHandler:Landroid/os/Handler;
++
++    if-nez v0, :cond_ready
++
++    new-instance v0, Landroid/os/Handler;
++
++    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
++
++    sput-object v0, Lcom/android/server/policy/BixbyKeyHandler;->sHandler:Landroid/os/Handler;
++
++    new-instance v1, Lcom/android/server/policy/BixbyKeyHandler;
++
++    const/4 v2, 0x0
++
++    invoke-direct {v1, v2}, Lcom/android/server/policy/BixbyKeyHandler;-><init>(I)V
++
++    sput-object v1, Lcom/android/server/policy/BixbyKeyHandler;->sLongRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++    new-instance v1, Lcom/android/server/policy/BixbyKeyHandler;
++
++    const/4 v2, 0x1
++
++    invoke-direct {v1, v2}, Lcom/android/server/policy/BixbyKeyHandler;-><init>(I)V
++
++    sput-object v1, Lcom/android/server/policy/BixbyKeyHandler;->sSingleRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++    :cond_ready
++    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
++
++    move-result v1
++
++    if-nez v1, :cond_up
++
++    invoke-virtual {p1}, Landroid/view/KeyEvent;->getRepeatCount()I
++
++    move-result v1
++
++    if-nez v1, :cond_consume
++
++    sget-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sDoublePending:Z
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sSecondTap:Z
++
++    if-eqz v1, :cond_no_cancel
++
++    sget-object v2, Lcom/android/server/policy/BixbyKeyHandler;->sSingleRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++    invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    const/4 v1, 0x0
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sDoublePending:Z
++
++    :cond_no_cancel
++    const/4 v1, 0x0
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sLongFired:Z
++
++    sget-object v2, Lcom/android/server/policy/BixbyKeyHandler;->sLongRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++    invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
++
++    move-result v3
++
++    int-to-long v3, v3
++
++    invoke-virtual {v0, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    goto :cond_consume
++
++    :cond_up
++    sget-object v2, Lcom/android/server/policy/BixbyKeyHandler;->sLongRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++    invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    sget-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sLongFired:Z
++
++    if-eqz v1, :cond_not_long
++
++    const/4 v1, 0x0
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sLongFired:Z
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sSecondTap:Z
++
++    goto :cond_consume
++
++    :cond_not_long
++    sget-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sSecondTap:Z
++
++    if-eqz v1, :cond_first_tap
++
++    const/4 v1, 0x0
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sSecondTap:Z
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->runDouble()V
++
++    goto :cond_consume
++
++    :cond_first_tap
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->isDoubleEnabled()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_short_now
++
++    const/4 v1, 0x1
++
++    sput-boolean v1, Lcom/android/server/policy/BixbyKeyHandler;->sDoublePending:Z
++
++    sget-object v2, Lcom/android/server/policy/BixbyKeyHandler;->sSingleRunnable:Lcom/android/server/policy/BixbyKeyHandler;
++
++    invoke-static {}, Landroid/view/ViewConfiguration;->getMultiPressTimeout()I
++
++    move-result v3
++
++    int-to-long v3, v3
++
++    invoke-virtual {v0, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++
++    goto :cond_consume
++
++    :cond_short_now
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->runShort()V
++
++    :cond_consume
++    const/4 v0, 0x1
++
++    return v0
++.end method
++
++.method private static inject(I)V
++    .locals 11
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->ctx()Landroid/content/Context;
++
++    move-result-object v0
++
++    const-class v1, Landroid/hardware/input/InputManager;
++
++    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/hardware/input/InputManager;
++
++    if-eqz v0, :cond_done
++
++    const/4 v10, 0x0
++
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v3
++
++    move-wide v5, v3
++
++    new-instance v2, Landroid/view/KeyEvent;
++
++    const/4 v7, 0x0
++
++    move v8, p0
++
++    const/4 v9, 0x0
++
++    invoke-direct/range {v2 .. v9}, Landroid/view/KeyEvent;-><init>(JJIII)V
++
++    invoke-virtual {v0, v2, v10}, Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z
++
++    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
++
++    move-result-wide v5
++
++    new-instance v2, Landroid/view/KeyEvent;
++
++    const/4 v7, 0x1
++
++    invoke-direct/range {v2 .. v9}, Landroid/view/KeyEvent;-><init>(JJIII)V
++
++    invoke-virtual {v0, v2, v10}, Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z
++
++    :cond_done
++    return-void
++.end method
++
++.method private static isDoubleEnabled()Z
++    .locals 3
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->resolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "bixby_key_config_doublepress"
++
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v0
++
++    const/4 v1, 0x1
++
++    if-ne v0, v1, :cond_off
++
++    return v1
++
++    :cond_off
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method private static launchComponent(Ljava/lang/String;)V
++    .locals 4
++
++    invoke-static {p0}, Landroid/content/ComponentName;->unflattenFromString(Ljava/lang/String;)Landroid/content/ComponentName;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_done
++
++    new-instance v1, Landroid/content/Intent;
++
++    const-string v2, "android.intent.action.MAIN"
++
++    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    const-string v2, "android.intent.category.LAUNCHER"
++
++    invoke-virtual {v1, v2}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
++
++    invoke-virtual {v1, v0}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
++
++    const/high16 v2, 0x10200000
++
++    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->ctx()Landroid/content/Context;
++
++    move-result-object v2
++
++    sget-object v3, Landroid/os/UserHandle;->CURRENT:Landroid/os/UserHandle;
++
++    invoke-virtual {v2, v1, v3}, Landroid/content/Context;->startActivityAsUser(Landroid/content/Intent;Landroid/os/UserHandle;)V
++
++    :cond_done
++    return-void
++.end method
++
++.method private static quickPanel()V
++    .locals 1
++
++    sget-object v0, Lcom/android/server/policy/BixbyKeyHandler;->sPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    invoke-virtual {v0}, Lcom/android/server/policy/PhoneWindowManager;->toggleNotificationPanel()V
++
++    return-void
++.end method
++
++.method private static resolver()Landroid/content/ContentResolver;
++    .locals 1
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->ctx()Landroid/content/Context;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    return-object v0
++.end method
++
++.method private static runDouble()V
++    .locals 4
++
++    :try_start_0
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->resolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "bixby_key_config_doublepress_value"
++
++    invoke-static {v0, v1}, Landroid/provider/Settings$Global;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "bixby_key_config_doublepress_type"
++
++    const/4 v3, 0x0
++
++    invoke-static {v0, v2, v3}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v2
++
++    if-nez v1, :cond_has_value
++
++    if-nez v2, :cond_done
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->camera()V
++
++    goto :cond_done
++
++    :cond_has_value
++    const-string v3, "torch/torch"
++
++    invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_not_torch
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->flashlight()V
++
++    goto :cond_done
++
++    :cond_not_torch
++    const-string v3, "wakeBixby"
++
++    invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_not_bixby
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->wakeBixby()V
++
++    goto :cond_done
++
++    :cond_not_bixby
++    invoke-static {v1}, Lcom/android/server/policy/BixbyKeyHandler;->launchComponent(Ljava/lang/String;)V
++
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    :cond_done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "BixbyKeyHandler"
++
++    const-string v2, "double press action failed"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
++
++.method private static runLong()V
++    .locals 0
++
++    return-void
++.end method
++
++.method private static runShort()V
++    .locals 4
++
++    :try_start_0
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->resolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "bixby_key_config_shortpress_selected_item"
++
++    invoke-static {v0, v1}, Landroid/provider/Settings$Global;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
++
++    if-nez v1, :cond_have
++
++    const-string v1, "bixby_key_short_bixby"
++
++    :cond_have
++    const/16 v2, 0x10
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "bixby"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_0
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->wakeBixby()V
++
++    goto :cond_done
++
++    :cond_next_0
++
++    const-string v2, "gemini"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_1
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->showAssistant()V
++
++    goto :cond_done
++
++    :cond_next_1
++
++    const-string v2, "camera"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_2
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->camera()V
++
++    goto :cond_done
++
++    :cond_next_2
++
++    const-string v2, "flashlight"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_3
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->flashlight()V
++
++    goto :cond_done
++
++    :cond_next_3
++
++    const-string v2, "recents"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_4
++
++    const/16 v2, 0xbb
++
++    invoke-static {v2}, Lcom/android/server/policy/BixbyKeyHandler;->inject(I)V
++
++    goto :cond_done
++
++    :cond_next_4
++
++    const-string v2, "home"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_5
++
++    const/16 v2, 0x3
++
++    invoke-static {v2}, Lcom/android/server/policy/BixbyKeyHandler;->inject(I)V
++
++    goto :cond_done
++
++    :cond_next_5
++
++    const-string v2, "quickpanel"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_6
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->quickPanel()V
++
++    goto :cond_done
++
++    :cond_next_6
++
++    const-string v2, "screenshot"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_7
++
++    const/16 v2, 0x78
++
++    invoke-static {v2}, Lcom/android/server/policy/BixbyKeyHandler;->inject(I)V
++
++    goto :cond_done
++
++    :cond_next_7
++
++    const-string v2, "playpause"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_8
++
++    const/16 v2, 0x55
++
++    invoke-static {v2}, Lcom/android/server/policy/BixbyKeyHandler;->inject(I)V
++
++    goto :cond_done
++
++    :cond_next_8
++
++    const-string v2, "silent"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_next_9
++
++    const/16 v2, 0xa4
++
++    invoke-static {v2}, Lcom/android/server/policy/BixbyKeyHandler;->inject(I)V
++
++    goto :cond_done
++
++    :cond_next_9
++
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    :cond_done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "BixbyKeyHandler"
++
++    const-string v2, "short press action failed"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
++
++.method private static showAssistant()V
++    .locals 7
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->ctx()Landroid/content/Context;
++
++    move-result-object v0
++
++    new-instance v1, Lcom/android/internal/app/AssistUtils;
++
++    invoke-direct {v1, v0}, Lcom/android/internal/app/AssistUtils;-><init>(Landroid/content/Context;)V
++
++    new-instance v2, Landroid/os/Bundle;
++
++    invoke-direct {v2}, Landroid/os/Bundle;-><init>()V
++
++    const/4 v3, 0x4
++
++    const/4 v4, 0x0
++
++    const/4 v5, 0x0
++
++    const/4 v6, 0x0
++
++    invoke-virtual/range {v1 .. v6}, Lcom/android/internal/app/AssistUtils;->showSessionForActiveService(Landroid/os/Bundle;ILjava/lang/String;Lcom/android/internal/app/IVoiceInteractionSessionShowCallback;Landroid/os/IBinder;)Z
++
++    return-void
++.end method
++
++.method private static wakeBixby()V
++    .locals 3
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->ctx()Landroid/content/Context;
++
++    move-result-object v0
++
++    new-instance v1, Landroid/content/Intent;
++
++    const-string v2, "com.samsung.android.bixby.action.WAKEUP_LAUNCH_BIXBY"
++
++    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    const-string v2, "com.samsung.android.bixby.agent"
++
++    invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
++
++    sget-object v2, Landroid/os/UserHandle;->CURRENT:Landroid/os/UserHandle;
++
++    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->sendBroadcastAsUser(Landroid/content/Intent;Landroid/os/UserHandle;)V
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final run()V
++    .locals 2
++
++    iget v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mKind:I
++
++    if-nez v0, :cond_single
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->runLong()V
++
++    return-void
++
++    :cond_single
++    const/4 v0, 0x0
++
++    sput-boolean v0, Lcom/android/server/policy/BixbyKeyHandler;->sDoublePending:Z
++
++    invoke-static {}, Lcom/android/server/policy/BixbyKeyHandler;->runShort()V
++
++    return-void
++.end method
+diff --git a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali b/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
+index 54057a8..8754f12 100644
+--- a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
++++ b/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
+@@ -1337,6 +1337,9 @@
+ 
+     move-result p0
+ 
++    # Side key long press is no longer configurable: always the power menu
++    const/4 p0, 0x1
++
+     const-string/jumbo v3, "getSideKeyLongInfoFromGlobalSetting sideKeyLongPressType="
+ 
+     const-string v4, "KeyCustomizationInfoManager"
+diff --git a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
+index 947fd30..21f0358 100644
+--- a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
++++ b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
+@@ -12706,6 +12706,27 @@
+ 
+     move/from16 v3, p2
+ 
++    # Physical Bixby key (scan code 0x2bf): own short/double/long press handling
++    invoke-virtual {v2}, Landroid/view/KeyEvent;->getScanCode()I
++
++    move-result v0
++
++    const/16 v4, 0x2bf
++
++    if-ne v0, v4, :cond_bixby_key_skip
++
++    invoke-static {v1, v2}, Lcom/android/server/policy/BixbyKeyHandler;->handle(Lcom/android/server/policy/PhoneWindowManager;Landroid/view/KeyEvent;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_bixby_key_skip
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_bixby_key_skip
++
+     invoke-virtual {v2}, Landroid/view/KeyEvent;->getKeyCode()I
+ 
+     move-result v4
+-- 
+2.43.0
+
