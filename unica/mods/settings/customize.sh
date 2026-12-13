@@ -72,6 +72,19 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSettings.apk" -type f)
 
+# Bixby key: clean up the Function key screen
+# The loop above already copied the Bixby smali files and inserted the "Bixby button"
+# category into res/xml/sec_function_key_settings.xml. Here we drop the long press and
+# "How to power off your phone" rows and close the "Power button" category.
+LOG "- Cleaning up Function key screen (long press, power off tips)"
+sed -i \
+    -e '/function_key_long_press/d' \
+    -e '/tips_for_power_off/d' \
+    -e '/SecInsetCategoryPreference/d' \
+    -e '/short_press_dedicated_app/,/<\/SecSwitchPreferenceScreen>/{/<\/SecSwitchPreferenceScreen>/a\    </PreferenceCategory>' \
+    -e '}' \
+    "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/xml/sec_function_key_settings.xml"
+
 # Add UN1CA Settings SearchIndexableData registrations
 LOG "- Patching \"smali/com/android/settingslib/search/SearchIndexableResourcesMobile.smali\" in /system/system/priv-app/SecSettings.apk"
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
