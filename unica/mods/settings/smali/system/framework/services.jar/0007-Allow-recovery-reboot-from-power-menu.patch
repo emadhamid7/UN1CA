@@ -1,14 +1,14 @@
-From 8c3d2d33ce938548e8ad4a2bb666a13e10930bc5 Mon Sep 17 00:00:00 2001
+From 7b7e962e99606c6388773faf7837d340853c7cc8 Mon Sep 17 00:00:00 2001
 From: Emad Hamid <emad@example.com>
-Date: Wed, 16 Dec 2026 10:31:14 +0000
+Date: Wed, 16 Dec 2026 15:38:00 +0000
 Subject: [PATCH] Allow recovery reboot from the power menu
 
 ---
- .../statusbar/StatusBarManagerService.smali   | 34 ++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ .../statusbar/StatusBarManagerService.smali   | 35 ++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali b/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali
-index a516fb5..b56c6b4 100644
+index f989f7a..7730c55 100644
 --- a/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali
 +++ b/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali
 @@ -5455,7 +5455,7 @@
@@ -20,10 +20,10 @@ index a516fb5..b56c6b4 100644
  
      invoke-virtual {p0}, Lcom/android/server/statusbar/StatusBarManagerService;->enforceStatusBarService()V
  
-@@ -5471,6 +5471,38 @@
-     const-string/jumbo v0, "userrequested"
+@@ -5479,6 +5479,39 @@
  
-     :goto_f
+     invoke-virtual {v2, v1, v0}, Lcom/android/server/power/ShutdownCheckPoints;->recordCheckPointInternal(ILjava/lang/String;)V
+ 
 +    if-nez p1, :unica_done
 +
 +    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
@@ -56,9 +56,10 @@ index a516fb5..b56c6b4 100644
 +    invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
 +
 +    :unica_done
-     invoke-static {}, Landroid/os/Binder;->getCallingPid()I
++
+     invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
  
-     move-result v1
+     move-result-wide v1
 -- 
 2.43.0
 
