@@ -1,0 +1,201 @@
+From ac53e582e140d584d18db58bcf0b6db73e375831 Mon Sep 17 00:00:00 2001
+From: Emad Hamid <emad@example.com>
+Date: Wed, 16 Dec 2026 10:40:56 +0000
+Subject: [PATCH] Add Recovery to the power menu
+
+---
+ .../ActionViewModelFactoryDecorator.smali     | 72 ++++++++++++++
+ .../viewmodel/RecoveryActionViewModel.smali   | 98 +++++++++++++++++++
+ 2 files changed, 170 insertions(+)
+ create mode 100644 smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
+
+diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
+index b50c11d..f7bf8d4 100644
+--- a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
++++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
+@@ -44,6 +44,78 @@
+ .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
+     .registers 16
+ 
++    const-string v0, "emergency_call"
++
++    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :unica_normal
++
++    iget-object v0, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mUtilFactory:Lcom/samsung/android/globalactions/util/UtilFactory;
++
++    const-class v1, Landroid/content/Context;
++
++    invoke-interface {v0, v1}, Lcom/samsung/android/globalactions/util/UtilFactory;->get(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    const-string v2, "unica_advanced_reboot"
++
++    const/4 v3, 0x0
++
++    invoke-static {v1, v2, v3}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v1
++
++    if-eqz v1, :unica_normal
++
++    new-instance v1, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;
++
++    invoke-direct {v1, v0, p1}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;-><init>(Landroid/content/Context;Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;)V
++
++    new-instance v2, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
++
++    invoke-direct {v2}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;-><init>()V
++
++    const-string v3, "recovery"
++
++    invoke-virtual {v2, v3}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setName(Ljava/lang/String;)V
++
++    const-string v3, "Recovery"
++
++    invoke-virtual {v2, v3}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setLabel(Ljava/lang/String;)V
++
++    const-string v3, "Tap again to boot into recovery mode"
++
++    invoke-virtual {v2, v3}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setDescription(Ljava/lang/String;)V
++
++    sget-object v3, Lcom/samsung/android/globalactions/presentation/viewmodel/ViewType;->CENTER_ICON_8P_VIEW:Lcom/samsung/android/globalactions/presentation/viewmodel/ViewType;
++
++    invoke-virtual {v2, v3}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setViewType(Lcom/samsung/android/globalactions/presentation/viewmodel/ViewType;)V
++
++    iget-object v3, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mResourceFactory:Lcom/samsung/android/globalactions/presentation/view/ResourceFactory;
++
++    sget-object v4, Lcom/samsung/android/globalactions/presentation/view/ResourceType;->DRAWABLE_RESTART:Lcom/samsung/android/globalactions/presentation/view/ResourceType;
++
++    invoke-interface {v3, v4}, Lcom/samsung/android/globalactions/presentation/view/ResourceFactory;->get(Lcom/samsung/android/globalactions/presentation/view/ResourceType;)I
++
++    move-result v3
++
++    invoke-virtual {v2, v3}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setIcon(I)V
++
++    invoke-virtual {v1, v2}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->setActionInfo(Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;)V
++
++    return-object v1
++
++    :unica_normal
++
+     move-object v0, p2
+ 
+     const-string v2, "knox_custom"
+diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
+new file mode 100644
+index 0000000..351b4bb
+--- /dev/null
++++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
+@@ -0,0 +1,98 @@
++.class public Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;
++.super Ljava/lang/Object;
++
++# interfaces
++.implements Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
++
++
++# instance fields
++.field public final mContext:Landroid/content/Context;
++
++.field public final mGlobalActions:Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;
++
++.field public mInfo:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
++
++
++# direct methods
++.method public constructor <init>(Landroid/content/Context;Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;)V
++    .registers 3
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mContext:Landroid/content/Context;
++
++    iput-object p2, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mGlobalActions:Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public final getActionInfo()Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
++    .registers 1
++
++    iget-object p0, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mInfo:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
++
++    return-object p0
++.end method
++
++.method public final setActionInfo(Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;)V
++    .registers 2
++
++    iput-object p1, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mInfo:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
++
++    return-void
++.end method
++
++.method public final onPress()V
++    .registers 4
++
++    iget-object v0, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mGlobalActions:Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;
++
++    invoke-interface {v0}, Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;->isActionConfirming()Z
++
++    move-result v1
++
++    if-nez v1, :unica_reboot
++
++    invoke-interface {v0, p0}, Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;->confirmAction(Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;)V
++
++    return-void
++
++    :unica_reboot
++    iget-object v0, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "unica_reboot_recovery"
++
++    const/4 v2, 0x1
++
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
++    const-string/jumbo v0, "statusbar"
++
++    invoke-static {v0}, Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lcom/android/internal/statusbar/IStatusBarService$Stub;->asInterface(Landroid/os/IBinder;)Lcom/android/internal/statusbar/IStatusBarService;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-interface {v0, v1}, Lcom/android/internal/statusbar/IStatusBarService;->reboot(Z)V
++
++    return-void
++.end method
++
++.method public final showBeforeProvisioning()Z
++    .registers 1
++
++    const/4 p0, 0x1
++
++    return p0
++.end method
+-- 
+2.43.0
+

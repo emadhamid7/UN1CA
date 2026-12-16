@@ -1,0 +1,64 @@
+From 8c3d2d33ce938548e8ad4a2bb666a13e10930bc5 Mon Sep 17 00:00:00 2001
+From: Emad Hamid <emad@example.com>
+Date: Wed, 16 Dec 2026 10:31:14 +0000
+Subject: [PATCH] Allow recovery reboot from the power menu
+
+---
+ .../statusbar/StatusBarManagerService.smali   | 34 ++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali b/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali
+index a516fb5..b56c6b4 100644
+--- a/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali
++++ b/smali_classes2/com/android/server/statusbar/StatusBarManagerService.smali
+@@ -5455,7 +5455,7 @@
+ .end method
+ 
+ .method public final reboot(Z)V
+-    .registers 6
++    .registers 8
+ 
+     invoke-virtual {p0}, Lcom/android/server/statusbar/StatusBarManagerService;->enforceStatusBarService()V
+ 
+@@ -5471,6 +5471,38 @@
+     const-string/jumbo v0, "userrequested"
+ 
+     :goto_f
++    if-nez p1, :unica_done
++
++    invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
++
++    move-result-wide v1
++
++    iget-object v3, p0, Lcom/android/server/statusbar/StatusBarManagerService;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v3}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v3
++
++    const-string v4, "unica_reboot_recovery"
++
++    const/4 v5, 0x0
++
++    invoke-static {v3, v4, v5}, Landroid/provider/Settings$Global;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v5
++
++    if-eqz v5, :unica_restore
++
++    const/4 v5, 0x0
++
++    invoke-static {v3, v4, v5}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
++    const-string/jumbo v0, "recovery"
++
++    :unica_restore
++    invoke-static {v1, v2}, Landroid/os/Binder;->restoreCallingIdentity(J)V
++
++    :unica_done
+     invoke-static {}, Landroid/os/Binder;->getCallingPid()I
+ 
+     move-result v1
+-- 
+2.43.0
+
