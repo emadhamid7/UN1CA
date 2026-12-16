@@ -1,0 +1,42 @@
+From 92d9dc76064d424a478c070db88e85727b931ca6 Mon Sep 17 00:00:00 2001
+From: Emad Hamid <emad@local>
+Date: Wed, 16 Dec 2026 16:36:45 +0000
+Subject: [PATCH] Expose all AMOLED screen mode options
+
+---
+ .../android/settings/display/NewModePreview.smali  | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
+index 6306925..36145ae 100644
+--- a/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
++++ b/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
+@@ -1326,12 +1326,24 @@
+ 
+     iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
+ 
+-    invoke-virtual {p1, v7, v6}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
++    invoke-virtual {p1, v4, v3}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
++
++    iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
++
++    invoke-virtual {p1, v2, v11}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
++
++    iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
++
++    invoke-virtual {p1, v1, v9}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
+ 
+     iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
+ 
+     invoke-virtual {p1, v8, v10}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
+ 
++    iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
++
++    invoke-virtual {p1, v7, v6}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
++
+     goto :goto_0
+ 
+     :cond_5
+-- 
+2.43.0
+
