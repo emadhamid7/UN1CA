@@ -15,7 +15,7 @@ index b50c11d..f7bf8d4 100644
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 @@ -44,6 +44,78 @@
  .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
-     .registers 16
+     .locals 13
  
 +    const-string v0, "emergency_call"
 +
