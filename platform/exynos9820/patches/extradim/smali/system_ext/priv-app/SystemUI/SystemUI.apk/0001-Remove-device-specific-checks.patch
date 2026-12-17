@@ -1,13 +1,15 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Emad Hamid <emad@local>
-Date: Thu, 17 Dec 2026 20:00:00 +0530
-Subject: [PATCH] SystemUI: Remove device specific checks for Reduce Bright Colors
+From 78dc3772bb22b4bd30cee39389b3fe5913339464 Mon Sep 17 00:00:00 2001
+From: Ocin4ever <85343782+Ocin4ever@users.noreply.github.com>
+Date: Sat, 13 Sep 2025 12:14:12 +0200
+Subject: [PATCH] Remove device specific checks
 
+Signed-off-by: dupazlasu <dupazlasu66@gmail.com>
 ---
- .../qs/tiles/ReduceBrightColorsTile.smali | 16 ++--------------
+ .../qs/tiles/ReduceBrightColorsTile.smali        | 16 ++--------------
  1 file changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali b/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
+index 356ad569..2d9c5f0e 100644
 --- a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
 +++ b/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
 @@ -30,15 +30,7 @@
@@ -29,7 +31,7 @@ diff --git a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile
  
 @@ -455,11 +447,7 @@
  
-     move-result v2
+     move-result v0
  
 -    const-string v2, "ro.surface_flinger.protected_contents"
 -
@@ -42,3 +44,4 @@ diff --git a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile
  
 -- 
 2.51.0
+
