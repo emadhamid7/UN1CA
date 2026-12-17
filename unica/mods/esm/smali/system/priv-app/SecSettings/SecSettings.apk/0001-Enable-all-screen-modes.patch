@@ -7,10 +7,10 @@ Subject: [PATCH] Expose all AMOLED screen mode options
  .../android/settings/display/NewModePreview.smali  | 14 +++++++++++++-
  1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
+diff --git a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
 index 6306925..36145ae 100644
---- a/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
-+++ b/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
+--- a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
++++ b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
 @@ -1326,12 +1326,24 @@
  
      iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
@@ -39,4 +39,3 @@ index 6306925..36145ae 100644
      :cond_5
 -- 
 2.43.0
-
