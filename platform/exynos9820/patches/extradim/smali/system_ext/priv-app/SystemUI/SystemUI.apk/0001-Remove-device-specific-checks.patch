@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad Hamid <emad@local>
+Date: Thu, 17 Dec 2026 20:00:00 +0530
+Subject: [PATCH] SystemUI: Remove device specific checks for Reduce Bright Colors
+
+---
+ .../qs/tiles/ReduceBrightColorsTile.smali | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali b/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
+--- a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
++++ b/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
+@@ -30,15 +30,7 @@
+ 
+     sput-object v0, Lcom/android/systemui/qs/tiles/ReduceBrightColorsTile;->excludeDeviceNameSet:Ljava/util/HashSet;
+ 
+-    const-string v1, "beyond"
+-
+-    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+-
+-    const-string v1, "d1"
+-
+-    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+-
+-    const-string v1, "d2"
++    const-string v1, "no"
+ 
+     invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+ 
+@@ -455,11 +447,7 @@
+ 
+     move-result v2
+ 
+-    const-string v2, "ro.surface_flinger.protected_contents"
+-
+-    invoke-static {v2, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+-
+-    move-result v2
++    const/4 v2, 0x1
+ 
+     const/4 v3, 0x1
+ 
+-- 
+2.51.0
