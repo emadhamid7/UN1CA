@@ -1,65 +1,19 @@
-From 3787c91672ad53c4c15b34ba9283e87b82579bd6 Mon Sep 17 00:00:00 2001
+From 372255e67cf705553d67f0c7982c4126bb3d2fc1 Mon Sep 17 00:00:00 2001
 From: Emad Hamid <emad@local>
-Date: Sat, 19 Dec 2026 05:56:38 +0000
+Date: Sat, 19 Dec 2026 10:38:47 +0000
 Subject: [PATCH] Add Recovery button to the power menu in place of Emergency call
 
 ---
- .../sec_globalactions_icon_recovery.xml       |  38 ++++++
- .../ActionViewModelFactoryDecorator.smali     |  96 ++++++++++++++
+ .../ActionViewModelFactoryDecorator.smali     |  75 +++++++++++
  .../viewmodel/RecoveryActionViewModel.smali   | 118 ++++++++++++++++++
- 3 files changed, 252 insertions(+)
- create mode 100644 res/drawable/sec_globalactions_icon_recovery.xml
+ 2 files changed, 193 insertions(+)
  create mode 100644 smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
 
-diff --git a/res/drawable/sec_globalactions_icon_recovery.xml b/res/drawable/sec_globalactions_icon_recovery.xml
-new file mode 100644
-index 0000000..9b2c4d7
---- /dev/null
-+++ b/res/drawable/sec_globalactions_icon_recovery.xml
-@@ -0,0 +1,38 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<vector xmlns:android="http://schemas.android.com/apk/res/android"
-+    android:width="28dp"
-+    android:height="28dp"
-+    android:viewportWidth="24"
-+    android:viewportHeight="24">
-+    <path
-+        android:fillColor="#FF1269E8"
-+        android:pathData="M12,12 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
-+    <path
-+        android:fillColor="#00000000"
-+        android:strokeColor="#FFFFFFFF"
-+        android:strokeWidth="1.9"
-+        android:strokeLineCap="round"
-+        android:strokeLineJoin="round"
-+        android:pathData="M16.2,4.73 A8.4,8.4 0 1,1 12.0,3.6" />
-+    <path
-+        android:fillColor="#00000000"
-+        android:strokeColor="#FFFFFFFF"
-+        android:strokeWidth="1.9"
-+        android:strokeLineCap="round"
-+        android:strokeLineJoin="round"
-+        android:pathData="M9.8,1.4 L12.0,3.6 L9.8,5.8" />
-+    <path
-+        android:fillColor="#00000000"
-+        android:strokeColor="#FFFFFFFF"
-+        android:strokeWidth="1.5"
-+        android:strokeLineCap="round"
-+        android:strokeLineJoin="round"
-+        android:pathData="M15.51,11.19 L16.85,11.32 L16.85,12.68 L15.51,12.81 L15.05,13.91 L15.91,14.95 L14.95,15.91 L13.91,15.05 L12.81,15.51 L12.68,16.85 L11.32,16.85 L11.19,15.51 L10.09,15.05 L9.05,15.91 L8.09,14.95 L8.95,13.91 L8.49,12.81 L7.15,12.68 L7.15,11.32 L8.49,11.19 L8.95,10.09 L8.09,9.05 L9.05,8.09 L10.09,8.95 L11.19,8.49 L11.32,7.15 L12.68,7.15 L12.81,8.49 L13.91,8.95 L14.95,8.09 L15.91,9.05 L15.05,10.09 Z" />
-+    <path
-+        android:fillColor="#00000000"
-+        android:strokeColor="#FFFFFFFF"
-+        android:strokeWidth="1.5"
-+        android:strokeLineCap="round"
-+        android:strokeLineJoin="round"
-+        android:pathData="M10.2,12.0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
-+</vector>
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-index b76a78b..760413b 100644
+index b76a78b..8b3f048 100644
 --- a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-@@ -41,6 +41,87 @@
+@@ -41,6 +41,66 @@
  
  
  # virtual methods
@@ -110,27 +64,6 @@ index b76a78b..760413b 100644
 +
 +    invoke-virtual {v3, v4}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setIcon(I)V
 +
-+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
-+
-+    move-result-object v4
-+
-+    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-+
-+    move-result-object v5
-+
-+    const-string v6, "sec_globalactions_icon_recovery"
-+
-+    const-string v7, "drawable"
-+
-+    invoke-virtual {v4, v6, v7, v5}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-+
-+    move-result v4
-+
-+    if-eqz v4, :cond_keep_icon
-+
-+    invoke-virtual {v3, v4}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setIcon(I)V
-+
-+    :cond_keep_icon
 +    const-string v4, "Recovery"
 +
 +    invoke-virtual {v3, v4}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setLabel(Ljava/lang/String;)V
@@ -147,7 +80,7 @@ index b76a78b..760413b 100644
  .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
      .locals 13
  
-@@ -130,6 +211,21 @@
+@@ -130,6 +190,21 @@
      :goto_1
      packed-switch v4, :pswitch_data_0
  
@@ -295,3 +228,4 @@ index 0000000..0a6e3eb
 +.end method
 -- 
 2.43.0
+
