@@ -1,6 +1,6 @@
-From e5673eaf29aa4aed942ec027f0c168101a90e164 Mon Sep 17 00:00:00 2001
+From 3787c91672ad53c4c15b34ba9283e87b82579bd6 Mon Sep 17 00:00:00 2001
 From: Emad Hamid <emad@local>
-Date: Sat, 19 Dec 2026 05:46:23 +0000
+Date: Sat, 19 Dec 2026 05:56:38 +0000
 Subject: [PATCH] Add Recovery button to the power menu in place of Emergency call
 
 ---
@@ -28,10 +28,10 @@ index 0000000..69210e3
 +        android:pathData="M12,5V1L7,6l5,5V7c3.31,0 6,2.69 6,6c0,1.01 -0.25,1.97 -0.7,2.8l1.46,1.46C19.54,15.95 20,14.54 20,13c0,-4.42 -3.58,-8 -8,-8zm-6,8c0,-1.01 0.25,-1.97 0.7,-2.8L5.24,8.74C4.46,10.05 4,11.46 4,13c0,4.42 3.58,8 8,8v4l5,-5 -5,-5v4c-3.31,0 -6,-2.69 -6,-6z" />
 +</vector>
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-index 32ddf52..d605f09 100644
+index b76a78b..760413b 100644
 --- a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-@@ -468,6 +468,87 @@
+@@ -41,6 +41,87 @@
  
  
  # virtual methods
@@ -119,7 +119,7 @@ index 32ddf52..d605f09 100644
  .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
      .locals 13
  
-@@ -622,6 +703,21 @@
+@@ -130,6 +211,21 @@
      :goto_1
      packed-switch v4, :pswitch_data_0
  
@@ -138,9 +138,9 @@ index 32ddf52..d605f09 100644
 +    return-object p0
 +
 +    :cond_not_emergency_call
-     .line 66
-     .line 67
-     .line 68
+     iget-object p0, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mDecoratedFactory:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;
+ 
+     invoke-interface {p0, p1, p2}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;->createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
 new file mode 100644
 index 0000000..0a6e3eb
