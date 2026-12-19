@@ -1,0 +1,91 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad Hamid <emad@local>
+Date: Sat, 19 Dec 2026 05:00:00 +0000
+Subject: [PATCH] Allow SystemUI to reboot to recovery without REBOOT/RECOVERY permission
+
+---
+diff --git a/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali b/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
+--- a/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
++++ b/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
+@@ -34,2 +34,49 @@
+ # virtual methods
++.method private static enforceUnlessSystemUi(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
++    .registers 8
++
++    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v0
++
++    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getPackagesForUid(I)[Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_enforce
++
++    array-length v1, v0
++
++    const/4 v2, 0x0
++
++    :goto_loop
++    if-ge v2, v1, :cond_enforce
++
++    aget-object v3, v0, v2
++
++    const-string v4, "com.android.systemui"
++
++    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v3
++
++    if-eqz v3, :cond_next
++
++    return-void
++
++    :cond_next
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_loop
++
++    :cond_enforce
++    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
++
+ .method public final acquireLowPowerStandbyPorts(Landroid/os/IBinder;Ljava/util/List;)V
+@@ -3940,6 +3987,6 @@
+     const-string/jumbo v1, "android.permission.REBOOT"
+ 
+     const/4 v2, 0x0
+ 
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-static {v0, v1, v2}, Lcom/android/server/power/PowerManagerService$BinderService;->enforceUnlessSystemUi(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+ 
+@@ -3967,4 +4014,4 @@
+     const-string/jumbo v1, "android.permission.RECOVERY"
+ 
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-static {v0, v1, v2}, Lcom/android/server/power/PowerManagerService$BinderService;->enforceUnlessSystemUi(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+ 
+@@ -4012,6 +4059,6 @@
+     const-string/jumbo v1, "android.permission.REBOOT"
+ 
+     const/4 v2, 0x0
+ 
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-static {v0, v1, v2}, Lcom/android/server/power/PowerManagerService$BinderService;->enforceUnlessSystemUi(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+ 
+@@ -6819,6 +6866,6 @@
+     const-string/jumbo v1, "android.permission.REBOOT"
+ 
+     const/4 v2, 0x0
+ 
+-    invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-static {v0, v1, v2}, Lcom/android/server/power/PowerManagerService$BinderService;->enforceUnlessSystemUi(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+ 
+-- 
+2.43.0

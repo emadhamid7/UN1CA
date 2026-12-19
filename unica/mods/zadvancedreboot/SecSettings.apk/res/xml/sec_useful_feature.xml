@@ -1,3 +1,0 @@
-/<\/PreferenceScreen>/i
-    <com.samsung.android.settings.widget.SecInsetCategoryPreference android:order="3650000" />
-    <SecSwitchPreference android:title="Advanced reboot" android:summary="Show reboot to recovery in power menu" android:key="recovery_power_menu" android:order="3700000" settings:controller="com.samsung.android.settings.usefulfeature.recovery.RecoveryPowerMenuPreferenceController" />
