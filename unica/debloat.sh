@@ -341,7 +341,6 @@ system/etc/preferred-apps/com.samsung.android.bixby.agent.xml
 PRODUCT_DEBLOAT+="
 app/YouTube
 priv-app/AiWallpaper
-priv-app/CarrierWifi
 priv-app/FamilyLinkParentalControls
 priv-app/GoogleOneTimeInitializer
 priv-app/GoogleRestore
@@ -351,21 +350,14 @@ priv-app/Turbo
 
 # System extra debloat
 SYSTEM_DEBLOAT+="
-system/app/CarrierDefaultApp
-system/app/ccinfo
 system/app/ChromeCustomizations
-system/app/Fast
 system/app/GearManagerStub
-system/app/GooglePrintRecommendationService
 system/app/KidsHome_Installer
 system/app/PrivateAccessTokens
 system/app/ParentalCare
 system/app/Rampart
 system/app/SafetyInformation
 system/app/SilentLog
-system/app/SimAppDialog
-system/app/SmartTethering
-system/app/WifiGuider
 system/priv-app/BudsUniteManager
 system/priv-app/DigitalWellbeing
 system/priv-app/EnhancedAttestationAgent
