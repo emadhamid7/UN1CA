@@ -1,0 +1,2 @@
+/vendor/etc u:object_r:vendor_configs_file:s0
+/vendor/etc/fstab\.SOC u:object_r:vendor_configs_file:s0

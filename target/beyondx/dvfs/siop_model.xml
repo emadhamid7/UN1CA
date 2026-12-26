@@ -59,11 +59,11 @@
 
     <overheatcontrol>
         <complex>
-            <LTB formula="AP*BAT" temp="610.450" />
-            <SS  formula="AP*BAT*PA" temp="680.490.630" />
-            <GDM formula="AP*BAT" temp="570.440" delta="10"/>
-            <GDMLTB formula="AP*BAT" temp="590.460"/>
-            <DEX formula="AP*BAT" temp="650.450" />
+            <LTB formula="AP*BAT" temp="510.450" />
+            <SS  formula="AP*BAT*PA" temp="580.490.530" />
+            <GDM formula="AP*BAT" temp="599.440" delta="10"/>
+            <GDMLTB formula="AP*BAT" temp="620.460"/>
+            <DEX formula="AP*BAT" temp="683.450" />
         </complex>
     </overheatcontrol>
 
@@ -73,17 +73,17 @@
             <temp type="AP"   default="15" min="15" max="15" step="0" gap="120" />
         </temperatures>
         <levels>
-            <level id="-3" temp="520" />
-            <level id="-2" temp="540" />
-            <level id="-1" temp="560" />
-            <level id="0"  temp="580" />
-            <level id="1"  temp="600" />
-            <level id="2"  temp="620" />
-            <level id="3"  temp="640" />
-            <level id="4"  temp="660" />
-            <level id="5"  temp="680" />
-            <level id="6"  temp="750" />
-            <level id="7"  temp="800" />
+            <level id="-3" temp="546" />
+            <level id="-2" temp="567" />
+            <level id="-1" temp="588" />
+            <level id="0"  temp="609" />
+            <level id="1"  temp="630" />
+            <level id="2"  temp="651" />
+            <level id="3"  temp="672" />
+            <level id="4"  temp="693" />
+            <level id="5"  temp="714" />
+            <level id="6"  temp="788" />
+            <level id="7"  temp="840" />
         </levels>
         <sensors>
             <LTB_SENSOR type="(PALM*LIGHT*FLICKER)+(POSITION*LIGHT*FLICKER)" />
@@ -93,25 +93,25 @@
     <components>
 
         <component name="AP" tempType="SKIN" >
-            <limiter name="CPUFreqMax" step="0" temp="570:600" value="-1:1378000" />
-            <limiter name="GPUFreqMax" step="0" temp="570:600" value="-1:377000" />
+            <limiter name="CPUFreqMax" step="0" temp="599:630" value="-1:1456000" />
+            <limiter name="GPUFreqMax" step="0" temp="599:630" value="-1:377000" />
             <limiter name="AppInstallDelay" value="5000" />
-            <limiter name="BackgroundCpuset" temp="580" gap="20" value="-1:100:200:300" />
-            <limiter name="TABoost"      temp="620" value="-1:1" />
+            <limiter name="BackgroundCpuset" temp="609" gap="20" value="-1:100:200:300" />
+            <limiter name="TABoost"      temp="651" value="-1:1" />
         </component>
 
         <component name="DISPLAY" tempType="AP*LRP">
-            <limiter name="Brightness" temp="610.490:630.510:650.530" value="-1:201:144" />
-            <limiter name="MultiWindow" temp="670.550:690.570:720.600" value="-1:1:1" delay="0:300:0" />
+            <limiter name="Brightness" temp="641.515:662.536:683.557" value="-1:201:144" />
+            <limiter name="MultiWindow" temp="704.578:725.599:756.630" value="-1:1:1" delay="0:300:0" />
         </component>
 
         <component name="CP" tempType="LRP">
-            <limiter name="CpLowMode" temp="510:530" value="-1:1" />
+            <limiter name="CpLowMode" temp="410:430" value="-1:1" />
         </component>
 
         <component name="WIFI" tempType="AP">
-            <limiter name="WifiTput"     temp="590" value="-1:50:30:10" />
-            <limiter name="SmartBonding" temp="620" value="-1:1" />
+            <limiter name="WifiTput"     temp="620" value="-1:50:30:10" />
+            <limiter name="SmartBonding" temp="651" value="-1:1" />
         </component>
 
     </components>
@@ -123,27 +123,27 @@
         </scenario>
 
         <scenario name="Heavyuser" tempType="SKIN" priority="1" >
-            <limiter name="CPUFreqMax" cond="for_temporary" temp="650" value="-1" />
-            <limiter name="GPUFreqMax" cond="for_temporary" temp="650:700" value="-1:572000" />
+            <limiter name="CPUFreqMax" cond="for_temporary" temp="683" value="-1" />
+            <limiter name="GPUFreqMax" cond="for_temporary" temp="683:735" value="-1:572000" />
         </scenario>
 
         <scenario name="AppStore" tempType="SKIN" >
-            <limiter name="WifiTput" temp="530:550:570:610:630:650" value="-1:150:100:50:30:10" />
+            <limiter name="WifiTput" temp="557:578:599:641:662:683" value="-1:150:100:50:30:10" />
         </scenario>
 
         <scenario name="AppStart" tempType="SKIN" priority="2" >
-            <limiter name="CPUFreqMax" cond="for_temporary" temp="650:700:720" value="-1:1378000:1248000" />
-            <limiter name="GPUFreqMax" cond="for_temporary" temp="650:700"     value="-1:377000" />
+            <limiter name="CPUFreqMax" cond="for_temporary" temp="683:735:756" value="-1:1456000:1248000" />
+            <limiter name="GPUFreqMax" cond="for_temporary" temp="683:735"     value="-1:377000" />
         </scenario>
 
         <scenario name="Badge" tempType="SKIN" priority="2" >
-            <limiter name="CPUFreqMax" cond="for_temporary" temp="650:700:720" value="-1:1378000:1248000" />
-            <limiter name="GPUFreqMax" cond="for_temporary" temp="650:700"     value="-1:377000" />
+            <limiter name="CPUFreqMax" cond="for_temporary" temp="683:735:756" value="-1:1456000:1248000" />
+            <limiter name="GPUFreqMax" cond="for_temporary" temp="683:735"     value="-1:377000" />
         </scenario>
 
         <scenario name="WakeUp" tempType="SKIN" priority="2" >
-            <limiter name="CPUFreqMax" cond="for_temporary" temp="650:700:720" value="-1:1378000:1248000" />
-            <limiter name="GPUFreqMax" cond="for_temporary" temp="650:700"     value="-1:377000" />
+            <limiter name="CPUFreqMax" cond="for_temporary" temp="683:735:756" value="-1:1456000:1248000" />
+            <limiter name="GPUFreqMax" cond="for_temporary" temp="683:735"     value="-1:377000" />
         </scenario>
 
         <scenario name="LowTemp" tempType="BAT" priority="3" >
@@ -151,26 +151,26 @@
         </scenario>
 
         <scenario name="Navigation" tempType="SKIN" >
-            <limiter name="Brightness" temp="630" value="169:144" />
+            <limiter name="Brightness" temp="662" value="169:144" />
         </scenario>
 
         <scenario name="MultiWindow" tempType="LRP" priority="1">
-            <limiter name="CPUFreqMax" step="0" temp="450"     value="-1:1560000:1560000:1144000:936000" />
+            <limiter name="CPUFreqMax" step="0" temp="473"     value="-1:1664000:1664000:1144000:936000" />
         </scenario>
 
         <scenario name="Dex" tempType="SKIN*LRP" priority="1">
-            <limiter name="CPUFreqMax" step="0" temp="570.450:590.470:610.490:630.510:650.530"     value="-1:1560000:1560000:1144000:936000" />
-            <limiter name="DynamicFpsLevel"     temp="630.510:650.530"                             value="-1:30"/>
+            <limiter name="CPUFreqMax" step="0" temp="599.473:620.494:641.515:662.536:683.557"     value="-1:1664000:1664000:1144000:936000" />
+            <limiter name="DynamicFpsLevel"     temp="662.536:683.557"                             value="-1:30"/>
         </scenario>
 
         <scenario name="VtCallControl" tempType="SKIN" priority="1">
-            <limiter name="Brightness" temp="630:650" value="201:144" />
-            <limiter name="CameraFps"       temp="460" value="-1:1" />
+            <limiter name="Brightness" temp="662:683" value="201:144" />
+            <limiter name="CameraFps"       temp="483" value="-1:1" />
         </scenario>
 
         <scenario name="LiveCam" tempType="AP" priority="1">
-            <limiter name="Brightness" temp="630:650" value="201:144" />
-            <limiter name="CameraFps"       temp="460" value="-1" />
+            <limiter name="Brightness" temp="662:683" value="201:144" />
+            <limiter name="CameraFps"       temp="483" value="-1" />
         </scenario>
 
         <scenario name="SpayClockLimit" tempType="SKIN" priority="2" >
@@ -188,54 +188,54 @@
         </scenario>
 
         <scenario name="CameraRecording!Camera_recording,Camera_recordingDual" tempType="SKIN">
-            <limiter name="Brightness" temp="550:570:610:630:650" value="-1:255:255:201:144" />
+            <limiter name="Brightness" temp="578:599:641:662:683" value="-1:255:255:201:144" />
         </scenario>
 
         <scenario name="HeadMountedTheater" tempType="SKIN">
-            <limiter name="CPUFreqMax" temp="550:665:670" value="-1:289250:30468"  />
-            <limiter name="GPUFreqMax" temp="550:665:670" value="-1:260000:200000" />
-            <limiter name="HmtLevel"   temp="550:665:670" value="-1:1:2"           />
+            <limiter name="CPUFreqMax" temp="450:565:570" value="-1:289250:30468"  />
+            <limiter name="GPUFreqMax" temp="450:565:570" value="-1:260000:200000" />
+            <limiter name="HmtLevel"   temp="450:565:570" value="-1:1:2"           />
         </scenario>
 
         <scenario name="HeadMountedTheater_2" tempType="SKIN">
-            <limiter name="CPUFreqMax" temp="550:665:670" value="-1:289250:30468"  />
-            <limiter name="GPUFreqMax" temp="550:665:670" value="-1:260000:200000" />
-            <limiter name="HmtLevel"   temp="550:665:670" value="-1:1:2"           />
+            <limiter name="CPUFreqMax" temp="450:565:570" value="-1:289250:30468"  />
+            <limiter name="GPUFreqMax" temp="450:565:570" value="-1:260000:200000" />
+            <limiter name="HmtLevel"   temp="450:565:570" value="-1:1:2"           />
         </scenario>
 
         <scenario name="SmartSwitch" tempType="SKIN" >
-            <limiter name="CPUFreqMax" step="0" temp="570:600" value="2236000:1378000" />
+            <limiter name="CPUFreqMax" step="0" temp="599:630" value="2236000:1456000" />
         </scenario>
 
         <scenario name="HeavyLoadApp" tempType="SKIN" priority="1">
-            <limiter name="CPUFreqMax" temp="440" value="-1:1664000:1560000:1040000:819000" />
+            <limiter name="CPUFreqMax" temp="462" value="-1:1820000:1664000:1040000:819000" />
             <limiter name="GPUFreqMax"            value="325000" />
-            <limiter name="Brightness" temp="510:530:630:650" value="224:169:169:104" />
+            <limiter name="Brightness" temp="536:557:662:683" value="224:169:169:104" />
         </scenario>
 
         <scenario_group name="GameThermalCpuControl" tempType="SKIN" >
             <scenario id="-7"  limiter="CPUFreqMax"                             value="728000" />
-            <scenario id="-6"  limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1378000:728000" />
-            <scenario id="-5"  limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1378000:819000" />
-            <scenario id="-4"  limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1378000:936000" />
-            <scenario id="-3"  limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1378000:1040000" />
-            <scenario id="-2"  limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1378000:1144000" />
-            <scenario id="-1"  limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1378000:1248000" />
-            <scenario id="0"   limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1456000:1378000" />
-            <scenario id="1"   limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1560000:1456000" />
-            <scenario id="2"   limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1664000:1560000" />
-            <scenario id="3"   limiter="CPUFreqMax" step="0" temp="590:600:620" value="-1:1820000:1664000" />
+            <scenario id="-6"  limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1456000:728000" />
+            <scenario id="-5"  limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1456000:819000" />
+            <scenario id="-4"  limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1456000:936000" />
+            <scenario id="-3"  limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1456000:1040000" />
+            <scenario id="-2"  limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1456000:1144000" />
+            <scenario id="-1"  limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1456000:1248000" />
+            <scenario id="0"   limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1560000:1456000" />
+            <scenario id="1"   limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1664000:1560000" />
+            <scenario id="2"   limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1820000:1664000" />
+            <scenario id="3"   limiter="CPUFreqMax" step="0" temp="620:630:651" value="-1:1820000:1820000" />
             <scenario id="4"   limiter="CPUFreqMax"                             value="-1" />
-            <scenario name="BackgroundCpuset" temp="600:620:640" value="100:200:300" />
+            <scenario name="BackgroundCpuset" temp="630:651:672" value="100:200:300" />
         </scenario_group>
 
         <scenario_group name="GameThermalGpuControl" tempType="SKIN*BAT*PA" >
             <scenario id="-3" limiter="GPUFreqMax"                                         value="260000" />
-            <scenario id="-2" limiter="GPUFreqMax" step="0" temp="590.0.0:600.0.0:620.0.0" value="-1:325000:260000" />
-            <scenario id="-1" limiter="GPUFreqMax" step="0" temp="590.0.0:600.0.0:620.0.0" value="-1:377000:325000" />
-            <scenario id="0"  limiter="GPUFreqMax" step="0" temp="590.0.0:600.0.0:620.0.0" value="-1:433000:377000" />
-            <scenario id="1"  limiter="GPUFreqMax" step="0" temp="590.0.0:600.0.0:620.0.0" value="-1:572000:433000" />
-            <scenario id="2"  limiter="GPUFreqMax" step="0" temp="590.0.0:600.0.0:620.0.0" value="-1:702000:572000" />
+            <scenario id="-2" limiter="GPUFreqMax" step="0" temp="620.0.0:630.0.0:651.0.0" value="-1:325000:260000" />
+            <scenario id="-1" limiter="GPUFreqMax" step="0" temp="620.0.0:630.0.0:651.0.0" value="-1:377000:325000" />
+            <scenario id="0"  limiter="GPUFreqMax" step="0" temp="620.0.0:630.0.0:651.0.0" value="-1:433000:377000" />
+            <scenario id="1"  limiter="GPUFreqMax" step="0" temp="620.0.0:630.0.0:651.0.0" value="-1:572000:433000" />
+            <scenario id="2"  limiter="GPUFreqMax" step="0" temp="620.0.0:630.0.0:651.0.0" value="-1:702000:572000" />
             <scenario id="3"  limiter="GPUFreqMax"                                         value="-1" />
         </scenario_group>
 

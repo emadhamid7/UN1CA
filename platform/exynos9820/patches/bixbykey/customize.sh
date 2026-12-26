@@ -1,3 +1,10 @@
+if [[ "$TARGET_CODENAME" != "beyond"* ]]; then
+    LOG "- $TARGET_CODENAME does not have a Bixby key. Skipping"
+    # Also skip the patches in the smali folder, they are applied after this script
+    MODPATH=""
+    return 0
+fi
+
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
 while IFS= read -r f; do

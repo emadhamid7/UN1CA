@@ -1,0 +1,14 @@
+/vendor/bin u:object_r:vendor_file:s0
+/vendor/bin/hw u:object_r:vendor_file:s0
+/vendor/lib u:object_r:vendor_file:s0
+/vendor/lib/hw u:object_r:vendor_hal_file:s0
+/vendor/lib64 u:object_r:vendor_file:s0
+/vendor/lib64/hw u:object_r:vendor_hal_file:s0
+/vendor/bin/hw/vendor\.samsung_slsi\.hardware\.iva@1\.0-service u:object_r:hal_camera_default_exec:s0
+/vendor/lib/hw/gralloc\.exynos9825\.so u:object_r:same_process_hal_file:s0
+/vendor/lib/hw/hwcomposer\.exynos9825\.so u:object_r:vendor_file:s0
+/vendor/lib/vendor\.samsung_slsi\.hardware\.iva@1\.0\.so u:object_r:vendor_file:s0
+/vendor/lib64/hw/gralloc\.exynos9825\.so u:object_r:same_process_hal_file:s0
+/vendor/lib64/hw/hwcomposer\.exynos9825\.so u:object_r:vendor_file:s0
+/vendor/lib64/libengmode_tlc\.so u:object_r:vendor_file:s0
+/vendor/lib64/libhdr_plugin_exynos9825\.so u:object_r:vendor_file:s0

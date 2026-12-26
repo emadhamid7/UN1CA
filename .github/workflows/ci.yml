@@ -2,9 +2,27 @@ name: Build UN1CA
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Device to build'
+        type: choice
+        default: 'all'
+        options:
+          - 'all'
+          - 's10'
+          - 'note10'
+          - 'beyond0lte'
+          - 'beyond1lte'
+          - 'beyond2lte'
+          - 'beyondx'
+          - 'd1'
+          - 'd1xks'
+          - 'd2s'
+          - 'd2x'
+          - 'd2xks'
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target }}
   cancel-in-progress: true
 
 jobs:
@@ -38,8 +56,17 @@ jobs:
 
       - name: Generate CI matrix
         id: generate-matrix
+        env:
+          TARGET: ${{ inputs.target }}
         run: |
-          matrix='["beyond0lte","beyond1lte","beyond2lte","beyondx"]'
+          s10='"beyond0lte","beyond1lte","beyond2lte","beyondx"'
+          note10='"d1","d1xks","d2s","d2x","d2xks"'
+          case "$TARGET" in
+            "all") matrix="[$s10,$note10]" ;;
+            "s10") matrix="[$s10]" ;;
+            "note10") matrix="[$note10]" ;;
+            *) matrix="[\"$TARGET\"]" ;;
+          esac
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 

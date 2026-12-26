@@ -23,16 +23,25 @@ if [[ -z "$LATEST_TAG" ]]; then
 fi
 
 # Find ZIP containing the target device codename
+# Prefer whole words: "d1" is also in "beyond1lte" and "d1xks", "d2x" is also in "d2xks"
 KERNEL_ASSET="$(
     jq -r --arg device "$TARGET_CODENAME" '
         [
             .assets[]?
             | select(
-                (.name | ascii_downcase | contains($device | ascii_downcase))
-                and
                 (.name | ascii_downcase | endswith(".zip"))
             )
         ]
+        | (
+            map(select(.name | test("(^|[^a-z0-9])" + $device + "([^a-z0-9]|$)"; "i")))
+            + (
+                if ($device | startswith("beyond")) then
+                    map(select(.name | ascii_downcase | contains($device | ascii_downcase)))
+                else
+                    []
+                end
+            )
+        )
         | .[0] // empty
         | [.name, .browser_download_url]
         | @tsv

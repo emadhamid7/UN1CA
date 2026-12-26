@@ -443,6 +443,11 @@ DELETE_FROM_WORK_DIR()
     LOG "- Deleting ${FILE_PATH//$WORK_DIR/}"
     rm -rf "$FILE_PATH"
 
+    # This function is run in parallel (see unica/patches/_debloat and scripts/apktool.sh):
+    # serialize the edits below, concurrent "sed -i" calls on the same file drop each other's changes.
+    (
+    flock 9
+
     local PATTERN="${FILE//\//\\/}"
     [ "$PARTITION" != "system" ] && PATTERN="$PARTITION\/$PATTERN"
     sed -i "/^$PATTERN /d" "$WORK_DIR/configs/fs_config-$PARTITION"
@@ -464,6 +469,7 @@ DELETE_FROM_WORK_DIR()
             sed -i "/$(basename "$FILE")/d" "$f"
         done < <(grep -l "$(basename "$FILE")" "$WORK_DIR/system/system/etc/public.libraries"*.txt)
     fi
+    ) 9> "$WORK_DIR/configs/.lock"
 
     return 0
 }
@@ -479,7 +485,7 @@ DOWNLOAD_FILE()
     local OUTPUT="$2"
 
     mkdir -p "$(dirname "$OUTPUT")"
-    curl -L -# -o "$OUTPUT" "$URL"
+    curl -f -L -# --retry 3 --retry-delay 5 -o "$OUTPUT" "$URL"
     return $?
 }
 
@@ -667,12 +673,12 @@ SET_PROP()
         while IFS= read -r f; do
             if [[ "$VALUE" == "-d" ]] || [[ "$VALUE" == "--delete" ]]; then
                 LOG "- Deleting \"$PROP\" prop in ${f//$WORK_DIR/}"
-                sed -i "/^$PROP/d" "$f"
+                sed -i "/^$PROP=/d" "$f"
             else
                 LOG "- Replacing \"$PROP\" prop with \"$VALUE\" in ${f//$WORK_DIR/}"
 
                 local LINES
-                LINES="$(sed -n "/^${PROP}\b/=" "$f")"
+                LINES="$(sed -n "/^${PROP}=/=" "$f")"
                 for l in $LINES; do
                     sed -i "$l c${PROP}=${VALUE}" "$f"
                 done

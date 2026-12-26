@@ -1,4 +1,4 @@
 id=camera
 name=Camera patches
 author=Emad
-description=initiall camera test.
+description=Adds stock camera libraries and fixes shot suggestions.

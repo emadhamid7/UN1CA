@@ -24,7 +24,8 @@ do
     's{(<string\b[^>]*name="[^"]*watermark_text[^"]*"[^>]*>)[^<]*(</string>)}{$1.chr(0xA0).$2}gse' {} +
 
     # Replace watermark drawables with sub-pixel (0.1px) vector placeholders
-    find "$APKTOOL_DIR/$APP" -name "*watermark*.xml" \
+    # Only touch res/drawable*, a layout/values file replaced by a <vector> would crash the app
+    find "$APKTOOL_DIR/$APP" -path "*/res/drawable*" -name "*watermark*.xml" \
     -exec sh -c 'cat > "$1" << "EOF"
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:height="0.1px"

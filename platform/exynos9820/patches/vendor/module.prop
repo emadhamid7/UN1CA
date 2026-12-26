@@ -1,4 +1,4 @@
 id=vendor
 name=Vendor patches
-author=ExtremeXT
-description=Vendor backports for specific HALs
+author=Emad , ExtremeXT
+description=Vendor backports for the S10 and Note10 series

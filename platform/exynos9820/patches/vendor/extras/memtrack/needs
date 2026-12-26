@@ -1,0 +1,2 @@
+# Stock libraries (lib/lib64) and SELinux types this group relies on
+hal_memtrack_default_exec

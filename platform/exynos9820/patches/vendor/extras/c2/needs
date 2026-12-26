@@ -1,0 +1,13 @@
+# Stock libraries (lib/lib64) and SELinux types this group relies on
+lib64/libavservices_minijail.so
+lib64/libdeccfg.so
+lib64/libprofileparamstorage.so
+lib64/libsaped.so
+lib64/libsavsac.so
+lib64/libsavscmn.so
+lib64/libsavsvc.so
+lib64/libsnaace.so
+lib64/libsnamrnb.so
+lib64/libsnamrwb.so
+lib64/libsomxcmn.so
+mediacodec_exec

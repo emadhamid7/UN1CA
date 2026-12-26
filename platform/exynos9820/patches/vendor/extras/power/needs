@@ -1,0 +1,5 @@
+# Stock libraries (lib/lib64) and SELinux types this group relies on
+lib64/libhyper.so
+lib64/libhypervintf.so
+hal_power_default_exec
+hal_hyper_default_exec

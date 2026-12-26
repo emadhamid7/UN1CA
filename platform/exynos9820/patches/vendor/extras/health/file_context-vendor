@@ -1,0 +1,16 @@
+/vendor/bin u:object_r:vendor_file:s0
+/vendor/bin/hw u:object_r:vendor_file:s0
+/vendor/etc u:object_r:vendor_configs_file:s0
+/vendor/etc/init u:object_r:vendor_configs_file:s0
+/vendor/etc/vintf u:object_r:vendor_configs_file:s0
+/vendor/etc/vintf/manifest u:object_r:vendor_configs_file:s0
+/vendor/lib64 u:object_r:vendor_file:s0
+/vendor/bin/hw/vendor\.samsung\.hardware\.health-service u:object_r:hal_health_default_exec:s0
+/vendor/etc/init/vendor\.samsung\.hardware\.health-service\.rc u:object_r:vendor_configs_file:s0
+/vendor/etc/vintf/manifest/vendor\.samsung\.hardware\.health-service\.xml u:object_r:vendor_configs_file:s0
+/vendor/lib64/android\.hardware\.health-V1-ndk\.so u:object_r:vendor_file:s0
+/vendor/lib64/android\.hardware\.health\.storage-V1-ndk\.so u:object_r:vendor_file:s0
+/vendor/lib64/android\.hardware\.health\.storage@1\.0\.so u:object_r:vendor_file:s0
+/vendor/lib64/android\.hardware\.health@1\.0\.so u:object_r:vendor_file:s0
+/vendor/lib64/android\.hardware\.health@2\.0\.so u:object_r:vendor_file:s0
+/vendor/lib64/vendor\.samsung\.hardware\.health-V1-ndk\.so u:object_r:vendor_file:s0

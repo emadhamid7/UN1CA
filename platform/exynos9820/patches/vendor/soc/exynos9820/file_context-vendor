@@ -1,0 +1,11 @@
+/vendor/lib u:object_r:vendor_file:s0
+/vendor/lib/hw u:object_r:vendor_hal_file:s0
+/vendor/lib64 u:object_r:vendor_file:s0
+/vendor/lib64/hw u:object_r:vendor_hal_file:s0
+/vendor/lib/hw/gralloc\.exynos9820\.so u:object_r:same_process_hal_file:s0
+/vendor/lib/hw/hwcomposer\.exynos9820\.so u:object_r:vendor_file:s0
+/vendor/lib64/hw/gralloc\.exynos9820\.so u:object_r:same_process_hal_file:s0
+/vendor/lib64/hw/hwcomposer\.exynos9820\.so u:object_r:vendor_file:s0
+/vendor/lib64/libengmode_server\.so u:object_r:vendor_file:s0
+/vendor/lib64/libengmode_tlc\.so u:object_r:vendor_file:s0
+/vendor/lib64/libhdr_plugin_exynos9820\.so u:object_r:vendor_file:s0

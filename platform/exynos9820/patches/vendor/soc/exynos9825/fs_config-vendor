@@ -1,0 +1,14 @@
+vendor/bin 0 2000 0751 capabilities=0x0
+vendor/bin/hw 0 2000 0751 capabilities=0x0
+vendor/lib 0 2000 755 capabilities=0x0
+vendor/lib/hw 0 2000 755 capabilities=0x0
+vendor/lib64 0 2000 755 capabilities=0x0
+vendor/lib64/hw 0 2000 755 capabilities=0x0
+vendor/bin/hw/vendor.samsung_slsi.hardware.iva@1.0-service 0 2000 755 capabilities=0x0
+vendor/lib/hw/gralloc.exynos9825.so 0 0 644 capabilities=0x0
+vendor/lib/hw/hwcomposer.exynos9825.so 0 0 644 capabilities=0x0
+vendor/lib/vendor.samsung_slsi.hardware.iva@1.0.so 0 0 644 capabilities=0x0
+vendor/lib64/hw/gralloc.exynos9825.so 0 0 644 capabilities=0x0
+vendor/lib64/hw/hwcomposer.exynos9825.so 0 0 644 capabilities=0x0
+vendor/lib64/libengmode_tlc.so 0 0 644 capabilities=0x0
+vendor/lib64/libhdr_plugin_exynos9825.so 0 0 644 capabilities=0x0

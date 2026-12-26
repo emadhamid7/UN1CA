@@ -1,7 +1,7 @@
 # Copyright (c) 2025 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Debloat list for the Exynos 9820 platform
+# Debloat list for the Exynos 9820/9825 platform
 # - Add entries inside the specific partition containing that file (<PARTITION>_DEBLOAT+="")
 # - DO NOT add the partition name at the start of any entry (eg. "/system/dpolicy_system")
 # - DO NOT add a slash at the start of any entry (eg. "/dpolicy_system")
@@ -34,5 +34,5 @@ system/etc/permissions/privapp-permissions-com.samsung.android.liveeffectservice
 system/priv-app/LiveEffectService
 "
 
+# 3D photo is not supported
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SAIV_SUPPORT_3DPHOTO" --delete
-    

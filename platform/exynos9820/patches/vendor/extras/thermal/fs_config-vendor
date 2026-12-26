@@ -1,0 +1,15 @@
+vendor/bin 0 2000 0751 capabilities=0x0
+vendor/bin/hw 0 2000 0751 capabilities=0x0
+vendor/lib 0 2000 755 capabilities=0x0
+vendor/lib/hw 0 2000 755 capabilities=0x0
+vendor/lib64 0 2000 755 capabilities=0x0
+vendor/lib64/hw 0 2000 755 capabilities=0x0
+vendor/bin/hw/vendor.samsung.hardware.thermal@1.0-service 0 2000 755 capabilities=0x0
+vendor/lib/android.hardware.thermal@1.0.so 0 0 644 capabilities=0x0
+vendor/lib/hw/android.hardware.thermal@1.0-impl.so 0 0 644 capabilities=0x0
+vendor/lib/hw/thermal.SOC.so 0 0 644 capabilities=0x0
+vendor/lib64/android.hardware.thermal@1.0.so 0 0 644 capabilities=0x0
+vendor/lib64/android.hardware.thermal@2.0.so 0 0 644 capabilities=0x0
+vendor/lib64/hw/android.hardware.thermal@1.0-impl.so 0 0 644 capabilities=0x0
+vendor/lib64/hw/thermal.SOC.so 0 0 644 capabilities=0x0
+vendor/lib64/vendor.samsung.hardware.thermal@1.0.so 0 0 644 capabilities=0x0

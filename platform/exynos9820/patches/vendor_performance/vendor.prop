@@ -1,0 +1,13 @@
+# The ROM ships without prebuilt oat files (see unica/patches/_debloat), so everything is compiled on device.
+# Exynos 9820/9825 clusters: cpu0-3 (Cortex-A55), cpu4-5 (Cortex-A75), cpu6-7 (Exynos M4)
+# https://source.android.com/docs/core/runtime/configure
+
+# First boot/after an update: nothing else is running, use every core
+dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
+dalvik.vm.boot-dex2oat-threads=8
+# App installs: leave the M4 cores to the foreground app
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.dex2oat-threads=6
+# Idle maintenance: little cores only, less heat and battery drain
+dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
+dalvik.vm.background-dex2oat-threads=4

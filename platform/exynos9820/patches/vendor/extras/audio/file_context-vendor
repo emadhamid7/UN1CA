@@ -1,0 +1,8 @@
+/vendor/lib u:object_r:vendor_file:s0
+/vendor/lib/soundfx u:object_r:vendor_file:s0
+/vendor/lib64 u:object_r:vendor_file:s0
+/vendor/lib64/soundfx u:object_r:vendor_file:s0
+/vendor/lib/lib_SoundAlive_play_plus_ver500\.so u:object_r:vendor_file:s0
+/vendor/lib/soundfx/libswspatializer\.so u:object_r:vendor_file:s0
+/vendor/lib64/lib_SoundAlive_play_plus_ver500\.so u:object_r:vendor_file:s0
+/vendor/lib64/soundfx/libswspatializer\.so u:object_r:vendor_file:s0

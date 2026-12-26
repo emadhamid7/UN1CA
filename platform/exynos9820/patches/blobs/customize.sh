@@ -29,8 +29,9 @@ fi
 
 # Hotword enrollment
 LOG_STEP_IN "- Replacing OK Google Hotword Enrollment blobs"
-DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentOKGoogleEx4CORTEXM55"
-DELETE_FROM_WORK_DIR "product" "priv-app/HotwordEnrollmentXGoogleEx4CORTEXM55"
+while IFS= read -r f; do
+    DELETE_FROM_WORK_DIR "product" "priv-app/$(basename "$f")"
+done < <(find "$WORK_DIR/product/priv-app" -maxdepth 1 -type d -name "HotwordEnrollment*")
 mkdir -p "$WORK_DIR/product/priv-app/HotwordEnrollmentOKGoogleExCORTEXM4"
 mkdir -p "$WORK_DIR/product/priv-app/HotwordEnrollmentXGoogleExCORTEXM4"
 cp -a --preserve=all "$FW_PATH/system/system/priv-app/HotwordEnrollmentOKGoogleExCORTEXM4/HotwordEnrollmentOKGoogleExCORTEXM4.apk" "$WORK_DIR/product/priv-app/HotwordEnrollmentOKGoogleExCORTEXM4/HotwordEnrollmentOKGoogleExCORTEXM4.apk"
@@ -45,10 +46,17 @@ unset FW_PATH HAS_HRM
 
 # Game driver
 LOG_STEP_IN "- Replacing GameDriver"
-DELETE_FROM_WORK_DIR "system" "system/priv-app/DevGPUDriver-EX2200"
-DELETE_FROM_WORK_DIR "system" "system/priv-app/GameDriver-EX2200"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/GameDriver-EX9820/GameDriver-EX9820.apk" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/DevGPUDriver-EX9820/DevGPUDriver-EX9820.apk" 0 0 644 "u:object_r:system_file:s0"
+while IFS= read -r f; do
+    DELETE_FROM_WORK_DIR "system" "system/priv-app/$(basename "$f")"
+done < <(find "$WORK_DIR/system/system/priv-app" -maxdepth 1 -type d \( -name "DevGPUDriver-EX*" -o -name "GameDriver-EX*" \))
+# Note10 series use the Exynos 9825
+SOC="9820"
+[[ "$TARGET_CODENAME" == "beyond"* ]] || SOC="9825"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/GameDriver-EX$SOC/GameDriver-EX$SOC.apk" 0 0 644 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/DevGPUDriver-EX$SOC/DevGPUDriver-EX$SOC.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_PROP "product" "ro.gfx.driver.0" "com.samsung.gamedriver.ex$SOC"
+SET_PROP "product" "ro.gfx.driver.1" "com.samsung.pregpudriver.ex$SOC"
+unset SOC
 LOG_STEP_OUT
 
 # NFC case
@@ -56,7 +64,13 @@ LOG_STEP_IN "- Adding stock NFC Case features"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.sview.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.nfc_authentication_cover.xml" 0 0 644 "u:object_r:system_file:s0"
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.clearcover.xml" 0 0 644 "u:object_r:system_file:s0"
+if [[ "$TARGET_CODENAME" == "beyond"* ]]; then
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.clearcover.xml" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/LedBackCoverAppBeyond/LedBackCoverAppBeyond.apk" 0 0 644 "u:object_r:system_file:s0"
+else
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.clearsideviewcover.xml" 0 0 644 "u:object_r:system_file:s0"
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/LedBackCoverAppDavinci/LedBackCoverAppDavinci.apk" 0 0 644 "u:object_r:system_file:s0"
+fi
 
 if [[ "$TARGET_CODENAME" != "beyondx" ]]; then
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.flip.xml" 0 0 644 "u:object_r:system_file:s0"
@@ -64,7 +78,6 @@ if [[ "$TARGET_CODENAME" != "beyondx" ]]; then
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/com.sec.feature.cover.nfcledcover.xml" 0 0 644 "u:object_r:system_file:s0"
 fi
 
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/LedBackCoverAppBeyond/LedBackCoverAppBeyond.apk" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.ledbackcover.xml" 0 0 644 "u:object_r:system_file:s0"
 LOG_STEP_OUT
 

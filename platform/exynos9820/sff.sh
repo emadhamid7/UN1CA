@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# SEC Floating Feature configuration file for Exynos 9820 devices
+# SEC Floating Feature configuration file for Exynos 9820/9825 devices
 
 # Enable USB-PD Passthrough (depends on platform/exynos9820/patches/kernel)
 SEC_FLOATING_FEATURE_BATTERY_SUPPORT_PASS_THROUGH=TRUE
@@ -16,6 +16,5 @@ SEC_FLOATING_FEATURE_AUDIO_SUPPORT_TRANSITION_EFFECT=TRUE
 SEC_FLOATING_FEATURE_AUDIO_SUPPORT_VOICE_TX_FOR_INCALL_MUSIC=TRUE
 SEC_FLOATING_FEATURE_AUDIO_SUPPORT_VOLUME_MONITOR=DSP
 
-# Fix photo remaster 
+# Fix photo remaster
 SEC_FLOATING_FEATURE_SAIV_CONFIG_MIDAS=UPSCALE,LOWLIGHT,HDR,DEBLUR,DENOISE_DEBLUR,UPSCALE_DEBLUR,PHOTOPOLISH,SHADOW,REFLECTION,UWDC,FLARE
-    

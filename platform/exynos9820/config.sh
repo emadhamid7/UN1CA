@@ -1,7 +1,7 @@
 # Copyright (c) 2025 Salvo Giangreco
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Platform configuration file for Samsung Exynos 9820 devices (exynos9820)
+# Platform configuration file for Samsung Exynos 9820/9825 devices
 TARGET_BOARD_API_LEVEL=31
 TARGET_PRODUCT_SHIPPING_API_LEVEL=28
 

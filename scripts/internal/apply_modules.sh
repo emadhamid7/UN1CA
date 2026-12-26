@@ -133,8 +133,10 @@ elif [ ! -d "$1" ]; then
     exit 1
 fi
 
-while IFS= read -r f; do
+# Read the list from fd 3: modules inherit stdin, and any command reading from it
+# (eg. ffmpeg) would otherwise swallow the remaining entries, silently skipping them.
+while IFS= read -r f <&3; do
     APPLY_MODULE "$f"
-done < <(find "$1" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
+done 3< <(find "$1" -mindepth 1 -maxdepth 1 -type d | LC_ALL=C sort)
 
 exit 0

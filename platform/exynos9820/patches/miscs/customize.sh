@@ -1,9 +1,6 @@
-LOG "- Disabling encryption"
-LINE=$(sed -n "/^\/dev\/block\/by-name\/userdata/=" "$WORK_DIR/vendor/etc/fstab.exynos9820")
-sed -i "${LINE}s/,fileencryption=ice//g" "$WORK_DIR/vendor/etc/fstab.exynos9820"
-
-# ODE
-sed -i -e "/ODE/d" -e "/keydata/d" -e "/keyrefuge/d" "$WORK_DIR/vendor/etc/fstab.exynos9820"
+# Encryption, ODE and /data file system are configured in the prebuilt fstab, see
+# platform/exynos9820/patches/vendor/vendor/etc/fstab.exynos9820
+# DO NOT patch the fstab here: the "vendor" module runs after this one and replaces it.
 
 LOG_STEP_IN "- Enabling updateable APEX images"
 SET_PROP "vendor" "ro.apex.updatable" "true"
@@ -15,12 +12,6 @@ LOG_STEP_OUT
 
 LOG_STEP_IN "- Enabling FS Verity"
 SET_PROP "vendor" "ro.apk_verity.mode" "2"
-LOG_STEP_OUT
-
-LOG_STEP_IN "- Setting /data to F2FS"
-FROM="noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic"
-TO="noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678"
-sed -i -e "${LINE}s/ext4/f2fs/g" -e "${LINE}s/$FROM/$TO/g" "$WORK_DIR/vendor/etc/fstab.exynos9820"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Disabling A2DP Offload"
@@ -53,16 +44,13 @@ LOG_STEP_OUT
 # For some reason we are missing 2 permissions here: android.hardware.security.model.compatible and android.software.controls
 # First one is related to encryption and second one to SmartThings Device Control
 LOG "- Patching vendor permissions"
-sed -i '$d' "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
-{
-    echo ""
-    echo "    <!-- Indicate support for the Android security model per the CDD. -->"
-    echo "    <feature name=\"android.hardware.security.model.compatible\"/>"
-    echo ""
-    echo "    <!--  Feature to specify if the device supports controls.  -->"
-    echo "    <feature name=\"android.software.controls\"/>"
-    echo "</permissions>"
-} >> "$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
+PERMISSIONS_FILE="$WORK_DIR/vendor/etc/permissions/handheld_core_hardware.xml"
+for f in "android.hardware.security.model.compatible" "android.software.controls"; do
+    grep -q "\"$f\"" "$PERMISSIONS_FILE" && continue
+    EVAL "sed -i \"s|</permissions>|    <feature name=\\\"$f\\\"/>\\n</permissions>|\" \"$PERMISSIONS_FILE\""
+    grep -q "\"$f\"" "$PERMISSIONS_FILE" || ABORT "Failed to add $f in ${PERMISSIONS_FILE//$WORK_DIR/}"
+done
+unset PERMISSIONS_FILE
 
 LOG_STEP_IN "- Setting stock Bluetooth profiles" # from M625F 13
 SET_PROP "product" "bluetooth.profile.asha.central.enabled" "true"
@@ -87,3 +75,16 @@ SET_PROP "product" "bluetooth.profile.pbap.server.enabled" "true"
 SET_PROP "product" "bluetooth.profile.sap.server.enabled" "true"
 SET_PROP "product" "bluetooth.profile.ccp.server.enabled" "false"
 SET_PROP "product" "bluetooth.profile.vcp.controller.enabled" "false"
+LOG_STEP_OUT
+
+# Android 16 bionic/scudo calls mremap, which the stock media seccomp policies restrict or miss
+LOG "- Allowing mremap in the media seccomp policies"
+C2_POLICY="$WORK_DIR/vendor/etc/seccomp_policy/samsung.software.media.c2-base-policy"
+OMX_POLICY="$WORK_DIR/vendor/etc/seccomp_policy/mediacodec.policy"
+if [ -f "$C2_POLICY" ]; then
+    sed -i "s/^mremap: arg3 == 3$/mremap: 1/" "$C2_POLICY"
+fi
+if [ -f "$OMX_POLICY" ] && ! grep -q "^mremap:" "$OMX_POLICY"; then
+    printf "\nmremap: 1\n" >> "$OMX_POLICY"
+fi
+unset C2_POLICY OMX_POLICY

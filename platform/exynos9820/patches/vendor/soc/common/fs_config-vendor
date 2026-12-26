@@ -1,0 +1,2 @@
+vendor/etc 0 2000 755 capabilities=0x0
+vendor/etc/fstab.SOC 0 0 644 capabilities=0x0

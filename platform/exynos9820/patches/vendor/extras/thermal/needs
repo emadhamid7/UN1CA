@@ -1,0 +1,4 @@
+# Stock libraries (lib/lib64) and SELinux types this group relies on
+lib64/libhypervintf.so
+lib64/vendor.samsung.hardware.audio@1.0.so
+hal_thermal_default_exec
