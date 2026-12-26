@@ -1,4 +1,4 @@
 id=vendor_performance
 name=Performance tweaks
 author=Emad
-description=CPU and GPU boosts, missing cpusets and dex2oat cores for the S10 and Note10 series. Maximum clocks and voltages are not changed.
+description=Short gesture boost, missing cpusets and dex2oat cores for the S10 and Note10 series.

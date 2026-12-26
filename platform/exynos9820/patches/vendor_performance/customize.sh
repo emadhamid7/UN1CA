@@ -8,17 +8,6 @@ INIT_RC="$WORK_DIR/vendor/etc/init/init.$SOC.rc"
 HYPER_DIR="$WORK_DIR/vendor/etc/hyper"
 
 # [
-# SET_INIT_VALUE <node> <value>
-SET_INIT_VALUE()
-{
-    if grep -q -s -E "^[[:space:]]*write $1[[:space:]]" "$INIT_RC"; then
-        LOG "- Setting $1 to $2"
-        sed -i -E "s|^([[:space:]]*write $1)[[:space:]].*|\1 $2|" "$INIT_RC"
-    else
-        LOGW "$1 is not set in /vendor/etc/init/init.$SOC.rc, skipping"
-    fi
-}
-
 # SET_HYPER_VALUE <file> <name> <key> <old> <new>
 SET_HYPER_VALUE()
 {
@@ -31,22 +20,10 @@ SET_HYPER_VALUE()
 }
 # ]
 
-LOG_STEP_IN "- Boosting the CPU"
-# Foreground app (stock: 5)
-SET_INIT_VALUE "/dev/stune/top-app/schedtune.boost" "10"
-# Middle cores (stock: 5 on S10, 20 on Note10)
-SET_INIT_VALUE "/sys/devices/system/cpu/cpu4/cpufreq/schedutil/freqvar_st_boost" "20"
-# Big cores (stock: 5)
-SET_INIT_VALUE "/sys/devices/system/cpu/cpu6/cpufreq/schedutil/freqvar_st_boost" "10"
-# Otherwise the foreground app boost goes back to 0 once a temporary boost ends
-SET_HYPER_VALUE "config_chipset.json" "TABoost" "DefaultValue" "0" "10"
+# Always-on CPU and GPU boosts were removed, they made the phone run hot
+LOG_STEP_IN "- Boosting gestures"
 # Same clock as SMOOTH_SCROLL, for 0.5 seconds
 SET_HYPER_VALUE "config_chipset.json" "GESTURE_DETECTED" "Value" "175500" "1144000"
-LOG_STEP_OUT
-
-LOG_STEP_IN "- Boosting the GPU"
-# The stock floor (40%, 260 MHz) is too low for blurs. It only applies for 2 seconds after each request
-SET_HYPER_VALUE "config_vendor.json" "SF_GPU_MINLOCK" "Value" "40%" "433000"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Adding missing cpusets"
@@ -83,4 +60,4 @@ done
 LOG_STEP_OUT
 
 unset SOC INIT_RC HYPER_DIR c f
-unset -f SET_INIT_VALUE SET_HYPER_VALUE
+unset -f SET_HYPER_VALUE
