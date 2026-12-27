@@ -1,0 +1,5 @@
+vendor/saiv/swisp_1.0 0 2000 755 capabilities=0x0
+vendor/saiv/swisp_1.0/db 0 2000 755 capabilities=0x0
+vendor/saiv/swisp_1.0/db/denoise_model_832x1072x4_0818.pb 0 0 644 capabilities=0x0
+vendor/saiv/swisp_1.0/db/denoise_model_e734_832x1072x4_PRECONV.pb 0 0 644 capabilities=0x0
+vendor/saiv/swisp_1.0/db/denoise_model_e765_832x1072x4_PRECONV.pb 0 0 644 capabilities=0x0
