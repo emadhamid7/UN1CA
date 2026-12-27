@@ -52,6 +52,19 @@ done
 unset f
 LOG_STEP_OUT
 
+# Fix HDR10+ video recording
+# ACodec::setupHEVCEncoderParameters: request HEVCProfileMain10HDR10 (0x1000) instead of HEVCProfileMain10HDR10Plus (0x2000),
+# the encoder of these devices does not list the latter and the recorder fails to start
+# The media server is 32-bit, keep both libraries patched
+HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
+    "..482268784400f5....824240f0....0c9b2046029a0121" \
+    "0298b0f5005f08bf4ff48050029000bf0c9b2046029a0121" \
+    || ABORT "No known HDR10+ patch available for the supplied 32-bit libstagefright.so"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+    "610240f9........08....913f0008eb......54e20b40b9e33340b9e00313aa21008052" \
+    "e80b40b91f0940716100005408008252e80b00b9e20b40b9e33340b9e00313aa21008052" \
+    || ABORT "No known HDR10+ patch available for the supplied libstagefright.so"
+
 # Bring back the variable aperture (F1.5/F2.4) switch in Pro and Pro video modes
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0001-Add-variable-aperture-button-to-Pro-modes.patch"
