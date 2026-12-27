@@ -1,4 +1,4 @@
 id=camera
 name=Camera patches
 author=Emad
-description=Adds stock camera libraries and fixes shot suggestions.
+description=Adds stock camera libraries, fixes shot suggestions, restores the variable aperture switch and removes the high resolution button.

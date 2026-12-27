@@ -1,0 +1,88 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad <198732144+emadhamid7@users.noreply.github.com>
+Date: Sun, 27 Dec 2026 14:39:59 +0530
+Subject: [PATCH] Remove high resolution button from Photo mode
+
+---
+ .../photo/PhotoQuickSettingController.smali   | 66 +------------------
+ 1 file changed, 2 insertions(+), 64 deletions(-)
+
+diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali
+index 5f304422..a835fca5 100644
+--- a/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali
++++ b/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali
+@@ -19,72 +19,10 @@
+ .end method
+ 
+ .method private getPictureSizeMenu()Lcom/sec/android/app/camera/interfaces/CommandId;
+-    .locals 2
++    .locals 0
+ 
+-    sget-object v0, Lx1/c;->SUPPORT_BACK_MULTI_HIGH_RESOLUTION:Lx1/c;
++    sget-object p0, Lcom/sec/android/app/camera/interfaces/CommandId;->EMPTY:Lcom/sec/android/app/camera/interfaces/CommandId;
+ 
+-    invoke-static {v0}, Ll4/f;->h(Lx1/c;)Z
+-
+-    move-result v0
+-
+-    const/4 v1, 0x1
+-
+-    if-eqz v0, :cond_1
+-
+-    sget-object v0, Lx1/c;->SUPPORT_BACK_MEDIUM_RESOLUTION:Lx1/c;
+-
+-    invoke-static {v0}, Ll4/f;->h(Lx1/c;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    iget-object p0, p0, Lcom/sec/android/app/camera/shootingmode/common/quicksetting/QuickSettingController;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
+-
+-    sget-object v0, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->PICTURE_RESOLUTION_24MP:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
+-
+-    invoke-interface {p0, v0}, Lcom/sec/android/app/camera/interfaces/CameraSettings;->get(Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;)I
+-
+-    move-result p0
+-
+-    if-ne p0, v1, :cond_0
+-
+-    sget-object p0, Lcom/sec/android/app/camera/interfaces/CommandId;->BACK_CAMERA_PICTURE_SIZE_WITH_MEDIUM_MENU:Lcom/sec/android/app/camera/interfaces/CommandId;
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    sget-object p0, Lcom/sec/android/app/camera/interfaces/CommandId;->BACK_CAMERA_PICTURE_SIZE_MENU:Lcom/sec/android/app/camera/interfaces/CommandId;
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    sget-object v0, Lx1/c;->SUPPORT_BACK_MEDIUM_RESOLUTION:Lx1/c;
+-
+-    invoke-static {v0}, Ll4/f;->h(Lx1/c;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_2
+-
+-    iget-object p0, p0, Lcom/sec/android/app/camera/shootingmode/common/quicksetting/QuickSettingController;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
+-
+-    sget-object v0, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->PICTURE_RESOLUTION_24MP:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
+-
+-    invoke-interface {p0, v0}, Lcom/sec/android/app/camera/interfaces/CameraSettings;->get(Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;)I
+-
+-    move-result p0
+-
+-    if-ne p0, v1, :cond_2
+-
+-    sget-object p0, Lcom/sec/android/app/camera/interfaces/CommandId;->BACK_CAMERA_PICTURE_SIZE_WITH_MEDIUM_MENU:Lcom/sec/android/app/camera/interfaces/CommandId;
+-
+-    goto :goto_0
+-
+-    :cond_2
+-    sget-object p0, Lcom/sec/android/app/camera/interfaces/CommandId;->BACK_CAMERA_PICTURE_SIZE_TOGGLE_MENU:Lcom/sec/android/app/camera/interfaces/CommandId;
+-
+-    :goto_0
+     return-object p0
+ .end method
+ 

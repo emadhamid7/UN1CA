@@ -17,3 +17,10 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libFeature.polarr.so" 0 0 644 "u
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
+# Bring back the variable aperture (F1.5/F2.4) switch in Pro and Pro video modes
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0001-Add-variable-aperture-button-to-Pro-modes.patch"
+
+# There is no high resolution sensor in these devices, the button is always shown otherwise
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0002-Remove-high-resolution-button-from-Photo-mode.patch"
