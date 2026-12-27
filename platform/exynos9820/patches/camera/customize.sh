@@ -17,6 +17,30 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libFeature.polarr.so" 0 0 644 "u
 ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
+# Fix document scan, text capture and smart crop
+# "system" folder of this module:
+# - libSmartScan: stock S10/Note10 page detector, the one from the source firmware needs a newer NPU
+# - libeden_wrapper_system/libsnap_aidl: S21 (p3sxxx) AI runtime, it still supports the older Exynos NPU (EDEN)
+LOG_STEP_IN "- Fixing document scan"
+DELETE_FROM_WORK_DIR "system" "system/lib64/libenn_wrapper_system.so"
+if grep -q "MLSCDetection" "$WORK_DIR/system/system/lib64/libDeepDocRectify.camera.samsung.so" 2> /dev/null; then
+    # The crop library needs a function the stock detector has under another name, see smartscan/libSmartScan.c
+    LOG "- Adding MLSCDetection to /system/system/lib64/libSmartScan.camera.samsung.so"
+    LC_ALL=C sed "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
+        "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
+    SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
+fi
+for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1"; do
+    if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
+        LOGW "File not found: /system/system/lib64/$f.camera.samsung.so"
+    elif ! grep -q "^$f.camera.samsung.so" "$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt"; then
+        EVAL "echo \"$f.camera.samsung.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt\""
+    fi
+done
+unset f
+LOG_STEP_OUT
+
 # Bring back the variable aperture (F1.5/F2.4) switch in Pro and Pro video modes
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0001-Add-variable-aperture-button-to-Pro-modes.patch"
@@ -24,3 +48,7 @@ APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
 # There is no high resolution sensor in these devices, the button is always shown otherwise
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0002-Remove-high-resolution-button-from-Photo-mode.patch"
+
+# Crop scanned documents with plain graphics code if the native scan engine fails
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0003-Crop-documents-without-the-native-scan-engine.patch"
