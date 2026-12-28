@@ -5,65 +5,9 @@ Subject: [PATCH] Nuke Knox HDM
 
 UN1CA: this patch is not complete! Please check unica/mods/deknox/customize.sh for more info.
 ---
- .../ISecureKeyGeneration$Stub$Proxy.smali     |   20 -
- .../ISecureKeyGeneration$Stub.smali           |   10 -
- .../ISecureKeyGeneration.smali                |    6 -
- .../securekeygeneration/SecureKeyInfo$1.smali |  162 -
- .../securekeygeneration/SecureKeyInfo.smali   |  142 -
- .../EnterpriseDeviceManagerServiceImpl.smali  |   42 +-
- .../server/enterprise/hdm/HdmSakManager.smali |  907 ----
- ...HdmService$$ExternalSyntheticLambda0.smali |   34 -
- .../hdm/HdmService$SetPolicyContext.smali     |   37 -
- .../server/enterprise/hdm/HdmService.smali    | 4570 -----------------
- ...twareBlock$$ExternalSyntheticLambda0.smali |  410 --
- .../enterprise/hdm/HdmSoftwareBlock.smali     | 1398 -----
- ...HdmSyncCrl$$ExternalSyntheticLambda0.smali |   84 -
- .../server/enterprise/hdm/HdmSyncCrl.smali    |   23 -
- .../enterprise/hdm/HdmVendorController.smali  | 1169 +----
- ...gsService$$ExternalSyntheticLambda10.smali |    2 +-
- ...ngsService$$ExternalSyntheticLambda5.smali |    2 +-
- .../DeviceAttestationException.smali          |   13 -
- .../SecureKeyGenParameterSpec.smali           |   98 -
- ...yGenerator$$ExternalSyntheticLambda0.smali |  453 --
- ...yGenerator$$ExternalSyntheticLambda1.smali |  108 -
- ...yGenerator$$ExternalSyntheticLambda3.smali |  151 -
- .../securekeyblob/SecureKeyGenerator.smali    |  738 ---
- .../securekeyblob/SecureKeyResult.smali       |   11 -
- .../hardware/khdm/ISehKhdm$Stub$Proxy.smali   | 1003 ----
- .../samsung/hardware/khdm/ISehKhdm$Stub.smali |   10 -
- .../samsung/hardware/khdm/ISehKhdm.smali      |   30 -
- .../hardware/khdm/SehDeviceInfo$1.smali       |   28 -
- .../samsung/hardware/khdm/SehDeviceInfo.smali |  347 --
- 29 files changed, 17 insertions(+), 11991 deletions(-)
- delete mode 100644 smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub$Proxy.smali
- delete mode 100644 smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub.smali
- delete mode 100644 smali/android/security/securekeygeneration/ISecureKeyGeneration.smali
- delete mode 100644 smali/android/security/securekeygeneration/SecureKeyInfo$1.smali
- delete mode 100644 smali/android/security/securekeygeneration/SecureKeyInfo.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmSakManager.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmService$$ExternalSyntheticLambda0.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmService$SetPolicyContext.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmService.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmSoftwareBlock$$ExternalSyntheticLambda0.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmSoftwareBlock.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmSyncCrl$$ExternalSyntheticLambda0.smali
- delete mode 100644 smali/com/android/server/enterprise/hdm/HdmSyncCrl.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/DeviceAttestationException.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenParameterSpec.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda0.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda1.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda3.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator.smali
- delete mode 100644 smali_classes2/com/samsung/security/securekeyblob/SecureKeyResult.smali
- delete mode 100644 smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub$Proxy.smali
- delete mode 100644 smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub.smali
- delete mode 100644 smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm.smali
- delete mode 100644 smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo$1.smali
- delete mode 100644 smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo.smali
-
 diff --git a/smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub$Proxy.smali b/smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub$Proxy.smali
 deleted file mode 100644
-index 8e6091cb8..000000000
+index 8e6091c..0000000
 --- a/smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub$Proxy.smali
 +++ /dev/null
 @@ -1,20 +0,0 @@
@@ -89,7 +33,7 @@ index 8e6091cb8..000000000
 -.end method
 diff --git a/smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub.smali b/smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub.smali
 deleted file mode 100644
-index bd9e1e99d..000000000
+index bd9e1e9..0000000
 --- a/smali/android/security/securekeygeneration/ISecureKeyGeneration$Stub.smali
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -105,7 +49,7 @@ index bd9e1e99d..000000000
 -.field public static final synthetic $r8$clinit:I
 diff --git a/smali/android/security/securekeygeneration/ISecureKeyGeneration.smali b/smali/android/security/securekeygeneration/ISecureKeyGeneration.smali
 deleted file mode 100644
-index 09e618860..000000000
+index 09e6188..0000000
 --- a/smali/android/security/securekeygeneration/ISecureKeyGeneration.smali
 +++ /dev/null
 @@ -1,6 +0,0 @@
@@ -117,7 +61,7 @@ index 09e618860..000000000
 -.implements Landroid/os/IInterface;
 diff --git a/smali/android/security/securekeygeneration/SecureKeyInfo$1.smali b/smali/android/security/securekeygeneration/SecureKeyInfo$1.smali
 deleted file mode 100644
-index e25bda678..000000000
+index e25bda6..0000000
 --- a/smali/android/security/securekeygeneration/SecureKeyInfo$1.smali
 +++ /dev/null
 @@ -1,162 +0,0 @@
@@ -285,7 +229,7 @@ index e25bda678..000000000
 -.end method
 diff --git a/smali/android/security/securekeygeneration/SecureKeyInfo.smali b/smali/android/security/securekeygeneration/SecureKeyInfo.smali
 deleted file mode 100644
-index 8487d62a3..000000000
+index 8487d62..0000000
 --- a/smali/android/security/securekeygeneration/SecureKeyInfo.smali
 +++ /dev/null
 @@ -1,142 +0,0 @@
@@ -432,7 +376,7 @@ index 8487d62a3..000000000
 -    return-void
 -.end method
 diff --git a/smali/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali b/smali/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali
-index fdfedca73..1bc5290e6 100644
+index 45050ca..d64200f 100644
 --- a/smali/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali
 +++ b/smali/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali
 @@ -1359,22 +1359,19 @@
@@ -516,7 +460,7 @@ index fdfedca73..1bc5290e6 100644
  
 diff --git a/smali/com/android/server/enterprise/hdm/HdmSakManager.smali b/smali/com/android/server/enterprise/hdm/HdmSakManager.smali
 deleted file mode 100644
-index b2f901736..000000000
+index b2f9017..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmSakManager.smali
 +++ /dev/null
 @@ -1,907 +0,0 @@
@@ -1429,7 +1373,7 @@ index b2f901736..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmService$$ExternalSyntheticLambda0.smali b/smali/com/android/server/enterprise/hdm/HdmService$$ExternalSyntheticLambda0.smali
 deleted file mode 100644
-index eb4257952..000000000
+index eb42579..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmService$$ExternalSyntheticLambda0.smali
 +++ /dev/null
 @@ -1,34 +0,0 @@
@@ -1469,7 +1413,7 @@ index eb4257952..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmService$SetPolicyContext.smali b/smali/com/android/server/enterprise/hdm/HdmService$SetPolicyContext.smali
 deleted file mode 100644
-index ea495d14c..000000000
+index ea495d1..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmService$SetPolicyContext.smali
 +++ /dev/null
 @@ -1,37 +0,0 @@
@@ -1512,7 +1456,7 @@ index ea495d14c..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmService.smali b/smali/com/android/server/enterprise/hdm/HdmService.smali
 deleted file mode 100644
-index e5eec63dd..000000000
+index e5eec63..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmService.smali
 +++ /dev/null
 @@ -1,4570 +0,0 @@
@@ -6088,7 +6032,7 @@ index e5eec63dd..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmSoftwareBlock$$ExternalSyntheticLambda0.smali b/smali/com/android/server/enterprise/hdm/HdmSoftwareBlock$$ExternalSyntheticLambda0.smali
 deleted file mode 100644
-index 11e4e098f..000000000
+index 11e4e09..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmSoftwareBlock$$ExternalSyntheticLambda0.smali
 +++ /dev/null
 @@ -1,410 +0,0 @@
@@ -6504,7 +6448,7 @@ index 11e4e098f..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmSoftwareBlock.smali b/smali/com/android/server/enterprise/hdm/HdmSoftwareBlock.smali
 deleted file mode 100644
-index 75fe80a53..000000000
+index 75fe80a..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmSoftwareBlock.smali
 +++ /dev/null
 @@ -1,1398 +0,0 @@
@@ -7908,7 +7852,7 @@ index 75fe80a53..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmSyncCrl$$ExternalSyntheticLambda0.smali b/smali/com/android/server/enterprise/hdm/HdmSyncCrl$$ExternalSyntheticLambda0.smali
 deleted file mode 100644
-index 1160079ba..000000000
+index 1160079..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmSyncCrl$$ExternalSyntheticLambda0.smali
 +++ /dev/null
 @@ -1,84 +0,0 @@
@@ -7998,7 +7942,7 @@ index 1160079ba..000000000
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmSyncCrl.smali b/smali/com/android/server/enterprise/hdm/HdmSyncCrl.smali
 deleted file mode 100644
-index c697081d9..000000000
+index c697081..0000000
 --- a/smali/com/android/server/enterprise/hdm/HdmSyncCrl.smali
 +++ /dev/null
 @@ -1,23 +0,0 @@
@@ -8026,7 +7970,7 @@ index c697081d9..000000000
 -    return-void
 -.end method
 diff --git a/smali/com/android/server/enterprise/hdm/HdmVendorController.smali b/smali/com/android/server/enterprise/hdm/HdmVendorController.smali
-index 9c1b3026e..f24aa4312 100644
+index 9c1b302..f24aa43 100644
 --- a/smali/com/android/server/enterprise/hdm/HdmVendorController.smali
 +++ b/smali/com/android/server/enterprise/hdm/HdmVendorController.smali
 @@ -3,99 +3,12 @@
@@ -9214,33 +9158,9 @@ index 9c1b3026e..f24aa4312 100644
 -
 -    throw v0
 -.end method
-diff --git a/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda10.smali b/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda10.smali
-index 16417ef77..aff759c93 100644
---- a/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda10.smali
-+++ b/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda10.smali
-@@ -1,6 +1,6 @@
- .class public final synthetic Lcom/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda10;
- .super Ljava/lang/Object;
--.source "qb/102434624 4ec8f6d2813f753a220c00d05e2aa013ded863b1967e4bb65f3969ed08f5cc72"
-+.source "SourceFile"
- 
- # interfaces
- .implements Ljava/lang/Runnable;
-diff --git a/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda5.smali b/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda5.smali
-index f6bcd6747..2db7ff73e 100644
---- a/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda5.smali
-+++ b/smali/com/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda5.smali
-@@ -1,6 +1,6 @@
- .class public final synthetic Lcom/android/server/locksettings/LockSettingsService$$ExternalSyntheticLambda5;
- .super Ljava/lang/Object;
--.source "qb/102434624 4ec8f6d2813f753a220c00d05e2aa013ded863b1967e4bb65f3969ed08f5cc72"
-+.source "SourceFile"
- 
- # interfaces
- .implements Ljava/lang/Runnable;
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/DeviceAttestationException.smali b/smali_classes2/com/samsung/security/securekeyblob/DeviceAttestationException.smali
 deleted file mode 100644
-index 2a9bb199c..000000000
+index 2a9bb19..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/DeviceAttestationException.smali
 +++ /dev/null
 @@ -1,13 +0,0 @@
@@ -9259,7 +9179,7 @@ index 2a9bb199c..000000000
 -.end method
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenParameterSpec.smali b/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenParameterSpec.smali
 deleted file mode 100644
-index a54343e81..000000000
+index a54343e..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenParameterSpec.smali
 +++ /dev/null
 @@ -1,98 +0,0 @@
@@ -9363,7 +9283,7 @@ index a54343e81..000000000
 -.end method
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda0.smali b/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda0.smali
 deleted file mode 100644
-index 2ab2bdcfb..000000000
+index 2ab2bdc..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda0.smali
 +++ /dev/null
 @@ -1,453 +0,0 @@
@@ -9822,7 +9742,7 @@ index 2ab2bdcfb..000000000
 -.end method
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda1.smali b/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda1.smali
 deleted file mode 100644
-index 278fae3e1..000000000
+index 278fae3..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda1.smali
 +++ /dev/null
 @@ -1,108 +0,0 @@
@@ -9936,7 +9856,7 @@ index 278fae3e1..000000000
 -.end method
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda3.smali b/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda3.smali
 deleted file mode 100644
-index 104b0ecce..000000000
+index 104b0ec..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator$$ExternalSyntheticLambda3.smali
 +++ /dev/null
 @@ -1,151 +0,0 @@
@@ -10093,7 +10013,7 @@ index 104b0ecce..000000000
 -.end method
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator.smali b/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator.smali
 deleted file mode 100644
-index 5e04cdc94..000000000
+index 5e04cdc..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyGenerator.smali
 +++ /dev/null
 @@ -1,738 +0,0 @@
@@ -10837,7 +10757,7 @@ index 5e04cdc94..000000000
 -.end method
 diff --git a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyResult.smali b/smali_classes2/com/samsung/security/securekeyblob/SecureKeyResult.smali
 deleted file mode 100644
-index 4402d8de2..000000000
+index 4402d8d..0000000
 --- a/smali_classes2/com/samsung/security/securekeyblob/SecureKeyResult.smali
 +++ /dev/null
 @@ -1,11 +0,0 @@
@@ -10854,7 +10774,7 @@ index 4402d8de2..000000000
 -.field public mServiceKey:[B
 diff --git a/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub$Proxy.smali b/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub$Proxy.smali
 deleted file mode 100644
-index bd789fbd0..000000000
+index bd789fb..0000000
 --- a/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub$Proxy.smali
 +++ /dev/null
 @@ -1,1003 +0,0 @@
@@ -11863,7 +11783,7 @@ index bd789fbd0..000000000
 -.end method
 diff --git a/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub.smali b/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub.smali
 deleted file mode 100644
-index ccf89a40d..000000000
+index ccf89a4..0000000
 --- a/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm$Stub.smali
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -11879,7 +11799,7 @@ index ccf89a40d..000000000
 -.field public static final synthetic $r8$clinit:I
 diff --git a/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm.smali b/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm.smali
 deleted file mode 100644
-index fb94ebcb3..000000000
+index fb94ebc..0000000
 --- a/smali_classes2/vendor/samsung/hardware/khdm/ISehKhdm.smali
 +++ /dev/null
 @@ -1,30 +0,0 @@
@@ -11915,7 +11835,7 @@ index fb94ebcb3..000000000
 -.end method
 diff --git a/smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo$1.smali b/smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo$1.smali
 deleted file mode 100644
-index de1bfbeac..000000000
+index de1bfbe..0000000
 --- a/smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo$1.smali
 +++ /dev/null
 @@ -1,28 +0,0 @@
@@ -11949,7 +11869,7 @@ index de1bfbeac..000000000
 -.end method
 diff --git a/smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo.smali b/smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo.smali
 deleted file mode 100644
-index 469097a53..000000000
+index 469097a..0000000
 --- a/smali_classes2/vendor/samsung/hardware/khdm/SehDeviceInfo.smali
 +++ /dev/null
 @@ -1,347 +0,0 @@
@@ -12300,6 +12220,3 @@ index 469097a53..000000000
 -
 -    return-void
 -.end method
--- 
-2.51.1
-

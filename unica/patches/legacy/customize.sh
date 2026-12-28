@@ -480,18 +480,18 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         if xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "ceec002848d1724c0620"; then
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
                 "ceec002848d1724c0620" "ceec002848e0724c0620"
-        elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "aaea002879d1264c0620"; then
+        elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "10f1daea002879d1264c0620"; then
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
-                "aaea002879d1264c0620" "aaea002879e0264c0620"
+                "10f1daea002879d1264c0620" "10f1daea002879e0264c0620"
         else
             ABORT "No known patch available for the supplied libstagefright.so"
         fi
         if xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "70690594205100347a9a40f9"; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
                 "70690594205100347a9a40f9" "706905941f2003d57a9a40f9"
-        elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "864d0594604d00347a9a40f9"; then
+        elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "aa4d0594604d00347a9a40f9"; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-                "864d0594604d00347a9a40f9" "864d05941f2003d57a9a40f9"
+                "aa4d0594604d00347a9a40f9" "aa4d05941f2003d57a9a40f9"
         else
             ABORT "No known patch available for the supplied libstagefright.so"
         fi

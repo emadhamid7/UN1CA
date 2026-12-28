@@ -6,6 +6,9 @@ set -e
 
 #[
 source "$SRC_DIR/scripts/utils/module_utils.sh" || exit 1
+if [[ "$COLLECT_FAILED_PATCHES" == "true" ]]; then
+    source "$SRC_DIR/scripts/internal/collect_failed_patches.sh" || exit 1
+fi
 
 APPLY_MODULE()
 {

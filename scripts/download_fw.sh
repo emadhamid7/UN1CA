@@ -16,6 +16,63 @@ SERIAL_NO=""
 LATEST_FIRMWARE=""
 ZIP_FILE=""
 
+# Google Drive folder with one folder per device in it (S901B, G970F, N975F...)
+FW_DRIVE_FOLDER="${FW_DRIVE_FOLDER:-1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR}"
+RCLONE_REMOTE="${RCLONE_REMOTE:-mydrive}"
+# The patches are made for this source firmware, change it when they are updated
+PIN_SOURCE_FW="${PIN_SOURCE_FW:-S901BXXSPGZK3/S901BOXMPGZK3/S901BXXSPGZK3}"
+DRIVE_PATH=""
+DRIVE_PDA=""
+DRIVE_FILES=()
+
+# FIND_DRIVE_FIRMWARE [pda]
+# Looks for the newest firmware (or the supplied one) of MODEL in Google Drive.
+# Sets DRIVE_PATH, DRIVE_PDA and DRIVE_FILES. Works with full firmware zips and with separate AP_*.zip + BL_*.zip files.
+FIND_DRIVE_FIRMWARE()
+{
+    local WANTED="$1"
+    local LIST
+    local PDA
+    local FULL
+    local AP
+    local BL
+
+    DRIVE_PATH="$RCLONE_REMOTE,root_folder_id=$FW_DRIVE_FOLDER:${MODEL#SM-}"
+    DRIVE_PDA=""
+    DRIVE_FILES=()
+
+    if ! LIST="$(rclone lsf --files-only --retries 3 "$DRIVE_PATH")"; then
+        LOGW "Could not open the ${MODEL#SM-} folder in Google Drive"
+        return 1
+    fi
+    LIST="$(grep -i "\.zip$" <<< "$LIST")"
+
+    while IFS= read -r PDA; do
+        [ "$PDA" ] || continue
+        [ "$WANTED" ] && [[ "$PDA" != "$WANTED" ]] && continue
+
+        FULL="$(grep "$PDA" <<< "$LIST" | grep -v -E "^(AP|BL|CP|CSC|HOME_CSC)_" | head -n 1)"
+        AP="$(grep "^AP_$PDA" <<< "$LIST" | head -n 1)"
+        BL="$(grep "^BL_$PDA" <<< "$LIST" | head -n 1)"
+
+        if [ ! "$FULL" ] && { [ ! "$AP" ] || [ ! "$BL" ]; }; then
+            LOGW "$PDA in Google Drive is not complete: both the AP and the BL file are needed"
+            continue
+        fi
+
+        if [ ! "$DRIVE_PDA" ] || COMPARE_SEC_BUILD_VERSION "$PDA/" "$DRIVE_PDA/"; then
+            DRIVE_PDA="$PDA"
+            if [ "$FULL" ]; then
+                DRIVE_FILES=("$FULL")
+            else
+                DRIVE_FILES=("$AP" "$BL")
+            fi
+        fi
+    done < <(grep -o -E "${MODEL#SM-}[A-Z0-9]{8}" <<< "$LIST" | sort -u)
+
+    [ "$DRIVE_PDA" ]
+}
+
 PREPARE_SCRIPT()
 {
     local EXTRA_FIRMWARES=()
@@ -113,20 +170,32 @@ PREPARE_SCRIPT "$@"
 for i in "${FIRMWARES[@]}"; do
     PARSE_FIRMWARE_STRING "$i" || exit 1
 
-    LATEST_FIRMWARE="$(GET_LATEST_FIRMWARE "$MODEL" "$CSC")"
-    if [ ! "$LATEST_FIRMWARE" ]; then
-        LOGE "Latest available firmware could not be fetched"
-        exit 1
+    # Google Drive first, Samsung servers only if it is not there.
+    # SOURCE_FW_LATEST=true always gets the source firmware from Samsung
+    IS_SOURCE=false
+    DRIVE_FW=false
+    [[ "$i" == "$SOURCE_FIRMWARE" ]] && IS_SOURCE=true
+    if $IS_SOURCE && [[ "$SOURCE_FW_LATEST" == "true" ]]; then
+        LATEST_FIRMWARE=""
+    elif $IS_SOURCE && FIND_DRIVE_FIRMWARE "${PIN_SOURCE_FW%%/*}"; then
+        DRIVE_FW=true
+        LATEST_FIRMWARE="$PIN_SOURCE_FW"
+    elif ! $IS_SOURCE && FIND_DRIVE_FIRMWARE; then
+        DRIVE_FW=true
+        LATEST_FIRMWARE="$DRIVE_PDA/$DRIVE_PDA/$DRIVE_PDA"
     fi
 
-    # HACK: source firmware comes from Google Drive instead of FUS, until the
-    # patches are regenerated for the newest build. Target is untouched.
-    # Overrides from env: SOURCE_FW_DRIVE_URL, RCLONE_REMOTE, PIN_SOURCE_FW="PDA/CSC/MODEM"
-    DRIVE_SRC=false
-    if [[ "$i" == "$SOURCE_FIRMWARE" ]]; then
-        DRIVE_SRC=true
-        SOURCE_FW_DRIVE_URL="${SOURCE_FW_DRIVE_URL:-https://drive.google.com/file/d/1SX7US-Yw1M5QkILfKnC0X7N23En2cAem/view?usp=drivesdk}"
-        LATEST_FIRMWARE="${PIN_SOURCE_FW:-S901BXXSOGZH3/S901BOXMOGZH3/S901BXXSOGZH3}"
+    if ! $DRIVE_FW; then
+        LATEST_FIRMWARE="$(GET_LATEST_FIRMWARE "$MODEL" "$CSC")"
+        if [ ! "$LATEST_FIRMWARE" ]; then
+            LOGE "Latest available firmware could not be fetched"
+            exit 1
+        fi
+        if $IS_SOURCE && [[ "$SOURCE_FW_LATEST" != "true" ]] && \
+                [[ "${LATEST_FIRMWARE%%/*}" != "${PIN_SOURCE_FW%%/*}" ]]; then
+            LOGE "${PIN_SOURCE_FW%%/*} is not in Google Drive and Samsung only has ${LATEST_FIRMWARE%%/*} now"
+            exit 1
+        fi
     fi
 
     LOG_STEP_IN "- Processing $MODEL firmware with $CSC CSC"
@@ -161,14 +230,16 @@ for i in "${FIRMWARES[@]}"; do
     LOG "- Downloading firmware..."
     [ -f "$ODIN_DIR/${MODEL}_${CSC}/.downloaded" ] && rm -rf "$ODIN_DIR/${MODEL}_${CSC}"
     mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
-    if $DRIVE_SRC; then
-        SOURCE_FW_DRIVE_ID="$(sed -E 's#.*/d/([^/?]+).*#\1#' <<< "$SOURCE_FW_DRIVE_URL")"
-        mkdir -p "$ODIN_DIR/${MODEL}_${CSC}"
-        rclone backend copyid "${RCLONE_REMOTE:-mydrive}:" "$SOURCE_FW_DRIVE_ID" "$ODIN_DIR/${MODEL}_${CSC}/" || {
-            LOG "\033[0;31m! Download failed\033[0m"
-            exit 1
-        }
+    if $DRIVE_FW; then
+        for f in "${DRIVE_FILES[@]}"; do
+            LOG "- Getting $f from Google Drive"
+            rclone copyto "$DRIVE_PATH/$f" "$ODIN_DIR/${MODEL}_${CSC}/$f" || {
+                LOG "\033[0;31m! Download failed\033[0m"
+                exit 1
+            }
+        done
     else
+    LOG "- Getting it from Samsung servers"
     # Anan's samloader stores its logs in the current working directory, let's move into OUT_DIR just for this time
     (
     cd "$OUT_DIR" || exit 1
@@ -182,8 +253,17 @@ for i in "${FIRMWARES[@]}"; do
         exit 1
     fi
 
-    LOG "- Extracting $(basename "$ZIP_FILE")..."
-    EVAL "unzip -o \"$ZIP_FILE\" -d \"$ODIN_DIR/${MODEL}_${CSC}\" && rm -rf \"$ZIP_FILE\"" || exit 1
+    if $IS_SOURCE && [ "$SOURCE_FW_BACKUP" ]; then
+        LOG "- Copying $(basename "$ZIP_FILE") to $SOURCE_FW_BACKUP"
+        rclone copyto "$ZIP_FILE" "$SOURCE_FW_BACKUP/${MODEL}_${CSC}_${LATEST_FIRMWARE%%/*}.zip" || LOGW "Could not copy the firmware to $SOURCE_FW_BACKUP"
+    fi
+
+    while [ "$ZIP_FILE" ]; do
+        LOG "- Extracting $(basename "$ZIP_FILE")..."
+        EVAL "unzip -o \"$ZIP_FILE\" -d \"$ODIN_DIR/${MODEL}_${CSC}\" && rm -rf \"$ZIP_FILE\"" || exit 1
+        $DRIVE_FW || break
+        ZIP_FILE="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "*.zip" | sort -r | head -n 1)"
+    done
 
     VERIFY_ODIN_PACKAGES
 

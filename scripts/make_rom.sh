@@ -134,6 +134,8 @@ if $BUILD_ROM; then
         LOG_STEP_OUT
     fi
 
+    rm -rf "$OUT_DIR/failed_patches"
+
     LOG_STEP_IN true "Creating work dir"
     "$SRC_DIR/scripts/internal/create_work_dir.sh" || exit 1
     LOG_STEP_OUT
@@ -160,7 +162,22 @@ if $BUILD_ROM; then
         LOG_STEP_OUT
     fi
 
-    BUILD_APKS
+    if [[ "$COLLECT_FAILED_PATCHES" == "true" ]]; then
+        # Build the APKs even if some patches have failed, to get all of the errors at once
+        mkdir -p "$OUT_DIR/failed_patches"
+        if ! ( set -o pipefail; ( BUILD_APKS ) 2>&1 | tee "$OUT_DIR/failed_patches/build_apks.log" ); then
+            echo "--- some APKs/JARs can not be built, see build_apks.log" >> "$OUT_DIR/failed_patches/list.txt"
+        fi
+
+        if [ -f "$OUT_DIR/failed_patches/list.txt" ]; then
+            LOGE "Some patches do not work with this firmware:"
+            cat "$OUT_DIR/failed_patches/list.txt" >&2
+            exit 1
+        fi
+        rm -rf "$OUT_DIR/failed_patches"
+    else
+        BUILD_APKS
+    fi
 
     echo -n "$(GET_WORK_DIR_HASH)" > "$WORK_DIR/.completed"
 fi

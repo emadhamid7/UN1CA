@@ -5,20 +5,11 @@ Subject: [PATCH] Bypass ICD verification
 
 UN1CA: unica/mods/deknox needs to be applied for this patch to work!
 ---
- .../DevicePolicyManagerService.smali          | 18 +--------------
- .../server/knox/dar/DarManagerService.smali   |  2 +-
- .../server/pm/UserManagerService.smali        | 18 +--------------
- .../AttestParameterSpec$Builder.smali         |  6 -----
- .../keystore/AttestParameterSpec.smali        | 10 +++-----
- .../security/keystore/AttestationUtils.smali  | 23 ++++++++-----------
- .../ssdid/SemSsdidManagerService.smali        |  2 +-
- 7 files changed, 16 insertions(+), 63 deletions(-)
-
 diff --git a/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali b/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali
-index afdd74077..e199a4a2a 100644
+index 0246583..f7b7ac7 100644
 --- a/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali
 +++ b/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali
-@@ -62042,29 +62042,13 @@
+@@ -61966,29 +61966,13 @@
  
      invoke-direct {v13, v0, v14}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
  
@@ -50,10 +41,10 @@ index afdd74077..e199a4a2a 100644
      invoke-virtual {v12, v14}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
  
 diff --git a/smali/com/android/server/knox/dar/DarManagerService.smali b/smali/com/android/server/knox/dar/DarManagerService.smali
-index b2cb8b638..5a9488047 100644
+index 5949385..a2c10e9 100644
 --- a/smali/com/android/server/knox/dar/DarManagerService.smali
 +++ b/smali/com/android/server/knox/dar/DarManagerService.smali
-@@ -1657,7 +1657,7 @@
+@@ -1659,7 +1659,7 @@
  
      new-instance v8, Lcom/samsung/android/security/keystore/AttestParameterSpec;
  
@@ -63,42 +54,47 @@ index b2cb8b638..5a9488047 100644
      invoke-virtual {v5, v8}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
  
 diff --git a/smali_classes2/com/android/server/pm/UserManagerService.smali b/smali_classes2/com/android/server/pm/UserManagerService.smali
-index 0778d27b8..9a3002cfc 100644
+index ca89e69..2cb0fae 100644
 --- a/smali_classes2/com/android/server/pm/UserManagerService.smali
 +++ b/smali_classes2/com/android/server/pm/UserManagerService.smali
-@@ -6520,29 +6520,13 @@
+@@ -6537,26 +6537,8 @@
  
-     invoke-direct {v5, v0, v6}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
+     invoke-direct {v8, v0, v10}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
  
--    const-class v6, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
+-    const-class v10, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
 -
--    const-string/jumbo v8, "mVerifiableIntegrity"
+-    const-string/jumbo v14, "mVerifiableIntegrity"
 -
--    invoke-virtual {v6, v8}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+-    invoke-virtual {v10, v14}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 -
--    move-result-object v6
+-    move-result-object v10
 -
--    invoke-virtual {v6, v7}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+-    const/4 v14, 0x1
 -
--    sget-object v8, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+-    invoke-virtual {v10, v14}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 -
--    invoke-virtual {v6, v5, v8}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+-    sget-object v14, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 -
-     new-instance v6, Lcom/samsung/android/security/keystore/AttestParameterSpec;
+-    invoke-virtual {v10, v8, v14}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
+-
+     new-instance v10, Lcom/samsung/android/security/keystore/AttestParameterSpec;
  
--    iget-boolean v8, v5, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mVerifiableIntegrity:Z
+-    iget-boolean v14, v8, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mVerifiableIntegrity:Z
 -
-     iget-object v9, v5, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mSpec:Landroid/security/keystore/KeyGenParameterSpec;
+     move-object/from16 v16, v0
  
-     iget-object v5, v5, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mChallenge:[B
+     iget-object v0, v8, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->mSpec:Landroid/security/keystore/KeyGenParameterSpec;
+@@ -6571,7 +6553,7 @@
+     const/4 v3, 0x0
  
--    invoke-direct {v6, v5, v8, v3, v9}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZZLandroid/security/keystore/KeyGenParameterSpec;)V
-+    invoke-direct {v6, v5, v3, v9}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZLandroid/security/keystore/KeyGenParameterSpec;)V
+     :try_start_17
+-    invoke-direct {v10, v8, v14, v3, v0}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZZLandroid/security/keystore/KeyGenParameterSpec;)V
++    invoke-direct {v10, v8, v3, v0}, Lcom/samsung/android/security/keystore/AttestParameterSpec;-><init>([BZLandroid/security/keystore/KeyGenParameterSpec;)V
  
-     invoke-virtual {v4, v6}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
+     invoke-virtual {v7, v10}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
  
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
-index 329c4e288..5f1c67bed 100644
+index 329c4e2..5f1c67b 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
 @@ -8,8 +8,6 @@
@@ -122,7 +118,7 @@ index 329c4e288..5f1c67bed 100644
  
      move-result v0
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
-index 813e0ea36..61c37d31b 100644
+index 813e0ea..61c37d3 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
 @@ -12,11 +12,9 @@
@@ -153,7 +149,7 @@ index 813e0ea36..61c37d31b 100644
      return-void
  .end method
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali b/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
-index 5cd0064f2..3f92cc488 100644
+index 5cd0064..3f92cc4 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
 @@ -326,11 +326,11 @@
@@ -251,7 +247,7 @@ index 5cd0064f2..3f92cc488 100644
      invoke-virtual {p0, v0}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
  
 diff --git a/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali b/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali
-index 8a776e723..106ad21d1 100644
+index 8a776e7..106ad21 100644
 --- a/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali
 +++ b/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali
 @@ -197,7 +197,7 @@
@@ -263,6 +259,3 @@ index 8a776e723..106ad21d1 100644
  
      invoke-virtual {v6, v11}, Lcom/samsung/android/security/keystore/AttestationUtils;->generateKeyPair(Lcom/samsung/android/security/keystore/AttestParameterSpec;)Ljava/security/KeyPair;
  
--- 
-2.51.1
-

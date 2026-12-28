@@ -167,7 +167,29 @@ jobs:
       - name: Build ROM
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Try all of the patches before stopping
+          COLLECT_FAILED_PATCHES: 'true'
         run: ./scripts/make_rom.sh -z
+
+      - name: List failed patches
+        if: failure()
+        run: |
+          if [ -f out/failed_patches/list.txt ]; then
+            {
+              echo "### ${{ matrix.target }}: patches which do not work with this firmware"
+              echo '```'
+              cat out/failed_patches/list.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload failed patches
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: failed-patches-${{ matrix.target }}
+          path: out/failed_patches
+          if-no-files-found: ignore
 
       - name: Upload ROM zip to GoFile
         run: |

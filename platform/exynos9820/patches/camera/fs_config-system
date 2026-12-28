@@ -1,0 +1,6 @@
+system/lib64/libMultiFrameProcessing30.snapwrapper.camera.samsung.so 0 0 644 capabilities=0x0
+system/lib64/libSmartScan.camera.samsung.so 0 0 644 capabilities=0x0
+system/lib64/libeden_wrapper_system.so 0 0 644 capabilities=0x0
+system/lib64/libobjectcapture.arcsoft.so 0 0 644 capabilities=0x0
+system/lib64/libobjectcapture_jni.arcsoft.so 0 0 644 capabilities=0x0
+system/lib64/libsnap_aidl.snap.samsung.so 0 0 644 capabilities=0x0
