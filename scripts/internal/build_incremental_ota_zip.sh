@@ -527,6 +527,12 @@ PRINT_BUILD_INFO "$SOURCE_BUILD_INFO" "$TARGET_BUILD_INFO" > "$TMP_DIR/build_inf
 LOG "- Generating OTA metadata"
 GENERATE_OTA_METADATA
 
+PLATFORM_ROOT="$SRC_DIR/platform/$(grep "^TARGET_PLATFORM=" "$SRC_DIR/target/$TARGET_CODENAME/config.sh" | cut -d "=" -f 2 | sed "s/\"//g")/installer/root"
+if [ -d "$PLATFORM_ROOT" ]; then
+    LOG "- Copying platform custom install files"
+    EVAL "cp -a \"$PLATFORM_ROOT/\"* \"$TMP_DIR\"" || exit 1
+fi
+
 if [ -d "$SRC_DIR/target/$TARGET_CODENAME/installer/root" ]; then
     LOG "- Copying target custom install files"
     EVAL "cp -a \"$SRC_DIR/target/$TARGET_CODENAME/installer/root/\"* \"$TMP_DIR\"" || exit 1

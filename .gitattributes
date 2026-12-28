@@ -12,6 +12,7 @@
 *.pk8 binary
 *.ogg binary
 *.ico binary
+*.img binary
 *.jpg binary
 *.png binary
 *.qmg binary
