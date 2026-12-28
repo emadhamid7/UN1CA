@@ -1,6 +1,0 @@
-/function_key_double_press/i
-    <PreferenceCategory android:title="Bixby button">
-        <SecPreference android:title="Single press" android:key="bixby_key_short_press" android:fragment="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyShortPressSettings" settings:controller="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyShortPressPreferenceController" />
-        <SecSwitchPreferenceScreen android:title="Double press" android:key="bixby_key_double_press" android:fragment="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyDoublePressSettings" settings:controller="com.samsung.android.settings.usefulfeature.functionkey.BixbyKeyDoublePressPreferenceController" />
-    </PreferenceCategory>
-    <PreferenceCategory android:title="Power button">
