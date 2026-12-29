@@ -8,7 +8,7 @@ on:
         type: string
         required: true
       target:
-        description: 'Device to update ("all": every build that is not published yet)'
+        description: 'Device to update ("all": the last build of every device)'
         type: choice
         default: 'all'
         options:
@@ -37,6 +37,14 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
+
+      - name: Setup rclone
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
 
       - name: Publish
         env:

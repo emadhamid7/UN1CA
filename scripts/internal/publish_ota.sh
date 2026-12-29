@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Sends the ROMs saved by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
-# - ROM zips (in parts): one GitHub release for each build
+# Sends the ROMs uploaded by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
+# - ROM zips: Google Drive and GoFile
 # - manifest.json and <version>.txt (changelog): GitHub release "ota"
 
 set -eo pipefail
 
 REPO="$GITHUB_REPOSITORY"
+DRIVE="${RCLONE_REMOTE:-mydrive}:${DRIVE_BUILDS_FOLDER:-unica builds}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 TMP="$(mktemp -d)"
 PUBLISHED=0
+FAILED=0
 
 # [
 ERROR()
@@ -27,19 +29,20 @@ UPLOAD()
     done
     ERROR "Could not upload $(basename "$1")"
 }
+
+# GET_DRIVE_SIZE <url>
+# Same request as the app, a web page (no permission, too many downloads) has no Content-Range
+GET_DRIVE_SIZE()
+{
+    curl -sSL --retry 3 -r 0-0 -D - -o /dev/null "$1" | tr -d "\r" | \
+        sed -n -E "s/^content-range: bytes 0-0\/([0-9]+)$/\1/Ip" | tail -n 1
+}
 # ]
 
 # One line for each |
 tr "|" "\n" <<< "$CHANGELOG" | sed -E "s/^[[:space:]]+//; s/[[:space:]]+$//; /^$/d; /^[-•]/! s/^/• /" > "$TMP/changelog.txt"
 [ -s "$TMP/changelog.txt" ] || ERROR "The changelog is empty"
 cat "$TMP/changelog.txt"
-
-PREFIX="ota-"
-[[ "$TARGET" != "all" ]] && PREFIX+="$TARGET-"
-gh api --paginate "repos/$REPO/releases?per_page=100" \
-    --jq ".[] | select(.draft and (.tag_name | startswith(\"$PREFIX\"))) | {id, body, assets: [.assets[] | select(.state == \"uploaded\")] | length}" \
-    > "$TMP/drafts.json"
-[ -s "$TMP/drafts.json" ] || ERROR "There is no unpublished build for: $TARGET. Run \"Build UN1CA\" first"
 
 if ! gh release view ota -R "$REPO" > /dev/null 2>&1; then
     gh release create ota -R "$REPO" --prerelease --title "UN1CA Updates" \
@@ -49,45 +52,68 @@ MANIFEST="$TMP/manifest.json"
 if [ "$(gh release view ota -R "$REPO" --json assets --jq '.assets[] | select(.name == "manifest.json") | .name')" ]; then
     gh release download ota -R "$REPO" -p manifest.json -O "$MANIFEST"
 else
+    # The app shows an error without this file
     echo '{"response":[]}' > "$MANIFEST"
+    UPLOAD "$MANIFEST"
 fi
 
-while IFS= read -r d <&3; do
-    ID="$(jq -r '.id' <<< "$d")"
-    INFO="$(jq -c '.body | fromjson' <<< "$d")"
-    DEVICE="$(jq -r '.device' <<< "$INFO")"
-    VERSION="$(jq -r '.version' <<< "$INFO")"
+# Last build of each device
+FILTER="*.json"
+[[ "$TARGET" != "all" ]] && FILTER="$TARGET.json"
+mkdir "$TMP/builds"
+rclone mkdir "$DRIVE"
+rclone copy "$DRIVE" "$TMP/builds" --include "$FILTER"
+find "$TMP/builds" -name "*.json" | while IFS= read -r f; do
+    jq -c --arg folder "$(basename "$(dirname "$f")")" '. + {folder: $folder}' "$f"
+done | jq -s -c 'group_by(.device) | map(max_by(.datetime)) | .[]' > "$TMP/builds.txt"
 
-    if [ "$(jq '.assets' <<< "$d")" != "$(jq '.parts' <<< "$INFO")" ]; then
-        echo "- $DEVICE: skipped, its upload was not completed. Build it again" | tee -a "$SUMMARY"
+if [ ! -s "$TMP/builds.txt" ]; then
+    echo "- There are no builds in Google Drive for: $TARGET. The app will say that there are no updates" | tee -a "$SUMMARY"
+    exit 0
+fi
+
+while IFS= read -r b <&3; do
+    DEVICE="$(jq -r '.device' <<< "$b")"
+    VERSION="$(jq -r '.version' <<< "$b")"
+    FILE="$DRIVE/$(jq -r '.folder + "/" + .filename' <<< "$b")"
+
+    if [ "$(jq --argjson b "$b" '[.response[] | select(.device == $b.device and .datetime >= $b.datetime)] | length' "$MANIFEST")" != "0" ]; then
+        echo "- $DEVICE: skipped, $VERSION has already been published" | tee -a "$SUMMARY"
         continue
     fi
-    if [ "$(jq --argjson i "$INFO" '[.response[] | select(.device == $i.device and .datetime > $i.datetime)] | length' "$MANIFEST")" != "0" ]; then
-        echo "- $DEVICE: skipped, a newer build has already been published" | tee -a "$SUMMARY"
+
+    # Allow downloads to anyone with the link
+    ID="$(rclone link "$FILE" | sed -n -E "s/.*(id=|\/d\/)([A-Za-z0-9_-]+).*/\2/p")" || true
+    URL="https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t"
+    if [ ! "$ID" ] || [ "$(GET_DRIVE_SIZE "$URL")" != "$(jq -r '.size' <<< "$b")" ]; then
+        echo "::error::$DEVICE: the zip can not be downloaded from Google Drive"
+        echo "- $DEVICE: not published, the zip can not be downloaded from Google Drive" >> "$SUMMARY"
+        FAILED=1
         continue
     fi
-
-    # Make the release public, the download links are only valid from here on
-    URLS="$(gh api -X PATCH "repos/$REPO/releases/$ID" -F draft=false -f name="UN1CA $VERSION ($DEVICE)" -F body="@$TMP/changelog.txt" \
-        --jq '[.assets[]] | sort_by(.name) | map(.browser_download_url) | tojson')"
+    GOFILE="$(jq -r '.gofile // empty' <<< "$b")"
+    # The app reads the GoFile page after the #
+    [ ! "$GOFILE" ] || URL+="#$GOFILE"
 
     cp "$TMP/changelog.txt" "$TMP/$VERSION.txt"
     UPLOAD "$TMP/$VERSION.txt"
 
     # Phones see the update from here on
-    jq --argjson i "$INFO" --argjson urls "$URLS" \
-        '.response = [.response[] | select(.device != $i.device)] + [($i | del(.parts)) + {urls: $urls, incremental: 0}]' \
+    jq --argjson b "$b" --arg url "$URL" \
+        '.response = [.response[] | select(.device != $b.device)] + [($b | del(.folder, .gofile)) + {urls: [$url], incremental: 0}]' \
         "$MANIFEST" > "$TMP/new.json"
     mv "$TMP/new.json" "$MANIFEST"
     UPLOAD "$MANIFEST"
 
     PUBLISHED=$((PUBLISHED + 1))
     echo "- $DEVICE: $VERSION published" | tee -a "$SUMMARY"
-done 3< "$TMP/drafts.json"
+done 3< "$TMP/builds.txt"
 
-[ "$PUBLISHED" != "0" ] || ERROR "Nothing has been published"
-{
-    echo
-    cat "$TMP/changelog.txt"
-} >> "$SUMMARY"
+if [ "$PUBLISHED" != "0" ]; then
+    {
+        echo
+        cat "$TMP/changelog.txt"
+    } >> "$SUMMARY"
+fi
 rm -rf "$TMP"
+exit "$FAILED"

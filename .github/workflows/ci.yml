@@ -69,13 +69,23 @@ jobs:
           esac
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "count=$(jq "length" <<< "$matrix")" >> "$GITHUB_OUTPUT"
+
+      # Done once here, the builds would create the same folder more than once
+      - name: Prepare Google Drive folder
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+          BUILDS: ${{ steps.generate-matrix.outputs.count }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          bash ./scripts/internal/save_ota.sh prepare
 
   build:
     name: Build
     needs: [shellcheck, generate-matrix]
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
 
     strategy:
       fail-fast: false
@@ -195,6 +205,7 @@ jobs:
           echo "### ${{ matrix.target }}, failed patches (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload ROM zip to GoFile
+        id: gofile
         run: |
           ZIP="$(find out -maxdepth 1 -name "UN1CA_*.zip" ! -name "*target_files*" | head -n 1)"
           if [ -z "$ZIP" ]; then
@@ -204,18 +215,22 @@ jobs:
           fi
           ls -lh "$ZIP"
           for i in 1 2 3; do
-            RESPONSE="$(curl -sS -F "file=@$ZIP" https://upload.gofile.io/uploadfile)" && break
+            RESPONSE="$(curl -sS -F "file=@$ZIP" https://upload.gofile.io/uploadfile)" && \
+              jq -e '.data.downloadPage' <<< "$RESPONSE" > /dev/null && break
             sleep 10
           done
           echo "$RESPONSE"
-          LINK="$(jq -r '.data.downloadPage' <<< "$RESPONSE")"
+          LINK="$(jq -r '.data.downloadPage // empty' <<< "$RESPONSE" || true)"
+          if [ -z "$LINK" ]; then
+            echo "::warning::GoFile upload failed, use the Google Drive one"
+            exit 0
+          fi
           echo "Download: $LINK"
+          echo "link=$LINK" >> "$GITHUB_OUTPUT"
           echo "### ${{ matrix.target }} (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
 
       # Sent to the phones by the "Publish OTA" workflow
-      - name: Save ROM zip for OTA
+      - name: Upload ROM zip to Google Drive
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          sudo rm -rf "${FW_DIR:?}" "${ODIN_DIR:?}" "${APKTOOL_DIR:?}" "${WORK_DIR:?}" out/*-target_files.zip
-          bash ./scripts/internal/save_ota.sh
+          GOFILE: ${{ steps.gofile.outputs.link }}
+        run: bash ./scripts/internal/save_ota.sh upload

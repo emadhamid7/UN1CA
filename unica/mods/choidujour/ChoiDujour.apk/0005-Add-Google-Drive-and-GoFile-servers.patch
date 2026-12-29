@@ -1,0 +1,279 @@
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Subject: [PATCH] Add Google Drive and GoFile servers
+
+The address of each update is "<Google Drive file>#<GoFile page>".
+Google Drive downloads in the app. GoFile opens in the browser, its files are
+installed with "Local update", which is now always shown in the menu.
+Ask for the file size with GET, not every server replies to HEAD.
+
+diff --git a/smali/UnicaDownloadServer.smali b/smali/UnicaDownloadServer.smali
+new file mode 100644
+index 0000000..0fcfbb1
+--- /dev/null
++++ b/smali/UnicaDownloadServer.smali
+@@ -0,0 +1,214 @@
++.class public final LUnicaDownloadServer;
++.super Ljava/lang/Object;
++
++# interfaces
++.implements Landroid/content/DialogInterface$OnClickListener;
++
++# static fields
++.field private static sServerChosen:Z
++
++# instance fields
++.field private final mActivity:Lio/mesalabs/choidujour/activity/HomeActivity;
++
++.field private final mPage:Ljava/lang/String;
++
++# direct methods
++.method private constructor <init>(Lio/mesalabs/choidujour/activity/HomeActivity;Ljava/lang/String;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, LUnicaDownloadServer;->mActivity:Lio/mesalabs/choidujour/activity/HomeActivity;
++
++    iput-object p2, p0, LUnicaDownloadServer;->mPage:Ljava/lang/String;
++
++    return-void
++.end method
++
++# Returns true if the dialog has been shown, the download starts after a server is chosen
++.method public static show(Lio/mesalabs/choidujour/activity/HomeActivity;)Z
++    .locals 7
++
++    const/4 v0, 0x0
++
++    sget-boolean v1, LUnicaDownloadServer;->sServerChosen:Z
++
++    sput-boolean v0, LUnicaDownloadServer;->sServerChosen:Z
++
++    if-nez v1, :no_dialog
++
++    invoke-virtual {p0}, Lio/mesalabs/choidujour/activity/HomeActivity;->F()Lnz;
++
++    move-result-object v1
++
++    iget-object v1, v1, Lnz;->c:Li21;
++
++    invoke-virtual {v1}, Li21;->b()Ljava/lang/Object;
++
++    move-result-object v1
++
++    # Only for new downloads, not when resuming one
++    instance-of v2, v1, Ljz;
++
++    if-eqz v2, :no_dialog
++
++    check-cast v1, Ljz;
++
++    iget-object v1, v1, Ljz;->a:Lx71;
++
++    iget-object v1, v1, Lx71;->b:[Ljava/lang/String;
++
++    if-eqz v1, :no_dialog
++
++    array-length v2, v1
++
++    if-eqz v2, :no_dialog
++
++    # <Google Drive file>#<GoFile page>
++    aget-object v1, v1, v0
++
++    const/16 v2, 0x23
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->indexOf(I)I
++
++    move-result v2
++
++    if-ltz v2, :no_dialog
++
++    add-int/lit8 v2, v2, 0x1
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object v1
++
++    new-instance v2, Lr3;
++
++    invoke-direct {v2, p0}, Lr3;-><init>(Landroid/content/Context;)V
++
++    iget-object v3, v2, Lr3;->f:Ljava/lang/Object;
++
++    check-cast v3, Ln3;
++
++    const-string v4, "Download server"
++
++    iput-object v4, v3, Ln3;->d:Ljava/lang/CharSequence;
++
++    const/4 v4, 0x2
++
++    new-array v4, v4, [Ljava/lang/CharSequence;
++
++    const-string v5, "Google Drive"
++
++    aput-object v5, v4, v0
++
++    const/4 v6, 0x1
++
++    const-string v5, "GoFile"
++
++    aput-object v5, v4, v6
++
++    iput-object v4, v3, Ln3;->n:[Ljava/lang/CharSequence;
++
++    new-instance v4, LUnicaDownloadServer;
++
++    invoke-direct {v4, p0, v1}, LUnicaDownloadServer;-><init>(Lio/mesalabs/choidujour/activity/HomeActivity;Ljava/lang/String;)V
++
++    iput-object v4, v3, Ln3;->p:Landroid/content/DialogInterface$OnClickListener;
++
++    # Same list as "Alternative updates"
++    const/4 v4, -0x1
++
++    iput v4, v3, Ln3;->u:I
++
++    iput-boolean v6, v3, Ln3;->t:Z
++
++    const v4, 0x7f120060
++
++    invoke-virtual {p0, v4}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;
++
++    move-result-object v4
++
++    iput-object v4, v3, Ln3;->i:Ljava/lang/CharSequence;
++
++    invoke-virtual {v2}, Lr3;->b()Ls3;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
++
++    iput-object v1, p0, Lio/mesalabs/choidujour/activity/HomeActivity;->M:Ls3;
++
++    return v6
++
++    :no_dialog
++    return v0
++.end method
++
++
++# virtual methods
++.method public final onClick(Landroid/content/DialogInterface;I)V
++    .locals 4
++
++    invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
++
++    iget-object v0, p0, LUnicaDownloadServer;->mActivity:Lio/mesalabs/choidujour/activity/HomeActivity;
++
++    const/4 v1, 0x1
++
++    if-eqz p2, :google_drive
++
++    if-ne p2, v1, :end
++
++    # GoFile only allows downloads from its own page
++    :try_start
++    iget-object v2, p0, LUnicaDownloadServer;->mPage:Ljava/lang/String;
++
++    invoke-static {v2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v2
++
++    new-instance v3, Landroid/content/Intent;
++
++    const-string p1, "android.intent.action.VIEW"
++
++    invoke-direct {v3, p1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
++
++    invoke-virtual {v0, v3}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
++
++    const-string v2, "After the download, tap the menu button here and select Local update"
++
++    invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v2
++
++    invoke-virtual {v2}, Landroid/widget/Toast;->show()V
++    :try_end
++    .catch Landroid/content/ActivityNotFoundException; {:try_start .. :try_end} :no_browser
++
++    :end
++    return-void
++
++    :no_browser
++    const v2, 0x7f1200fc
++
++    invoke-static {v0, v2, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;II)Landroid/widget/Toast;
++
++    move-result-object v2
++
++    invoke-virtual {v2}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    :google_drive
++    sput-boolean v1, LUnicaDownloadServer;->sServerChosen:Z
++
++    new-instance v1, Lty;
++
++    const/4 v2, 0x3
++
++    invoke-direct {v1, v0, v2}, Lty;-><init>(Lio/mesalabs/choidujour/activity/HomeActivity;I)V
++
++    invoke-virtual {v1}, Lty;->a()V
++
++    return-void
++.end method
+diff --git a/smali/io/mesalabs/choidujour/activity/HomeActivity.smali b/smali/io/mesalabs/choidujour/activity/HomeActivity.smali
+index 9cafa52..20136d5 100644
+--- a/smali/io/mesalabs/choidujour/activity/HomeActivity.smali
++++ b/smali/io/mesalabs/choidujour/activity/HomeActivity.smali
+@@ -2249,8 +2249,6 @@
+ 
+     if-ne v6, v7, :cond_2
+ 
+-    if-eqz v0, :cond_0
+-
+     sget-object v6, Li81;->e:Li81;
+ 
+     if-eq v1, v6, :cond_1
+diff --git a/smali/qz.smali b/smali/qz.smali
+index e14ac01..f197306 100644
+--- a/smali/qz.smali
++++ b/smali/qz.smali
+@@ -267,11 +267,7 @@
+ 
+     invoke-static {v14}, Lqz;->setIdentityEncoding(Ljava/net/HttpURLConnection;)V
+ 
+-    const-wide v18, 0x5c18fe7fd5d38297L    # 4.5416768649116196E135
+-
+-    invoke-static/range {v18 .. v19}, Lpj;->p(J)Ljava/lang/String;
+-
+-    move-result-object v15
++    const-string v15, "GET"
+ 
+     invoke-virtual {v14, v15}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+ 
+diff --git a/smali/ty.smali b/smali/ty.smali
+index 75cc449..f2c23de 100644
+--- a/smali/ty.smali
++++ b/smali/ty.smali
+@@ -264,6 +264,16 @@
+     :pswitch_1
+     sget v0, Lio/mesalabs/choidujour/activity/HomeActivity;->N:I
+ 
++    invoke-static {p0}, LUnicaDownloadServer;->show(Lio/mesalabs/choidujour/activity/HomeActivity;)Z
++
++    move-result v0
++
++    if-eqz v0, :unica_download
++
++    return-void
++
++    :unica_download
++
+     invoke-static {p0}, Ljm0;->b(Landroid/content/Context;)Ljava/lang/String;
+ 
+     move-result-object v0
