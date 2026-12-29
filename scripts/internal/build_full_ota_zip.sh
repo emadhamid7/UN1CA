@@ -176,6 +176,9 @@ GENERATE_UPDATER_SCRIPT()
 
         for b in $KERNEL_BINS; do
             if [ -f "$TMP_DIR/$b.img" ]; then
+                if [[ "$b" == "optics" ]] || [[ "$b" == "prism" ]]; then
+                    echo    "ifelse(is_mounted(\"/$b\"), unmount(\"/$b\"));"
+                fi
                 echo -n 'ui_print("Full Patching '
                 echo -n "$b.img img..."
                 echo    '");'
@@ -268,12 +271,6 @@ PRINT_BUILD_INFO "$BUILD_INFO" > "$TMP_DIR/build_info.txt" || exit 1
 
 LOG "- Generating OTA metadata"
 GENERATE_OTA_METADATA
-
-PLATFORM_ROOT="$SRC_DIR/platform/$(grep "^TARGET_PLATFORM=" "$SRC_DIR/target/$TARGET_CODENAME/config.sh" | cut -d "=" -f 2 | sed "s/\"//g")/installer/root"
-if [ -d "$PLATFORM_ROOT" ]; then
-    LOG "- Copying platform custom install files"
-    EVAL "cp -a \"$PLATFORM_ROOT/\"* \"$TMP_DIR\"" || exit 1
-fi
 
 if [ -d "$SRC_DIR/target/$TARGET_CODENAME/installer/root" ]; then
     LOG "- Copying target custom install files"

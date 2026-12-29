@@ -1,12 +1,6 @@
 
 ui_print("Cleaning partitions...");
-ifelse(is_mounted("/optics"), unmount("/optics"));
-ifelse(is_mounted("/prism"), unmount("/prism"));
 ifelse(is_mounted("/odm"), unmount("/odm"));
 ifelse(is_mounted("/omr"), unmount("/omr"));
 format("ext4", "EMMC", "/dev/block/by-name/odm", "0", "/odm");
 format("ext4", "EMMC", "/dev/block/by-name/omr", "0", "/omr");
-ui_print("Full Patching optics.img img...");
-package_extract_file("optics.img", "/dev/block/bootdevice/by-name/optics");
-ui_print("Full Patching prism.img img...");
-package_extract_file("prism.img", "/dev/block/bootdevice/by-name/prism");
