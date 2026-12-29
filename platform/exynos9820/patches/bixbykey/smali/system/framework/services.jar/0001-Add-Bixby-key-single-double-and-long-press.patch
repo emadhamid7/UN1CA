@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Emad <198732144+emadhamid7@users.noreply.github.com>
-Date: Mon, 28 Dec 2026 00:00:00 +0000
-Subject: [PATCH] Add Bixby key single and double press
+Date: Wed, 30 Dec 2026 00:45:00 +0530
+Subject: [PATCH] Add Bixby key single, double and long press
 
 The physical Bixby key (scan code 703) runs the actions picked in Settings.
 The side key long press is always the power menu.
@@ -10,12 +10,14 @@ diff --git a/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali b/sm
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
-@@ -0,0 +1,991 @@
+@@ -0,0 +1,1095 @@
 +.class public final Lcom/android/server/policy/BixbyKeyHandler;
 +.super Landroid/os/Handler;
 +
 +
 +# static fields
++.field private static final LONG:I = 0x3
++
 +.field private static final SINGLE:I = 0x2
 +
 +.field private static sInstance:Lcom/android/server/policy/BixbyKeyHandler;
@@ -27,6 +29,8 @@ new file mode 100644
 +.field private mHandled:Z
 +
 +.field private final mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++.field private mRingerMode:I
 +
 +.field private mWaiting:Z
 +
@@ -46,6 +50,11 @@ new file mode 100644
 +    iget-object v0, p1, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;
 +
 +    iput-object v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mContext:Landroid/content/Context;
++
++    # RINGER_MODE_NORMAL
++    const/4 v0, 0x2
++
++    iput v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mRingerMode:I
 +
 +    return-void
 +.end method
@@ -220,7 +229,7 @@ new file mode 100644
 +    return-void
 +.end method
 +
-+.method private runDouble()V
++.method private runAction(Ljava/lang/String;)V
 +    .locals 7
 +
 +    const/4 v4, 0x0
@@ -240,7 +249,11 @@ new file mode 100644
 +    return-void
 +
 +    :cond_1
-+    const-string v0, "bixby_key_config_doublepress_value"
++    const-string v0, "_value"
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
 +
 +    invoke-direct {p0, v0}, Lcom/android/server/policy/BixbyKeyHandler;->getString(Ljava/lang/String;)Ljava/lang/String;
 +
@@ -256,6 +269,19 @@ new file mode 100644
 +
 +    iget-object v2, v0, Lcom/android/server/policy/PhoneWindowManager;->mExt:Lcom/android/server/policy/PhoneWindowManagerExt;
 +
++    const-string v0, "silent/silent"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_not_silent
++
++    invoke-direct {p0}, Lcom/android/server/policy/BixbyKeyHandler;->toggleSilentMode()V
++
++    goto/16 :goto_0
++
++    :cond_not_silent
 +    const-string v0, "torch/torch"
 +
 +    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -302,7 +328,11 @@ new file mode 100644
 +
 +    :cond_3
 +    :try_start_1
-+    const-string v0, "bixby_key_config_doublepress_intent"
++    const-string v0, "_intent"
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
 +
 +    invoke-direct {p0, v0}, Lcom/android/server/policy/BixbyKeyHandler;->getString(Ljava/lang/String;)Ljava/lang/String;
 +
@@ -415,7 +445,11 @@ new file mode 100644
 +
 +    invoke-virtual {v4, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 +
-+    const-string v1, "bixby_key_config_doublepress_intent_type"
++    const-string v1, "_intent_type"
++
++    invoke-virtual {p1, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v1
 +
 +    const/4 v3, 0x1
 +
@@ -777,9 +811,7 @@ new file mode 100644
 +    goto/16 :goto_1
 +
 +    :pswitch_6
-+    const/16 v0, 0xa4
-+
-+    invoke-direct {p0, v0}, Lcom/android/server/policy/BixbyKeyHandler;->inject(I)V
++    invoke-direct {p0}, Lcom/android/server/policy/BixbyKeyHandler;->toggleSilentMode()V
 +
 +    goto/16 :goto_1
 +
@@ -884,6 +916,41 @@ new file mode 100644
 +    .end packed-switch
 +.end method
 +
++.method private toggleSilentMode()V
++    .locals 3
++
++    iget-object v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mContext:Landroid/content/Context;
++
++    const-string v1, "audio"
++
++    invoke-virtual {v0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/media/AudioManager;
++
++    invoke-virtual {v0}, Landroid/media/AudioManager;->getRingerModeInternal()I
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    # Sound or vibrate, it comes back when silent mode is turned off
++    iput v1, p0, Lcom/android/server/policy/BixbyKeyHandler;->mRingerMode:I
++
++    const/4 v1, 0x0
++
++    :goto_0
++    invoke-virtual {v0, v1}, Landroid/media/AudioManager;->setRingerModeInternal(I)V
++
++    return-void
++
++    :cond_0
++    iget v1, p0, Lcom/android/server/policy/BixbyKeyHandler;->mRingerMode:I
++
++    goto :goto_0
++.end method
++
 +.method private wakeUp()Z
 +    .locals 5
 +
@@ -927,7 +994,9 @@ new file mode 100644
 +
 +# virtual methods
 +.method public handleMessage(Landroid/os/Message;)V
-+    .locals 4
++    .locals 5
++
++    const/4 v4, 0x3
 +
 +    const/4 v3, 0x1
 +
@@ -939,11 +1008,10 @@ new file mode 100644
 +
 +    if-nez v0, :cond_1
 +
++    # Key down
 +    iget-boolean v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mWaiting:Z
 +
 +    iput-boolean v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mHandled:Z
-+
-+    iget-boolean v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mWaiting:Z
 +
 +    if-eqz v0, :cond_0
 +
@@ -951,31 +1019,67 @@ new file mode 100644
 +
 +    invoke-virtual {p0, v2}, Lcom/android/server/policy/BixbyKeyHandler;->removeMessages(I)V
 +
-+    invoke-direct {p0}, Lcom/android/server/policy/BixbyKeyHandler;->runDouble()V
++    const-string v0, "bixby_key_config_doublepress"
++
++    invoke-direct {p0, v0}, Lcom/android/server/policy/BixbyKeyHandler;->runAction(Ljava/lang/String;)V
++
++    return-void
 +
 +    :cond_0
++    const-string v0, "bixby_key_config_longpress"
++
++    invoke-direct {p0, v0, v1}, Lcom/android/server/policy/BixbyKeyHandler;->getInt(Ljava/lang/String;I)I
++
++    move-result v0
++
++    if-ne v0, v3, :goto_0
++
++    invoke-virtual {p0, v4}, Lcom/android/server/policy/BixbyKeyHandler;->removeMessages(I)V
++
++    invoke-static {}, Landroid/view/ViewConfiguration;->getLongPressTimeout()I
++
++    move-result v0
++
++    int-to-long v0, v0
++
++    invoke-virtual {p0, v4, v0, v1}, Lcom/android/server/policy/BixbyKeyHandler;->sendEmptyMessageDelayed(IJ)Z
++
 +    :goto_0
 +    return-void
 +
 +    :cond_1
-+    iget v0, p1, Landroid/os/Message;->what:I
++    if-ne v0, v4, :cond_2
 +
-+    if-ne v0, v2, :cond_2
++    # Still held
++    iput-boolean v3, p0, Lcom/android/server/policy/BixbyKeyHandler;->mHandled:Z
 +
++    const-string v0, "bixby_key_config_longpress"
++
++    invoke-direct {p0, v0}, Lcom/android/server/policy/BixbyKeyHandler;->runAction(Ljava/lang/String;)V
++
++    return-void
++
++    :cond_2
++    if-ne v0, v2, :cond_3
++
++    # There was no second press
 +    iput-boolean v1, p0, Lcom/android/server/policy/BixbyKeyHandler;->mWaiting:Z
 +
 +    invoke-direct {p0}, Lcom/android/server/policy/BixbyKeyHandler;->runSingle()V
 +
-+    goto :goto_0
++    return-void
 +
-+    :cond_2
++    :cond_3
++    # Key up
++    invoke-virtual {p0, v4}, Lcom/android/server/policy/BixbyKeyHandler;->removeMessages(I)V
++
 +    iget-boolean v0, p0, Lcom/android/server/policy/BixbyKeyHandler;->mHandled:Z
 +
-+    if-nez v0, :cond_0
++    if-nez v0, :goto_0
 +
 +    iget v0, p1, Landroid/os/Message;->arg1:I
 +
-+    if-nez v0, :cond_0
++    if-nez v0, :goto_0
 +
 +    const-string v0, "bixby_key_config_doublepress"
 +
@@ -983,13 +1087,13 @@ new file mode 100644
 +
 +    move-result v0
 +
-+    if-eq v0, v3, :cond_3
++    if-eq v0, v3, :cond_4
 +
 +    invoke-direct {p0}, Lcom/android/server/policy/BixbyKeyHandler;->runSingle()V
 +
-+    goto :goto_0
++    return-void
 +
-+    :cond_3
++    :cond_4
 +    iput-boolean v3, p0, Lcom/android/server/policy/BixbyKeyHandler;->mWaiting:Z
 +
 +    invoke-static {}, Landroid/view/ViewConfiguration;->getMultiPressTimeout()I
@@ -1000,7 +1104,7 @@ new file mode 100644
 +
 +    invoke-virtual {p0, v2, v0, v1}, Lcom/android/server/policy/BixbyKeyHandler;->sendEmptyMessageDelayed(IJ)Z
 +
-+    goto :goto_0
++    return-void
 +.end method
 diff --git a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali b/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
 index 54057a8..8754f12 100644

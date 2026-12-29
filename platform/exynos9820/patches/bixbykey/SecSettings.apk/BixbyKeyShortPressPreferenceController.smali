@@ -143,3 +143,28 @@
 
     return-object v0
 .end method
+
+.method public updateState(Landroidx/preference/Preference;)V
+    .locals 2
+
+    invoke-super {p0, p1}, Lcom/android/settingslib/core/AbstractPreferenceController;->updateState(Landroidx/preference/Preference;)V
+
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+
+    invoke-static {v0}, Lcom/samsung/android/settings/usefulfeature/functionkey/BixbyKeyHelper;->getSinglePress(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    # Blue like the other options, gray when it is disabled
+    const-string v1, "bixby_key_short_disabled"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    xor-int/lit8 v0, v0, 0x1
+
+    invoke-static {p1, v0}, Landroidx/preference/SecPreferenceUtils;->applySummaryColor(Landroidx/preference/Preference;Z)V
+
+    return-void
+.end method
