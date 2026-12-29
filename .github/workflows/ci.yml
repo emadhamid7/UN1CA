@@ -74,6 +74,8 @@ jobs:
     name: Build
     needs: [shellcheck, generate-matrix]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
 
     strategy:
       fail-fast: false
@@ -183,13 +185,14 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Upload failed patches
+      - name: Upload failed patches to GoFile
         if: failure()
-        uses: actions/upload-artifact@v6
-        with:
-          name: failed-patches-${{ matrix.target }}
-          path: out/failed_patches
-          if-no-files-found: ignore
+        run: |
+          [ -d out/failed_patches ] || exit 0
+          (cd out && zip -qr "failed-patches-${{ matrix.target }}.zip" failed_patches)
+          LINK="$(curl -sS --retry 3 -F "file=@out/failed-patches-${{ matrix.target }}.zip" https://upload.gofile.io/uploadfile | jq -r '.data.downloadPage')"
+          echo "Failed patches: $LINK"
+          echo "### ${{ matrix.target }}, failed patches (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload ROM zip to GoFile
         run: |
@@ -208,3 +211,11 @@ jobs:
           LINK="$(jq -r '.data.downloadPage' <<< "$RESPONSE")"
           echo "Download: $LINK"
           echo "### ${{ matrix.target }} (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
+
+      # Sent to the phones by the "Publish OTA" workflow
+      - name: Save ROM zip for OTA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo rm -rf "${FW_DIR:?}" "${ODIN_DIR:?}" "${APKTOOL_DIR:?}" "${WORK_DIR:?}" out/*-target_files.zip
+          bash ./scripts/internal/save_ota.sh

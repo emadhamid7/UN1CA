@@ -1,16 +1,54 @@
 # shellcheck disable=SC2034
 SKIPUNZIP=1
 
-if ! $ROM_IS_OFFICIAL; then
-    LOG "\033[0;33m! Build is not official. Skipping\033[0m"
-    return 0
+# GitHub release with manifest.json and the changelogs, filled by .github/workflows/ota.yml
+# Do not use raw.githubusercontent.com, some internet providers block it
+OTA_URL="https://github.com/emadhamid7/UN1CA/releases/download/ota/"
+
+# Key used to sign the flashable zip, see scripts/internal/build_full_ota_zip.sh
+OTA_CERT="aosp_testkey"
+if $ROM_IS_OFFICIAL; then
+    OTA_CERT="unica_ota"
 fi
+
+# [
+# SET_OTA_URL <smali> <string id> <url>
+# The addresses are encoded in the app, use a normal string in place of the decoded one
+SET_OTA_URL()
+{
+    local FILE="$APKTOOL_DIR/system/priv-app/ChoiDujour/ChoiDujour.apk/$1"
+
+    LOG "- Setting \"$3\" in $1"
+    ID="$2" URL="$3" perl -0777 -i -pe \
+        's/(const-wide[^\n]*\Q$ENV{ID}\E.*?)move-result-object (\S+)/$1const-string $2, "$ENV{URL}"/s' "$FILE" || return 1
+    if ! grep -q -F "\"$3\"" "$FILE"; then
+        ABORT "OTA address not found in $1. ChoiDujour.apk has been updated, the string ids must be updated as well"
+    fi
+}
+# ]
 
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 
+# uncrypt needs it to prepare the ROM zip for the recovery
+LOG "- Allowing uncrypt to read the userdata partition info"
+if ! grep -q -F "(allow uncrypt userdata_block_device (blk_file (getattr)))" "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"; then
+    printf "\n(allow uncrypt userdata_block_device (blk_file (getattr)))\n" >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+fi
+
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
-EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/unica_ota.x509.pem\""
+EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/$OTA_CERT.x509.pem\""
+
+DECODE_APK "system" "system/priv-app/ChoiDujour/ChoiDujour.apk"
+# Fixes from https://github.com/GoRhanHee-World/UN1CA (unica/mods/choidujour)
+for f in "$MODPATH/ChoiDujour.apk/"*.patch; do
+    APPLY_PATCH "system" "system/priv-app/ChoiDujour/ChoiDujour.apk" "$f"
+done
+unset f
+
+SET_OTA_URL "smali/t81.smali" "0x5c18d66cd5d38297L" "${OTA_URL}manifest.json"
+SET_OTA_URL "smali/org/lineageos/updater/UpdatesCheckReceiver.smali" "0x5c18d66cd5d38297L" "${OTA_URL}manifest.json"
+SET_OTA_URL "smali/io/mesalabs/choidujour/activity/WhatsNewActivity.smali" "0x5c18db24d5d38297L" "$OTA_URL"
 
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
@@ -50,4 +88,5 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSettings.apk" -type f)
 
-unset PATCH_INST CONTENT
+unset PATCH_INST CONTENT OTA_URL OTA_CERT
+unset -f SET_OTA_URL

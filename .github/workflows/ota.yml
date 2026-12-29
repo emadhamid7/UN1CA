@@ -1,0 +1,46 @@
+name: Publish OTA
+
+on:
+  workflow_dispatch:
+    inputs:
+      changelog:
+        description: 'Changelog. Put | between the lines: Fixed camera | Faster wallpapers | New CSC'
+        type: string
+        required: true
+      target:
+        description: 'Device to update ("all": every build that is not published yet)'
+        type: choice
+        default: 'all'
+        options:
+          - 'all'
+          - 'beyond0lte'
+          - 'beyond1lte'
+          - 'beyond2lte'
+          - 'beyondx'
+          - 'd1'
+          - 'd1xks'
+          - 'd2s'
+          - 'd2x'
+          - 'd2xks'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ota
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGELOG: ${{ inputs.changelog }}
+          TARGET: ${{ inputs.target }}
+        run: bash ./scripts/internal/publish_ota.sh
