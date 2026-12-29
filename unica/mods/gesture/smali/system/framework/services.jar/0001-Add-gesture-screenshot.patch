@@ -1,0 +1,514 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad <198732144+emadhamid7@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 18:15:00 +0530
+Subject: [PATCH] Add gesture screenshot
+
+Swipe down with three fingers to take a screenshot, same as Power + Volume down.
+The switch is in Settings > Advanced features > Motions and gestures.
+---
+diff --git a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
+index 76911cc..b41b78f 100644
+--- a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
++++ b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
+@@ -20309,6 +20309,8 @@
+ .method public final systemBooted()V
+     .locals 4
+ 
++    invoke-static {p0}, Lcom/android/server/policy/GestureScreenshot;->start(Lcom/android/server/policy/PhoneWindowManager;)V
++
+     invoke-virtual {p0}, Lcom/android/server/policy/PhoneWindowManager;->bindKeyguard()V
+ 
+     iget-object v0, p0, Lcom/android/server/policy/PhoneWindowManager;->mLock:Ljava/lang/Object;
+diff --git a/smali_classes2/com/android/server/policy/GestureScreenshot.smali b/smali_classes2/com/android/server/policy/GestureScreenshot.smali
+new file mode 100644
+index 0000000..34ea565
+--- /dev/null
++++ b/smali_classes2/com/android/server/policy/GestureScreenshot.smali
+@@ -0,0 +1,173 @@
++.class public final Lcom/android/server/policy/GestureScreenshot;
++.super Landroid/database/ContentObserver;
++
++# Takes a screenshot when three fingers are swiped down
++# The gesture is only watched while "gesture_screenshot" is enabled in Settings
++
++# instance fields
++.field private mMonitor:Landroid/view/InputMonitor;
++
++.field private final mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++.field private mReceiver:Lcom/android/server/policy/GestureScreenshotReceiver;
++
++
++# direct methods
++.method private constructor <init>(Landroid/os/Handler;Lcom/android/server/policy/PhoneWindowManager;)V
++    .locals 0
++
++    invoke-direct {p0, p1}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
++
++    iput-object p2, p0, Lcom/android/server/policy/GestureScreenshot;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    return-void
++.end method
++
++.method public static start(Lcom/android/server/policy/PhoneWindowManager;)V
++    .locals 5
++
++    :try_start_0
++    new-instance v0, Lcom/android/server/policy/GestureScreenshot;
++
++    invoke-static {}, Lcom/android/server/UiThread;->getHandler()Landroid/os/Handler;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1, p0}, Lcom/android/server/policy/GestureScreenshot;-><init>(Landroid/os/Handler;Lcom/android/server/policy/PhoneWindowManager;)V
++
++    iget-object v1, p0, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v1
++
++    const-string v2, "gesture_screenshot"
++
++    invoke-static {v2}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v2
++
++    const/4 v3, 0x0
++
++    const/4 v4, -0x1
++
++    invoke-virtual {v1, v2, v3, v0, v4}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;I)V
++
++    # Read the current value in the UI thread
++    invoke-virtual {v0, v3, v2}, Landroid/database/ContentObserver;->dispatchChange(ZLandroid/net/Uri;)V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "GestureScreenshot"
++
++    const-string v2, "Could not start"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onChange(Z)V
++    .locals 5
++
++    :try_start_0
++    iget-object v0, p0, Lcom/android/server/policy/GestureScreenshot;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "gesture_screenshot"
++
++    const/4 v2, 0x0
++
++    const/4 v3, -0x2
++
++    invoke-static {v0, v1, v2, v3}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++
++    move-result v0
++
++    iget-object v1, p0, Lcom/android/server/policy/GestureScreenshot;->mReceiver:Lcom/android/server/policy/GestureScreenshotReceiver;
++
++    if-eqz v0, :disable
++
++    if-nez v1, :end
++
++    const-string/jumbo v0, "input"
++
++    invoke-static {v0}, Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
++
++    move-result-object v0
++
++    check-cast v0, Lcom/android/server/input/InputManagerService;
++
++    new-instance v1, Landroid/os/Binder;
++
++    invoke-direct {v1}, Landroid/os/Binder;-><init>()V
++
++    const-string v3, "GestureScreenshot"
++
++    invoke-virtual {v0, v1, v3, v2}, Lcom/android/server/input/InputManagerService;->monitorGestureInput(Landroid/os/IBinder;Ljava/lang/String;I)Landroid/view/InputMonitor;
++
++    move-result-object v0
++
++    iput-object v0, p0, Lcom/android/server/policy/GestureScreenshot;->mMonitor:Landroid/view/InputMonitor;
++
++    new-instance v1, Lcom/android/server/policy/GestureScreenshotReceiver;
++
++    invoke-static {}, Lcom/android/server/UiThread;->getHandler()Landroid/os/Handler;
++
++    move-result-object v2
++
++    invoke-virtual {v2}, Landroid/os/Handler;->getLooper()Landroid/os/Looper;
++
++    move-result-object v2
++
++    iget-object v3, p0, Lcom/android/server/policy/GestureScreenshot;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    invoke-direct {v1, v0, v2, v3}, Lcom/android/server/policy/GestureScreenshotReceiver;-><init>(Landroid/view/InputMonitor;Landroid/os/Looper;Lcom/android/server/policy/PhoneWindowManager;)V
++
++    iput-object v1, p0, Lcom/android/server/policy/GestureScreenshot;->mReceiver:Lcom/android/server/policy/GestureScreenshotReceiver;
++
++    return-void
++
++    :disable
++    if-eqz v1, :end
++
++    const/4 v0, 0x0
++
++    iput-object v0, p0, Lcom/android/server/policy/GestureScreenshot;->mReceiver:Lcom/android/server/policy/GestureScreenshotReceiver;
++
++    invoke-virtual {v1}, Landroid/view/InputEventReceiver;->dispose()V
++
++    iget-object v1, p0, Lcom/android/server/policy/GestureScreenshot;->mMonitor:Landroid/view/InputMonitor;
++
++    iput-object v0, p0, Lcom/android/server/policy/GestureScreenshot;->mMonitor:Landroid/view/InputMonitor;
++
++    invoke-virtual {v1}, Landroid/view/InputMonitor;->dispose()V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    :end
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "GestureScreenshot"
++
++    const-string v2, "Could not change the gesture"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
+diff --git a/smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali b/smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali
+new file mode 100644
+index 0000000..3dfd471
+--- /dev/null
++++ b/smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali
+@@ -0,0 +1,308 @@
++.class public final Lcom/android/server/policy/GestureScreenshotReceiver;
++.super Landroid/view/InputEventReceiver;
++
++# instance fields
++.field private final mMonitor:Landroid/view/InputMonitor;
++
++.field private final mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++# 0: waiting for three fingers, 1: three fingers on the screen, 2: ignore until the next touch
++.field private mState:I
++
++.field private mStartTime:J
++
++.field private final mStartX:[F
++
++.field private final mStartY:[F
++
++.field private final mThreshold:F
++
++
++# direct methods
++.method public constructor <init>(Landroid/view/InputMonitor;Landroid/os/Looper;Lcom/android/server/policy/PhoneWindowManager;)V
++    .locals 2
++
++    invoke-virtual {p1}, Landroid/view/InputMonitor;->getInputChannel()Landroid/view/InputChannel;
++
++    move-result-object v0
++
++    invoke-direct {p0, v0, p2}, Landroid/view/InputEventReceiver;-><init>(Landroid/view/InputChannel;Landroid/os/Looper;)V
++
++    iput-object p1, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mMonitor:Landroid/view/InputMonitor;
++
++    iput-object p3, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    const/4 v0, 0x3
++
++    new-array v1, v0, [F
++
++    iput-object v1, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartX:[F
++
++    new-array v1, v0, [F
++
++    iput-object v1, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartY:[F
++
++    const/4 v0, 0x2
++
++    iput v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    iget-object v0, p3, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++
++    move-result-object v0
++
++    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
++
++    # 50dp
++    const/high16 v1, 0x42480000    # 50.0f
++
++    mul-float/2addr v0, v1
++
++    iput v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mThreshold:F
++
++    return-void
++.end method
++
++.method private onTouch(Landroid/view/MotionEvent;)V
++    .locals 8
++
++    invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
++
++    move-result v0
++
++    invoke-virtual {p1}, Landroid/view/MotionEvent;->getPointerCount()I
++
++    move-result v1
++
++    const/4 v2, 0x0
++
++    const/4 v3, 0x3
++
++    # ACTION_DOWN
++    if-nez v0, :not_down
++
++    iput v2, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    return-void
++
++    :not_down
++    const/4 v4, 0x2
++
++    if-eq v0, v4, :move
++
++    # ACTION_POINTER_DOWN, anything else is a finger that has been lifted
++    const/4 v5, 0x5
++
++    if-ne v0, v5, :ignore
++
++    if-lt v1, v3, :end
++
++    if-ne v1, v3, :ignore
++
++    iget v5, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    if-nez v5, :ignore
++
++    # The three fingers must touch the screen at about the same time
++    invoke-virtual {p1}, Landroid/view/MotionEvent;->getEventTime()J
++
++    move-result-wide v4
++
++    iput-wide v4, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartTime:J
++
++    invoke-virtual {p1}, Landroid/view/MotionEvent;->getDownTime()J
++
++    move-result-wide v6
++
++    sub-long/2addr v4, v6
++
++    const-wide/16 v6, 0x1f4
++
++    cmp-long v0, v4, v6
++
++    if-gtz v0, :ignore
++
++    :save
++    if-ge v2, v3, :saved
++
++    iget-object v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartX:[F
++
++    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getX(I)F
++
++    move-result v1
++
++    aput v1, v0, v2
++
++    iget-object v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartY:[F
++
++    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getY(I)F
++
++    move-result v1
++
++    aput v1, v0, v2
++
++    add-int/lit8 v2, v2, 0x1
++
++    goto :save
++
++    :saved
++    const/4 v0, 0x1
++
++    iput v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    :end
++    return-void
++
++    :move
++    iget v5, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    const/4 v6, 0x1
++
++    if-ne v5, v6, :end
++
++    if-ne v1, v3, :ignore
++
++    invoke-virtual {p1}, Landroid/view/MotionEvent;->getEventTime()J
++
++    move-result-wide v4
++
++    iget-wide v6, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartTime:J
++
++    sub-long/2addr v4, v6
++
++    const-wide/16 v6, 0x3e8
++
++    cmp-long v0, v4, v6
++
++    if-gtz v0, :ignore
++
++    # All of the fingers must go down
++    :check
++    if-ge v2, v3, :capture
++
++    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getY(I)F
++
++    move-result v0
++
++    iget-object v1, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartY:[F
++
++    aget v1, v1, v2
++
++    sub-float/2addr v0, v1
++
++    iget v1, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mThreshold:F
++
++    cmpg-float v1, v0, v1
++
++    if-ltz v1, :end
++
++    invoke-virtual {p1, v2}, Landroid/view/MotionEvent;->getX(I)F
++
++    move-result v1
++
++    iget-object v4, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mStartX:[F
++
++    aget v4, v4, v2
++
++    sub-float/2addr v1, v4
++
++    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
++
++    move-result v1
++
++    cmpl-float v0, v1, v0
++
++    if-gtz v0, :end
++
++    add-int/lit8 v2, v2, 0x1
++
++    goto :check
++
++    :capture
++    const/4 v0, 0x2
++
++    iput v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    # Not on the lock screen, same as palm swipe
++    iget-object v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    invoke-virtual {v0}, Lcom/android/server/policy/PhoneWindowManager;->isKeyguardShowingAndNotOccluded()Z
++
++    move-result v1
++
++    if-nez v1, :end
++
++    # Take the touch away from the app, so it stops scrolling
++    iget-object v1, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mMonitor:Landroid/view/InputMonitor;
++
++    invoke-virtual {v1}, Landroid/view/InputMonitor;->pilferPointers()V
++
++    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManager;->mExt:Lcom/android/server/policy/PhoneWindowManagerExt;
++
++    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManagerExt;->mWindowManagerFuncs:Lcom/android/server/wm/WindowManagerServiceExt;
++
++    iget-object v0, v0, Lcom/android/server/wm/WindowManagerServiceExt;->mScreenshotController:Lcom/android/server/wm/WmScreenshotController;
++
++    const/4 v1, 0x1
++
++    const/4 v2, 0x1
++
++    const/4 v3, 0x0
++
++    const/4 v4, 0x1
++
++    const/4 v5, 0x0
++
++    invoke-virtual/range {v0 .. v5}, Lcom/android/server/wm/WmScreenshotController;->sendTakeScreenshotRunnable(IIIILandroid/os/Bundle;)V
++
++    return-void
++
++    :ignore
++    const/4 v0, 0x2
++
++    iput v0, p0, Lcom/android/server/policy/GestureScreenshotReceiver;->mState:I
++
++    return-void
++.end method
++
++
++# virtual methods
++.method public onInputEvent(Landroid/view/InputEvent;)V
++    .locals 3
++
++    :try_start_0
++    instance-of v0, p1, Landroid/view/MotionEvent;
++
++    if-eqz v0, :finish
++
++    move-object v0, p1
++
++    check-cast v0, Landroid/view/MotionEvent;
++
++    invoke-direct {p0, v0}, Lcom/android/server/policy/GestureScreenshotReceiver;->onTouch(Landroid/view/MotionEvent;)V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    goto :finish
++
++    :catch_0
++    move-exception v0
++
++    const-string v1, "GestureScreenshot"
++
++    const-string v2, "Could not take a screenshot"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    :finish
++    const/4 v0, 0x1
++
++    invoke-virtual {p0, p1, v0}, Landroid/view/InputEventReceiver;->finishInputEvent(Landroid/view/InputEvent;Z)V
++
++    return-void
++.end method
