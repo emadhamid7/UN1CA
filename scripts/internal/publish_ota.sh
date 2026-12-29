@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Sends the ROMs uploaded by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
-# - ROM zips: copied from Google Drive to the GitHub release "ota", and GoFile
-#   GitHub only allows files under 2 GB, the app downloads the parts one after the other in a single zip
+# - ROM zips: GitHub release "ota" (see upload_github.sh) and GoFile, already uploaded by the build
 # - manifest.json and <version>.txt (changelog): GitHub release "ota"
 
 set -eo pipefail
@@ -10,7 +9,6 @@ REPO="$GITHUB_REPOSITORY"
 DRIVE="${RCLONE_REMOTE:-mydrive}:${DRIVE_BUILDS_FOLDER:-unica builds}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 TMP="$(mktemp -d)"
-PART_SIZE=1900 # MB
 PUBLISHED=0
 FAILED=0
 
@@ -33,42 +31,32 @@ UPLOAD()
     return 1
 }
 
-# UPLOAD_ZIP <file in Google Drive> <sha256>
-# Writes the address of each part in $TMP/urls.txt
-UPLOAD_ZIP()
+# GET_GITHUB_URLS <build>
+# Writes the address of each part in $TMP/urls.txt. The parts are uploaded by the build itself,
+# they are copied from Google Drive only if the build could not do it
+GET_GITHUB_URLS()
 {
-    local ZIP PART SIZE COUNT
+    local FILE ZIP
 
-    ZIP="$TMP/$(basename "$1")"
     rm -f "$TMP/urls.txt"
+    jq -r '.github // [] | .[]' <<< "$1" > "$TMP/urls.txt"
+    [ ! -s "$TMP/urls.txt" ] || return 0
 
-    if ! rclone copyto "$1" "$ZIP" --stats 30s --stats-one-line -v 2>&1 | tee "$TMP/rclone.txt"; then
+    FILE="$DRIVE/$(jq -r '.folder + "/" + .filename' <<< "$1")"
+    ZIP="$TMP/$(jq -r '.filename' <<< "$1")"
+    echo "- Copying the zip from Google Drive to GitHub"
+    if ! rclone copyto "$FILE" "$ZIP" --stats 30s --stats-one-line -v 2>&1 | tee "$TMP/rclone.txt"; then
         if grep -q -i "quota" "$TMP/rclone.txt"; then
             echo "::error::Google Drive has blocked this file because of too many downloads, run this workflow again later"
         fi
         return 1
     fi
-    if [ "$(sha256sum < "$ZIP" | cut -d " " -f 1)" != "$2" ]; then
+    if [ "$(sha256sum < "$ZIP" | cut -d " " -f 1)" != "$(jq -r '.id' <<< "$1")" ]; then
         echo "::error::The zip in Google Drive is damaged"
         return 1
     fi
-
-    SIZE="$(stat -c "%s" "$ZIP")"
-    COUNT="$(((SIZE + PART_SIZE * 1048576 - 1) / (PART_SIZE * 1048576)))"
-    for ((n = 0; n < COUNT; n++)); do
-        PART="$ZIP.00$((n + 1))"
-        dd if="$ZIP" of="$PART" bs=1M skip="$((n * PART_SIZE))" count="$PART_SIZE" status=none || return 1
-        UPLOAD "$PART" || return 1
-        rm -f "$PART"
-        echo "https://github.com/$REPO/releases/download/ota/$(basename "$PART")" >> "$TMP/urls.txt"
-    done
+    bash "$(dirname "$0")/upload_github.sh" "$ZIP" "$(jq -r '(.filename | rtrimstr(".zip")) + "_\(.datetime).zip"' <<< "$1")" "$TMP/urls.txt" || return 1
     rm -f "$ZIP"
-
-    if [ "$(gh release view ota -R "$REPO" --json assets | jq --arg name "$(basename "$ZIP").00" \
-            '[.assets[] | select(.name | startswith($name)) | .size] | add')" != "$SIZE" ]; then
-        echo "::error::The parts in GitHub are not complete"
-        return 1
-    fi
 }
 # ]
 
@@ -108,7 +96,6 @@ fi
 while IFS= read -r b <&3; do
     DEVICE="$(jq -r '.device' <<< "$b")"
     VERSION="$(jq -r '.version' <<< "$b")"
-    FILE="$DRIVE/$(jq -r '.folder + "/" + .filename' <<< "$b")"
 
     # Builds published with the Google Drive address are published again
     if [ "$(jq --argjson b "$b" '[.response[] | select(.device == $b.device and (.datetime > $b.datetime or
@@ -117,8 +104,7 @@ while IFS= read -r b <&3; do
         continue
     fi
 
-    echo "- $DEVICE: copying $VERSION to GitHub"
-    if ! UPLOAD_ZIP "$FILE" "$(jq -r '.id' <<< "$b")"; then
+    if ! GET_GITHUB_URLS "$b"; then
         rm -f "$TMP"/*.zip*
         echo "- $DEVICE: not published, the zip could not be copied to GitHub" | tee -a "$SUMMARY"
         FAILED=1
@@ -134,7 +120,7 @@ while IFS= read -r b <&3; do
     # Phones see the update from here on
     # The app reads the GoFile page after the # of the first address
     jq --argjson b "$b" --rawfile urls "$TMP/urls.txt" \
-        '.response = [.response[] | select(.device != $b.device)] + [($b | del(.folder, .gofile)) + {incremental: 0,
+        '.response = [.response[] | select(.device != $b.device)] + [($b | del(.folder, .gofile, .github)) + {incremental: 0,
             urls: ($urls | split("\n") | map(select(. != "")) | if ($b.gofile // "") != "" then .[0] += "#" + $b.gofile else . end)}]' \
         "$MANIFEST" > "$TMP/new.json"
     mv "$TMP/new.json" "$MANIFEST"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Uploads the ROM zip to Google Drive, used by .github/workflows/ci.yml
-# Folder: "unica builds/<date>_<commit>", the same one for all of the devices built from that commit
+# Uploads the ROM zip to GitHub (see upload_github.sh) and Google Drive, used by .github/workflows/ci.yml
+# Google Drive folder: "unica builds/<date>_<commit>", the same one for all of the devices built from that commit
 # "Publish OTA" sends the builds to the phones later (see publish_ota.sh)
 #
 # save_ota.sh prepare: create the folder and check if it is possible to write in it
@@ -55,6 +55,12 @@ UPLOAD()
 
 DEVICE="$(GET_INFO "device")"
 
+# The phones do not see it until "Publish OTA" is used
+if ! bash "$(dirname "$0")/upload_github.sh" "$ZIP" "${FILE_NAME%.zip}_$(GET_INFO "timestamp").zip" "out/github.txt"; then
+    echo "::warning::GitHub upload failed, \"Publish OTA\" will copy the zip from Google Drive"
+    echo -n > out/github.txt
+fi
+
 # publish_ota.sh reads this file
 jq -n --arg device "$DEVICE" \
     --arg filename "$FILE_NAME" \
@@ -62,9 +68,10 @@ jq -n --arg device "$DEVICE" \
     --arg patch "$(GET_INFO "security_patch_version")" \
     --arg version "$(GET_INFO "version")" \
     --arg gofile "$GOFILE" \
+    --rawfile github "out/github.txt" \
     --argjson datetime "$(GET_INFO "timestamp")" \
     --argjson size "$(stat -c "%s" "$ZIP")" \
-    '$ARGS.named' > "out/$DEVICE.json"
+    '$ARGS.named | .github |= (split("\n") | map(select(. != "")))' > "out/$DEVICE.json"
 
 OLD="$(rclone cat "$DRIVE/$FOLDER/$DEVICE.json" 2> /dev/null | jq -r '.filename // empty')" || true
 
@@ -76,4 +83,5 @@ if [ "$OLD" ] && [ "$OLD" != "$FILE_NAME" ]; then
     rclone deletefile "$DRIVE/$FOLDER/$OLD" || true
 fi
 
+[ ! -s "out/github.txt" ] || echo "### $DEVICE (GitHub): uploaded, use \"Publish OTA\" to send it to the phones" >> "$SUMMARY"
 echo "### $DEVICE (Google Drive): ${DRIVE#*:}/$FOLDER/$FILE_NAME" >> "$SUMMARY"

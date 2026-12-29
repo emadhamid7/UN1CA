@@ -86,6 +86,8 @@ jobs:
     name: Build
     needs: [shellcheck, generate-matrix]
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
 
     strategy:
       fail-fast: false
@@ -118,7 +120,7 @@ jobs:
         run: |
           sudo apt update
           DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
-            attr ccache clang ffmpeg libbrotli-dev libbz2-dev \
+            attr ccache clang ffmpeg gh libbrotli-dev libbz2-dev \
             libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
             libzstd-dev lld protobuf-compiler webp
           sudo apt install -yq "linux-modules-extra-$(uname -r)" || true
@@ -230,7 +232,8 @@ jobs:
           echo "### ${{ matrix.target }} (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
 
       # Sent to the phones by the "Publish OTA" workflow
-      - name: Upload ROM zip to Google Drive
+      - name: Upload ROM zip to GitHub and Google Drive
         env:
+          GH_TOKEN: ${{ github.token }}
           GOFILE: ${{ steps.gofile.outputs.link }}
         run: bash ./scripts/internal/save_ota.sh upload
