@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Sends the ROMs uploaded by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
+# Sends the builds uploaded by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
 # All of the files are in the GitHub release "ota":
-# - UN1CA_*.zip.00*: ROM zips, in parts
+# - UN1CA_*.zip.00*: whole ROMs, in parts
+# - UN1CA_*-update.zip: small updates, each one is for the build in "incremental"
+# - files_<device>_<date>.txt.gz: file list of each build, to make the next small updates
 # - build_<device>.json: last build of each device
 # - manifest.json and <version>.txt (changelog): files read by the app
+# The phones install the small updates one after the other. The whole ROM is needed only after a firmware update
 
 set -eo pipefail
 
@@ -63,9 +66,18 @@ while IFS= read -r b <&3; do
         continue
     fi
 
+    # What has changed since the last build sent to the phones
+    LAST="$(jq --argjson b "$b" '[.response[] | select(.device == $b.device) | .datetime] | max // 0' "$MANIFEST")"
+    SMALL="$(jq -c --argjson last "$LAST" '[.updates // [] | .[] | select(.incremental == $last)][0] // {type: "full"}' <<< "$b")"
+    TYPE="$(jq -r '.type' <<< "$SMALL")"
+    if [ "$TYPE" == "same" ]; then
+        echo "- $DEVICE: no changes in $VERSION, nothing to send" | tee -a "$SUMMARY"
+        continue
+    fi
+
     # All of the parts must be there
-    if [ "$(jq --argjson b "$b" '[$b.urls[] | sub("#.*"; "") | split("/") | last] as $parts |
-            [.assets[] | select(.name | IN($parts[])) | .size] | add' "$TMP/assets.json")" != "$(jq -r '.size' <<< "$b")" ]; then
+    if [ "$(jq --argjson b "$b" --argjson small "$SMALL" '[($b.urls + ($small.urls // []))[] | sub("#.*"; "") | split("/") | last] as $parts |
+            [.assets[] | select(.name | IN($parts[])) | .size] | add' "$TMP/assets.json")" != "$(jq --argjson small "$SMALL" '.size + ($small.size // 0)' <<< "$b")" ]; then
         echo "::error::$DEVICE: the parts in GitHub are not complete"
         echo "- $DEVICE: not published, the parts in GitHub are not complete" >> "$SUMMARY"
         FAILED=1
@@ -78,10 +90,18 @@ while IFS= read -r b <&3; do
         UPLOAD "$TMP/$VERSION.txt"
     fi
 
-    jq --argjson b "$b" '.response = [.response[] | select(.device != $b.device)] + [$b]' "$MANIFEST" > "$TMP/new.json"
+    # Only one whole ROM for each device. The older small updates stay there, for who has not installed them yet
+    jq --argjson b "$b" --argjson small "$SMALL" '($b | del(.updates)) as $rom |
+        .response = [.response[] | select(.device != $b.device or ($small.type == "small" and .incremental != 0))] + [$rom] +
+            if $small.type == "small" then [$rom + ($small | del(.type, .files))] else [] end' "$MANIFEST" > "$TMP/new.json"
     mv "$TMP/new.json" "$MANIFEST"
     PUBLISHED=$((PUBLISHED + 1))
-    echo "- $DEVICE: $VERSION published" | tee -a "$SUMMARY"
+    echo "$b" >> "$TMP/published.txt"
+    if [ "$TYPE" == "small" ]; then
+        echo "- $DEVICE: $VERSION published, small update of $(jq '.size / 1048576 * 10 | round / 10' <<< "$SMALL") MB" | tee -a "$SUMMARY"
+    else
+        echo "- $DEVICE: $VERSION published, whole ROM$(jq -r 'if .reason then " (\(.reason))" else "" end' <<< "$SMALL")" | tee -a "$SUMMARY"
+    fi
 done 3< "$TMP/builds.txt"
 
 if [ "$PUBLISHED" != "0" ]; then
@@ -91,6 +111,21 @@ if [ "$PUBLISHED" != "0" ]; then
         echo
         cat "$TMP/changelog.txt"
     } >> "$SUMMARY"
+
+    # A release can only have 1000 files. Delete the ones older than the published build which are not used anymore,
+    # the previous whole ROM is still there because someone may be downloading it
+    while IFS= read -r b <&3; do
+        jq -r --argjson b "$b" --slurpfile old "$TMP/old.json" --slurpfile new "$MANIFEST" \
+            '([$old[0], $new[0] | .response[].urls[] | sub("#.*"; "") | split("/") | last]) as $used | .assets[].name |
+            select(IN($used[]) | not) |
+            select((capture("^UN1CA_.*_(?<d>[a-z0-9]+)-sign(_(?<t>[0-9]+))?\\.zip\\.[0-9]+$") //
+                capture("^UN1CA_.*_(?<d>[a-z0-9]+)_[0-9]+_(?<t>[0-9]+)-update\\.zip$") //
+                capture("^files_(?<d>[a-z0-9]+)_(?<t>[0-9]+)\\.txt\\.gz$") // {d: ""}) |
+                .d == $b.device and ((.t // "0") | tonumber) < $b.datetime)' "$TMP/assets.json" | while IFS= read -r f; do
+            echo "- Deleting $f"
+            gh release delete-asset ota "$f" -R "$REPO" -y || true
+        done
+    done 3< "$TMP/published.txt"
 fi
 rm -rf "$TMP"
 exit "$FAILED"

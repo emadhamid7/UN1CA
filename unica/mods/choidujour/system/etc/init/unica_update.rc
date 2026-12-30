@@ -1,0 +1,9 @@
+service unica_update /system/bin/sh /system/bin/unica_update.sh
+    user root
+    group root
+    seclabel u:r:unica_update:s0
+    disabled
+    oneshot
+
+on property:sys.unica.update=start
+    start unica_update

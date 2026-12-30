@@ -24,7 +24,6 @@ on:
           - 'd2xks'
 
 permissions:
-  actions: read
   contents: write
 
 concurrency:
@@ -38,12 +37,6 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v7
-
-      # Builds of 3.2.1-bb0731e which were left out of the list
-      - name: Recover builds
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash ./scripts/internal/recover_builds.sh
 
       - name: Publish
         env:

@@ -7,3 +7,5 @@ system/etc/permissions/privapp-permissions-io.mesalabs.choidujour.xml 0 0 644 ca
 system/priv-app 0 0 755 capabilities=0x0
 system/priv-app/ChoiDujour 0 0 755 capabilities=0x0
 system/priv-app/ChoiDujour/ChoiDujour.apk 0 0 644 capabilities=0x0
+system/bin/unica_update.sh 0 2000 755 capabilities=0x0
+system/etc/init/unica_update.rc 0 0 644 capabilities=0x0
