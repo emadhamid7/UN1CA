@@ -1,6 +1,3 @@
-
-ui_print("Cleaning partitions...");
-ifelse(is_mounted("/odm"), unmount("/odm"));
+ui_print("- Cleaning omr...");
 ifelse(is_mounted("/omr"), unmount("/omr"));
-format("ext4", "EMMC", "/dev/block/by-name/odm", "0", "/odm");
 format("ext4", "EMMC", "/dev/block/by-name/omr", "0", "/omr");

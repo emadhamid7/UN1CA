@@ -111,11 +111,27 @@ GENERATE_OTA_METADATA()
     } > "$TMP_DIR/META-INF/com/android/metadata"
 }
 
+# FLASH_IMAGE <name>
+# Prints the lines to flash an image which is not made by img2sdat, if there is one
+FLASH_IMAGE()
+{
+    [ -f "$TMP_DIR/$1.img" ] || return 0
+
+    echo "ui_print(\"- Flashing $1...\");"
+    if [[ "$1" == "optics" ]] || [[ "$1" == "prism" ]]; then
+        echo "ifelse(is_mounted(\"/$1\"), unmount(\"/$1\"));"
+    fi
+    echo -n "package_extract_file(\"$1.img\", "
+    GET_DEVICE_FROM_MOUNTPOINT "/$1"
+    echo ");"
+}
+
 GENERATE_UPDATER_SCRIPT()
 {
     local SCRIPT_FILE="$TMP_DIR/META-INF/com/google/android/updater-script"
 
     local PARTITION_COUNT=0
+    local CSC_DONE=false
 
     [ -f "$TMP_DIR/vendor.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
     [ -f "$TMP_DIR/product.transfer.list" ] && PARTITION_COUNT=$((PARTITION_COUNT + 1))
@@ -147,9 +163,10 @@ GENERATE_UPDATER_SCRIPT()
                 continue
             fi
             $TARGET_USE_DYNAMIC_PARTITIONS && echo -e "\n# Patch partition $p\n"
-            echo -n 'ui_print("Patching '
-            echo -n "$p image unconditionally..."
-            echo    '");'
+            echo "ui_print(\"- Flashing $p...\");"
+            if [[ "$p" == "odm" ]] && ! $TARGET_USE_DYNAMIC_PARTITIONS; then
+                echo 'ifelse(is_mounted("/odm"), unmount("/odm"));'
+            fi
             if [[ "$p" == "system" ]]; then
                 echo -n 'show_progress(0.'
                 echo -n "$(bc -l <<< "9 - $PARTITION_COUNT")"
@@ -171,30 +188,21 @@ GENERATE_UPDATER_SCRIPT()
             [[ "$p" == "system" ]] && echo -n "E1001" || echo -n "E2001"
             echo -n ": Failed to update $p image."
             echo    '");'
+            # The CSC goes with product
+            if [[ "$p" == "product" ]] && ! $TARGET_USE_DYNAMIC_PARTITIONS; then
+                FLASH_IMAGE "optics"
+                FLASH_IMAGE "prism"
+                CSC_DONE=true
+            fi
         done
         $TARGET_USE_DYNAMIC_PARTITIONS && echo -e "\n# --- End patching dynamic partitions ---\n"
 
-        for b in $KERNEL_BINS; do
-            if [ -f "$TMP_DIR/$b.img" ]; then
-                if [[ "$b" == "optics" ]] || [[ "$b" == "prism" ]]; then
-                    echo    "ifelse(is_mounted(\"/$b\"), unmount(\"/$b\"));"
-                fi
-                echo -n 'ui_print("Full Patching '
-                echo -n "$b.img img..."
-                echo    '");'
-                echo -n 'package_extract_file("'
-                echo -n "$b.img"
-                echo -n '", '
-                GET_DEVICE_FROM_MOUNTPOINT "/$b"
-                echo    ");"
+        for b in $KERNEL_BINS boot; do
+            if $CSC_DONE && { [[ "$b" == "optics" ]] || [[ "$b" == "prism" ]]; }; then
+                continue
             fi
+            FLASH_IMAGE "$b"
         done
-        if [ -f "$TMP_DIR/boot.img" ]; then
-            echo    'ui_print("Installing boot image...");'
-            echo -n 'package_extract_file("boot.img", '
-            GET_DEVICE_FROM_MOUNTPOINT "/boot"
-            echo    ");"
-        fi
 
         echo    'show_progress(0.100000, 10);'
 
@@ -204,6 +212,8 @@ GENERATE_UPDATER_SCRIPT()
 
         echo    'set_progress(1.000000);'
 
+        PRINT_SEPARATOR
+        PRINT_CENTERED "Installation completed"
         PRINT_SEPARATOR
         echo    'ui_print(" ");'
     } > "$SCRIPT_FILE"

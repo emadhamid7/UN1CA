@@ -142,6 +142,20 @@ PRINT_BUILD_INFO()
     fi
 }
 
+# PRINT_CENTERED <text>
+# Returns a line of text to be used in the updater-script file, in the middle of the separators.
+PRINT_CENTERED()
+{
+    printf 'ui_print("%*s%s");\n' "$(((40 - ${#1}) / 2))" "" "$1"
+}
+
+# PRINT_FIELD <name> <value>
+# Returns a "name : value" line to be used in the updater-script file, nothing if there is no value.
+PRINT_FIELD()
+{
+    [ ! "$2" ] || printf 'ui_print("%-11s: %s");\n' "$1" "$2"
+}
+
 # PRINT_HEADER <info>
 # Returns the header text to be used in the updater-script file.
 PRINT_HEADER()
@@ -156,6 +170,9 @@ PRINT_HEADER()
     local MAJOR
     local MINOR
     local PATCH
+    local DEVICE
+    local MODELS
+    local PLATFORM
     local SOURCE_FINGERPRINT
     local TARGET_FINGERPRINT
 
@@ -174,23 +191,34 @@ PRINT_HEADER()
     SOURCE_FINGERPRINT="$(grep "^source_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
     TARGET_FINGERPRINT="$(grep "^target_fingerprint" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
 
+    # SM-G970F;SM-G970N -> G970F/G970N
+    MODELS="$(grep "^model" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s | sed -e "s/SM-//g" -e "s/;/\//g")"
+
+    DEVICE="$(grep "^device" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    PLATFORM="$(grep "^TARGET_PLATFORM=" "$SRC_DIR/target/$DEVICE/config.sh" 2> /dev/null | cut -d "\"" -f 2 -s)"
+    # Note10 series use the platform of the S10 ones
+    [[ "$PLATFORM" == "exynos9820" ]] && [[ "$DEVICE" != "beyond"* ]] && PLATFORM="exynos9825"
+    PLATFORM="${PLATFORM/#exynos/Exynos }"
+
     echo    'ui_print(" ");'
     PRINT_SEPARATOR
-    echo -n 'ui_print("'
-    echo -n "UN1CA $ROM_VERSION for $TARGET_NAME"
-    echo    '");'
-    echo    'ui_print("Coded by salvo_giangri @XDAforums");'
+    PRINT_CENTERED "UN1CA One UI $ONEUI_VERSION Port"
     PRINT_SEPARATOR
-    echo -n 'ui_print("'
-    echo -n "One UI version: $ONEUI_VERSION"
-    echo    '");'
-    echo -n 'ui_print("'
-    echo -n "Source: $SOURCE_FINGERPRINT"
-    echo    '");'
-    echo -n 'ui_print("'
-    echo -n "Target: $TARGET_FINGERPRINT"
-    echo    '");'
+    echo    'ui_print(" ");'
+    PRINT_FIELD "Developer" "Emad"
+    PRINT_FIELD "Based on" "UN1CA by salvo_giangri"
+    PRINT_FIELD "Version" "$ROM_VERSION"
+    PRINT_FIELD "One UI" "$ONEUI_VERSION"
+    PRINT_FIELD "Android" "$(grep "^os_version" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    PRINT_FIELD "Security" "$(grep "^security_patch" <<< "$BUILD_INFO" | cut -d "=" -f 2 -s)"
+    PRINT_FIELD "Platform" "$PLATFORM"
+    PRINT_FIELD "Device" "${TARGET_NAME% (*}${MODELS:+ ($MODELS)}"
+    # samsung/r0sxxx/r0s:16/BP2A.250605.031.A3/S901BXXSPGZK3:user/release-keys -> S901BXXSPGZK3
+    PRINT_FIELD "Port base" "$(cut -d "/" -f 5 <<< "$SOURCE_FINGERPRINT" | cut -d ":" -f 1)"
+    PRINT_FIELD "Stock base" "$(cut -d "/" -f 5 <<< "$TARGET_FINGERPRINT" | cut -d ":" -f 1)"
+    echo    'ui_print(" ");'
     PRINT_SEPARATOR
+    echo    'ui_print(" ");'
 }
 
 # PRINT_SEPARATOR

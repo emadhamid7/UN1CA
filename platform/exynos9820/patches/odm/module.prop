@@ -1,0 +1,4 @@
+id=odm
+name=Clean odm
+author=Emad
+description=Adds an empty odm image, to remove the files left by other ROMs.

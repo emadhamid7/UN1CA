@@ -36,18 +36,25 @@ if ! grep -q -F "(allow uncrypt userdata_block_device (blk_file (getattr)))" "$W
 fi
 
 # It installs the small updates as root, see system/etc/init/unica_update.rc
+# Other mods add their types to the same lines, use the lines which are already there
 LOG "- Allowing init to start unica_update"
-if ! grep -q -F "(type unica_update)" "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"; then
+SEPOLICY="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+if ! grep -q -F "(type unica_update)" "$SEPOLICY"; then
+    for a in "domain" "coredomain" "mlstrustedsubject"; do
+        sed -i "/^(typeattributeset $a (/ s/))\$/ unica_update ))/" "$SEPOLICY"
+        if [ "$(grep -c "^(typeattributeset $a (.* unica_update ))\$" "$SEPOLICY")" != "1" ]; then
+            ABORT "Could not add unica_update to $a in plat_sepolicy.cil"
+        fi
+    done
+    unset a
     {
         echo ""
         echo "(type unica_update)"
-        echo "(typeattributeset domain (unica_update))"
-        echo "(typeattributeset coredomain (unica_update))"
-        echo "(typeattributeset mlstrustedsubject (unica_update))"
         echo "(typepermissive unica_update)"
         echo "(allow init unica_update (process (transition siginh rlimitinh)))"
-    } >> "$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
+    } >> "$SEPOLICY"
 fi
+unset SEPOLICY
 
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
