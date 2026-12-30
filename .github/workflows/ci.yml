@@ -69,18 +69,6 @@ jobs:
           esac
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          echo "count=$(jq "length" <<< "$matrix")" >> "$GITHUB_OUTPUT"
-
-      # Done once here, the builds would create the same folder more than once
-      - name: Prepare Google Drive folder
-        env:
-          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
-          BUILDS: ${{ steps.generate-matrix.outputs.count }}
-        run: |
-          curl -fsSL https://rclone.org/install.sh | sudo bash
-          mkdir -p ~/.config/rclone
-          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          bash ./scripts/internal/save_ota.sh prepare
 
   build:
     name: Build
@@ -224,7 +212,7 @@ jobs:
           echo "$RESPONSE"
           LINK="$(jq -r '.data.downloadPage // empty' <<< "$RESPONSE" || true)"
           if [ -z "$LINK" ]; then
-            echo "::warning::GoFile upload failed, use the Google Drive one"
+            echo "::warning::GoFile upload failed, only GitHub will be available"
             exit 0
           fi
           echo "Download: $LINK"
@@ -232,8 +220,8 @@ jobs:
           echo "### ${{ matrix.target }} (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
 
       # Sent to the phones by the "Publish OTA" workflow
-      - name: Upload ROM zip to GitHub and Google Drive
+      - name: Upload ROM zip to GitHub
         env:
           GH_TOKEN: ${{ github.token }}
           GOFILE: ${{ steps.gofile.outputs.link }}
-        run: bash ./scripts/internal/save_ota.sh upload
+        run: bash ./scripts/internal/save_ota.sh
