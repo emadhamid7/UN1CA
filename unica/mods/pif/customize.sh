@@ -1,5 +1,19 @@
 APPLY_PATCH "system" "system/framework/framework.jar" \
     "$MODPATH/framework.jar/0001-Introduce-PlayIntegrityHooks.patch"
+
+# Use the values in pif.json, see scripts/internal/update_pif.sh
+LOG "- Setting fingerprint to $(jq -r ".FINGERPRINT" "$MODPATH/pif.json")"
+SMALI_FILE="$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/io/mesalabs/unica/PlayIntegrityHooks.smali"
+for i in "FINGERPRINT" "SECURITY_PATCH" "DEVICE_INITIAL_SDK_INT" "VERSION"; do
+    OLD_VALUE="$(grep "PIF_$i:" "$SMALI_FILE" | cut -d "\"" -f 2)"
+    NEW_VALUE="$(jq -r ".$i // empty" "$MODPATH/pif.json")"
+    if [ ! "$OLD_VALUE" ] || [ ! "$NEW_VALUE" ]; then
+        ABORT "Could not set $i in PlayIntegrityHooks"
+    fi
+    EVAL "sed -i \"s|\\\"$OLD_VALUE\\\"|\\\"$NEW_VALUE\\\"|g\" \"$SMALI_FILE\""
+done
+unset SMALI_FILE OLD_VALUE NEW_VALUE
+
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/Class;Landroid/content/Context;)Landroid/app/Application;' \
