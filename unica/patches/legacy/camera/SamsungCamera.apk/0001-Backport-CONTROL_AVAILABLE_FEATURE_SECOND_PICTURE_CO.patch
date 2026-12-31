@@ -4,80 +4,59 @@ Date: Fri, 4 Sep 2026 18:25:45 +0200
 Subject: [PATCH] Backport CONTROL_AVAILABLE_FEATURE_SECOND_PICTURE_CONFIG code
 
 ---
- .../android/camera/core2/CamCapability.smali  | 23 +++++++++++
- .../local/capability/FeatureCapability.smali  |  4 ++
- .../camera/core2/maker/MakerBase.smali        | 25 +++++++----
- .../camera/engine/core/CapabilityImpl.smali   | 16 ++++++++
- .../core/request/PrepareMakerRequest.smali    | 41 +++++++++++++++----
- .../request/PrepareVideoMakerRequest.smali    | 39 ++++++++++++++++++
- .../camera/engine/interfaces/Capability.smali |  3 ++
- 7 files changed, 137 insertions(+), 14 deletions(-)
+ .../core2/local/capability/AvailableFeature.smali  | 14 ++++++++
+ .../android/camera/core2/maker/MakerBase.smali     | 15 +++++++++
+ .../app/camera/engine/core/CapabilityImpl.smali    | 20 +++++++++++
+ .../engine/core/request/PrepareMakerRequest.smali  | 27 +++++++++++++++
+ .../core/request/PrepareVideoMakerRequest.smali    | 39 ++++++++++++++++++++++
+ .../app/camera/engine/interfaces/Capability.smali  |  3 ++
+ 6 files changed, 118 insertions(+)
 
-diff --git a/smali_classes3/com/samsung/android/camera/core2/CamCapability.smali b/smali_classes3/com/samsung/android/camera/core2/CamCapability.smali
-index 4f393cc2..a3868b27 100644
---- a/smali_classes3/com/samsung/android/camera/core2/CamCapability.smali
-+++ b/smali_classes3/com/samsung/android/camera/core2/CamCapability.smali
-@@ -3900,6 +3900,29 @@
-     return-object p0
+diff --git a/smali_classes3/com/samsung/android/camera/core2/local/capability/AvailableFeature.smali b/smali_classes3/com/samsung/android/camera/core2/local/capability/AvailableFeature.smali
+index 860ce66..b28cc2e 100644
+--- a/smali_classes3/com/samsung/android/camera/core2/local/capability/AvailableFeature.smali
++++ b/smali_classes3/com/samsung/android/camera/core2/local/capability/AvailableFeature.smali
+@@ -120,6 +120,8 @@
+ 
+ .field public static final enum SEAMLESS_RATIO_TRANSITION:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
+ 
++.field public static final SECOND_PICTURE_CONFIG:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
++
+ .field public static final enum SENSOR_CROP:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
+ 
+ .field public static final enum SHUTTER_NOTIFICATION:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
+@@ -1513,6 +1515,18 @@
+ 
+     sput-object v0, Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;->$VALUES:[Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
+ 
++    new-instance v0, Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
++
++    const-string v1, "SECOND_PICTURE_CONFIG"
++
++    const/16 v2, 0x54
++
++    const/16 v3, 0x14
++
++    invoke-direct {v0, v1, v2, v3}, Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;-><init>(Ljava/lang/String;II)V
++
++    sput-object v0, Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;->SECOND_PICTURE_CONFIG:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
++
+     return-void
  .end method
  
-+.method public final t0()Ljava/lang/Boolean;
-+    .locals 1
-+
-+    iget-object p0, p0, Lcom/samsung/android/camera/core2/CamCapability;->e:Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;
-+
-+    iget-object v0, p0, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->z0:Ljava/lang/Boolean;
-+
-+    if-nez v0, :cond_0
-+
-+    const/16 v0, 0x14
-+
-+    invoke-static {p0, v0}, Lb/a;->d(Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;I)Ljava/lang/Boolean;
-+
-+    move-result-object v0
-+
-+    iput-object v0, p0, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->z0:Ljava/lang/Boolean;
-+
-+    :cond_0
-+    iget-object p0, p0, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->z0:Ljava/lang/Boolean;
-+
-+    return-object p0
-+.end method
-+
- .method public final u()Ljava/lang/Boolean;
-     .locals 1
- 
-diff --git a/smali_classes3/com/samsung/android/camera/core2/local/capability/FeatureCapability.smali b/smali_classes3/com/samsung/android/camera/core2/local/capability/FeatureCapability.smali
-index b8d15d9c..4ea7820b 100644
---- a/smali_classes3/com/samsung/android/camera/core2/local/capability/FeatureCapability.smali
-+++ b/smali_classes3/com/samsung/android/camera/core2/local/capability/FeatureCapability.smali
-@@ -158,6 +158,8 @@
- 
- .field public z:Ljava/lang/Boolean;
- 
-+.field public z0:Ljava/lang/Boolean;
-+
- 
- # direct methods
- .method public constructor <init>(Lcom/samsung/android/camera/core2/CamCapability$CameraCharacteristicsSupplier;)V
-@@ -319,6 +321,8 @@
- 
-     iput-object v0, p0, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->y0:Ljava/lang/Boolean;
- 
-+    iput-object v0, p0, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->z0:Ljava/lang/Boolean;
-+
-     iput-object p1, p0, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->a:Lcom/samsung/android/camera/core2/CamCapability$CameraCharacteristicsSupplier;
- 
-     return-void
 diff --git a/smali_classes3/com/samsung/android/camera/core2/maker/MakerBase.smali b/smali_classes3/com/samsung/android/camera/core2/maker/MakerBase.smali
-index f6924e42..87f0322d 100644
+index 0ef47ad..a648991 100644
 --- a/smali_classes3/com/samsung/android/camera/core2/maker/MakerBase.smali
 +++ b/smali_classes3/com/samsung/android/camera/core2/maker/MakerBase.smali
-@@ -5049,6 +5049,16 @@
+@@ -5275,6 +5275,20 @@
  .method public setRunningPhysicalId(Lcom/samsung/android/camera/core2/CamCapability;Landroid/hardware/camera2/CaptureResult;)V
-     .locals 4
+     .locals 7
  
-+    invoke-virtual {p1}, Lcom/samsung/android/camera/core2/CamCapability;->t0()Ljava/lang/Boolean;
++    iget-object v0, p1, Lcom/samsung/android/camera/core2/CamCapability;->e:Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;
++
++    sget-object v1, Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;->SECOND_PICTURE_CONFIG:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
++
++    invoke-virtual {v0, v1}, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->a(Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;)Ljava/lang/Boolean;
 +
 +    move-result-object v0
 +
@@ -85,90 +64,37 @@ index f6924e42..87f0322d 100644
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_0
++    if-nez v0, :cond_3
 +
-     invoke-virtual {p1}, Lcom/samsung/android/camera/core2/CamCapability;->y()Ljava/lang/Boolean;
+     invoke-virtual {p1}, Lcom/samsung/android/camera/core2/CamCapability;->r()Ljava/lang/Boolean;
  
      move-result-object v0
-@@ -5057,8 +5067,9 @@
+@@ -5285,6 +5299,7 @@
  
-     move-result v0
+     if-eqz v0, :cond_2
  
--    if-eqz v0, :cond_1
-+    if-eqz v0, :cond_2
- 
-+    :cond_0
++    :cond_3
      sget-object v0, Lcom/samsung/android/camera/core2/local/vendorkey/SemCaptureResult;->E0:Landroid/hardware/camera2/CaptureResult$Key;
  
      invoke-static {p2, v0}, Lcom/samsung/android/camera/core2/local/vendorkey/SemCaptureResult;->a(Landroid/hardware/camera2/CaptureResult;Landroid/hardware/camera2/CaptureResult$Key;)Ljava/lang/Object;
-@@ -5073,7 +5084,7 @@
- 
-     move-result v1
- 
--    if-nez v1, :cond_0
-+    if-nez v1, :cond_1
- 
-     iput-object v0, p0, Lcom/samsung/android/camera/core2/maker/MakerBase;->mRunningPhysicalId:Ljava/lang/String;
- 
-@@ -5105,7 +5116,7 @@
- 
-     iget-boolean v0, p0, Lcom/samsung/android/camera/core2/maker/MakerBase;->mEnablePppLogging:Z
- 
--    if-eqz v0, :cond_0
-+    if-eqz v0, :cond_1
- 
-     const/4 v0, 0x2
- 
-@@ -5115,7 +5126,7 @@
- 
-     invoke-static {v0, v2, v2, v1}, Lcom/samsung/android/camera/core2/processor/PostProcessThread;->sendLoggingMessage(IIILjava/lang/Object;)V
- 
--    :cond_0
-+    :cond_1
-     invoke-virtual {p1}, Lcom/samsung/android/camera/core2/CamCapability;->J()Ljava/lang/Boolean;
- 
-     move-result-object p1
-@@ -5124,7 +5135,7 @@
- 
-     move-result p1
- 
--    if-eqz p1, :cond_1
-+    if-eqz p1, :cond_2
- 
-     sget-object p1, Lcom/samsung/android/camera/core2/local/vendorkey/SemCaptureResult;->F0:Landroid/hardware/camera2/CaptureResult$Key;
- 
-@@ -5140,7 +5151,7 @@
- 
-     move-result p2
- 
--    if-nez p2, :cond_1
-+    if-nez p2, :cond_2
- 
-     iput-object p1, p0, Lcom/samsung/android/camera/core2/maker/MakerBase;->mRunningSubPhysicalId:Ljava/lang/String;
- 
-@@ -5156,7 +5167,7 @@
- 
-     invoke-static {p0, p2, p1}, Lcom/samsung/android/camera/core2/util/CLog;->i(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
- 
--    :cond_1
-+    :cond_2
-     return-void
- .end method
- 
-diff --git a/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali b/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
-index ed78f1d4..9a2edf73 100644
---- a/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
-+++ b/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
-@@ -4164,6 +4164,22 @@
+diff --git a/smali_classes4/com/sec/android/app/camera/engine/core/CapabilityImpl.smali b/smali_classes4/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
+index ae7f221..03d5cc2 100644
+--- a/smali_classes4/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
++++ b/smali_classes4/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
+@@ -4182,6 +4182,26 @@
      return p0
  .end method
  
 +.method public isSecondPictureConfigSupported()Z
-+    .locals 0
++    .locals 1
 +
 +    iget-object p0, p0, Lcom/sec/android/app/camera/engine/core/CapabilityImpl;->mCamCapability:Lcom/samsung/android/camera/core2/CamCapability;
 +
-+    invoke-virtual {p0}, Lcom/samsung/android/camera/core2/CamCapability;->t0()Ljava/lang/Boolean;
++    iget-object p0, p0, Lcom/samsung/android/camera/core2/CamCapability;->e:Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;
++
++    sget-object v0, Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;->SECOND_PICTURE_CONFIG:Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;
++
++    invoke-virtual {p0, v0}, Lcom/samsung/android/camera/core2/local/capability/FeatureCapability;->a(Lcom/samsung/android/camera/core2/local/capability/AvailableFeature;)Ljava/lang/Boolean;
 +
 +    move-result-object p0
 +
@@ -180,20 +106,13 @@ index ed78f1d4..9a2edf73 100644
 +.end method
 +
  .method public isSelfieToneModeSupported()Z
-     .locals 0
+     .locals 1
  
-diff --git a/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali b/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali
-index 5d1064f4..2c6e1a0a 100644
---- a/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali
-+++ b/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali
-@@ -576,23 +576,50 @@
- .end method
- 
- .method private setExtraPictureSizeIfNecessary(Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Resolution;)V
--    .locals 1
-+    .locals 3
- 
-     invoke-virtual {p1}, Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;->getPictureSize()Landroid/util/Size;
+diff --git a/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali b/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali
+index d39c687..b324ea3 100644
+--- a/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali
++++ b/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareMakerRequest.smali
+@@ -760,6 +760,33 @@
  
      move-result-object v0
  
@@ -201,19 +120,19 @@ index 5d1064f4..2c6e1a0a 100644
 +
 +    move-result v1
 +
-+    if-eqz v1, :cond_0
++    if-eqz v1, :cond_7
 +
 +    invoke-static {p3}, Lcom/sec/android/app/camera/util/CameraResolution;->getWideAngleResolution(Lcom/sec/android/app/camera/interfaces/Resolution;)Lcom/sec/android/app/camera/interfaces/Resolution;
 +
 +    move-result-object v1
 +
-+    invoke-virtual {v1}, Lcom/sec/android/app/camera/interfaces/Resolution;->getSize()Landroid/util/Size;
++    invoke-static {v1}, Lcom/sec/android/app/camera/util/CameraResolution;->getSize(Lcom/sec/android/app/camera/interfaces/Resolution;)Landroid/util/Size;
 +
 +    move-result-object v1
 +
-+    sget-object v2, Lx1/h;->BACK_WIDE_CAMERA_ID:Lx1/h;
++    sget-object v2, LO1/j;->BACK_WIDE_CAMERA_ID:LO1/j;
 +
-+    invoke-static {v2}, Ll4/f;->d(Lx1/h;)I
++    invoke-static {v2}, LC/e;->N(LO1/j;)I
 +
 +    move-result v2
 +
@@ -223,72 +142,24 @@ index 5d1064f4..2c6e1a0a 100644
 +
 +    invoke-virtual {p1, v1, v2}, Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;->setExtraPictureSize(Landroid/util/Size;Ljava/lang/String;)V
 +
-+    :cond_0
-     invoke-direct {p0, p2, p3}, Lcom/sec/android/app/camera/engine/core/request/PrepareMakerRequest;->isExtraPictureSupported(Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Resolution;)Z
++    :cond_7
+     invoke-static {p3}, Lcom/sec/android/app/camera/util/CameraResolution;->isHighResolution(Lcom/sec/android/app/camera/interfaces/Resolution;)Z
  
-     move-result p2
+     move-result v1
+diff --git a/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali b/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali
+index eb42f5e..97c807d 100644
+--- a/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali
++++ b/smali_classes4/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali
+@@ -1027,6 +1027,8 @@
  
--    if-eqz p2, :cond_2
-+    if-eqz p2, :cond_3
+     invoke-virtual {v1, v5}, Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;->setPictureSize(Landroid/util/Size;)V
  
-     invoke-static {p3}, Lcom/sec/android/app/camera/util/CameraResolution;->isMediumResolution(Lcom/sec/android/app/camera/interfaces/Resolution;)Z
- 
-     move-result p2
- 
--    if-eqz p2, :cond_0
-+    if-eqz p2, :cond_1
- 
-     iget-object p0, p0, Lcom/sec/android/app/camera/engine/core/request/PrepareMakerRequest;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
- 
-@@ -618,14 +645,14 @@
- 
-     goto :goto_0
- 
--    :cond_0
-+    :cond_1
-     iget-object p0, p0, Lcom/sec/android/app/camera/engine/core/request/PrepareMakerRequest;->mCameraContext:Lcom/sec/android/app/camera/interfaces/CameraContext;
- 
-     invoke-interface {p0}, Lcom/sec/android/app/camera/interfaces/CameraContext;->isSensorCropEnabled()Z
- 
-     move-result p0
- 
--    if-eqz p0, :cond_1
-+    if-eqz p0, :cond_2
- 
-     invoke-static {p3}, Lcom/sec/android/app/camera/util/CameraResolution;->getNormalAngleResolutionBySensorCropAngle(Lcom/sec/android/app/camera/interfaces/Resolution;)Lcom/sec/android/app/camera/interfaces/Resolution;
- 
-@@ -641,7 +668,7 @@
- 
-     goto :goto_0
- 
--    :cond_1
-+    :cond_2
-     invoke-static {p3}, Lcom/sec/android/app/camera/util/CameraResolution;->getSensorCropResolution(Lcom/sec/android/app/camera/interfaces/Resolution;)Lcom/sec/android/app/camera/interfaces/Resolution;
- 
-     move-result-object p0
-@@ -657,7 +684,7 @@
- 
-     invoke-virtual {p1, p0, p2}, Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;->setExtraPictureSize(Landroid/util/Size;Ljava/lang/String;)V
- 
--    :cond_2
-+    :cond_3
-     return-void
- .end method
- 
-diff --git a/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali b/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali
-index 1fe5dcf8..775ec323 100644
---- a/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali
-+++ b/smali_classes3/com/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest.smali
-@@ -586,6 +586,8 @@
- 
-     invoke-virtual {v0, v4}, Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;->setPictureSize(Landroid/util/Size;)V
- 
-+    invoke-direct {p0, v0, v2, v3}, Lcom/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest;->setExtraPictureSizeIfNecessary(Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Resolution;)V
++    invoke-direct {p0, v1, v3, v4}, Lcom/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest;->setExtraPictureSizeIfNecessary(Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Resolution;)V
 +
-     iget-object v4, p0, Lcom/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
+     iget-object v5, p0, Lcom/sec/android/app/camera/engine/core/request/PrepareVideoMakerRequest;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
  
-     sget-object v5, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->AUTO_LENS_SWITCHING:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
-@@ -1000,6 +1002,43 @@
+     sget-object v6, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->AUTO_LENS_SWITCHING:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
+@@ -1604,6 +1606,43 @@
      return p0
  .end method
  
@@ -309,13 +180,13 @@ index 1fe5dcf8..775ec323 100644
 +
 +    move-result-object p0
 +
-+    invoke-virtual {p0}, Lcom/sec/android/app/camera/interfaces/Resolution;->getSize()Landroid/util/Size;
++    invoke-static {p0}, Lcom/sec/android/app/camera/util/CameraResolution;->getSize(Lcom/sec/android/app/camera/interfaces/Resolution;)Landroid/util/Size;
 +
 +    move-result-object p0
 +
-+    sget-object p2, Lx1/h;->BACK_WIDE_CAMERA_ID:Lx1/h;
++    sget-object p2, LO1/j;->BACK_WIDE_CAMERA_ID:LO1/j;
 +
-+    invoke-static {p2}, Ll4/f;->d(Lx1/h;)I
++    invoke-static {p2}, LC/e;->N(LO1/j;)I
 +
 +    move-result p2
 +
@@ -332,12 +203,12 @@ index 1fe5dcf8..775ec323 100644
  .method private setRecorderSurfaces(Lcom/sec/android/app/camera/interfaces/CameraId;Lcom/sec/android/app/camera/engine/core/request/MakerConnectionInfo;Lcom/sec/android/app/camera/interfaces/Resolution;Lcom/sec/android/app/camera/engine/interfaces/Capability;)V
      .locals 2
  
-diff --git a/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali b/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali
-index f2a440a3..e081cfa2 100644
---- a/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali
-+++ b/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali
-@@ -359,6 +359,9 @@
- .method public abstract isSceneOptimizerSupported()Z
+diff --git a/smali_classes4/com/sec/android/app/camera/engine/interfaces/Capability.smali b/smali_classes4/com/sec/android/app/camera/engine/interfaces/Capability.smali
+index 46a575f..ddd9c26 100644
+--- a/smali_classes4/com/sec/android/app/camera/engine/interfaces/Capability.smali
++++ b/smali_classes4/com/sec/android/app/camera/engine/interfaces/Capability.smali
+@@ -394,6 +394,9 @@
+ .method public abstract isSeamlessRatioTransitionAvailable()Z
  .end method
  
 +.method public abstract isSecondPictureConfigSupported()Z
@@ -347,5 +218,5 @@ index f2a440a3..e081cfa2 100644
  .end method
  
 -- 
-2.55.0
+2.51.0
 

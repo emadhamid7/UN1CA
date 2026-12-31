@@ -5,6 +5,9 @@ SETTINGS_XML="$SETTINGS_DIR/res/xml/sec_motion_and_gesture_settings.xml"
 SMALI_DIR="$(find "$SETTINGS_DIR" -path "*/motionandgestures/MotionAndGestureSettings.smali" -printf "%h" -quit)"
 
 [ "$SMALI_DIR" ] || ABORT "MotionAndGestureSettings not found in SecSettings.apk"
+# The dex file of the source page is full, use a new one
+SMALI_DIR="$SETTINGS_DIR/smali_classes6/com/samsung/android/settings/usefulfeature/motionandgestures"
+EVAL "mkdir -p \"$SMALI_DIR\""
 
 LOG "- Adding gesture screenshot to Motions and gestures"
 cp -a "$MODPATH/SecSettings.apk/"*.smali "$SMALI_DIR/"

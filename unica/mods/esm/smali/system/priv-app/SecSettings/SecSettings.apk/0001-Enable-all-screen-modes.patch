@@ -4,14 +4,14 @@ Date: Wed, 16 Dec 2026 16:36:45 +0000
 Subject: [PATCH] Expose all AMOLED screen mode options
 
 ---
- .../android/settings/display/NewModePreview.smali  | 14 +++++++++++++-
+ .../samsung/android/settings/display/NewModePreview.smali  | 14 +++++++++++++-
  1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
-index 6306925..36145ae 100644
---- a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
-@@ -1326,12 +1326,24 @@
+diff --git a/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali
+index c4d3d4c..b3dd8e7 100644
+--- a/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali
++++ b/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali
+@@ -1424,12 +1424,24 @@
  
      iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
  
@@ -38,4 +38,5 @@ index 6306925..36145ae 100644
  
      :cond_5
 -- 
-2.43.0
+2.51.0
+

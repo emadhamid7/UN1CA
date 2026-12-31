@@ -161,6 +161,45 @@
     return-void
 .end method
 
+# The source app has no constructor for this, it is always written out like here
+.method private static newAction(Ljava/lang/String;IILandroid/graphics/drawable/Drawable;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILandroid/content/Intent;)Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;
+    .locals 8
+
+    new-instance v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;
+
+    move-object v1, p0
+
+    move v2, p1
+
+    move v3, p2
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object v6, p5
+
+    move v7, p6
+
+    invoke-direct/range {v0 .. v7}, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyItem;-><init>(Ljava/lang/String;IILandroid/graphics/drawable/Drawable;Ljava/lang/String;Ljava/lang/String;I)V
+
+    iput p7, v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;->actionType:I
+
+    move-object/from16 v1, p8
+
+    iput-object v1, v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;->actionValue:Ljava/lang/String;
+
+    move/from16 v1, p9
+
+    iput v1, v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;->actionIntentType:I
+
+    move-object/from16 v1, p10
+
+    iput-object v1, v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;->actionIntent:Landroid/content/Intent;
+
+    return-object v0
+.end method
+
 .method public static call(Landroid/content/ContentProviderClient;Ljava/lang/String;Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
     .locals 3
     .annotation system Ldalvik/annotation/Throws;
@@ -263,8 +302,6 @@
 
     if-ge v12, v0, :cond_1
 
-    new-instance v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;
-
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -315,7 +352,9 @@
 
     const/4 v11, 0x0
 
-    invoke-direct/range {v0 .. v11}, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;-><init>(Ljava/lang/String;IILandroid/graphics/drawable/Drawable;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILandroid/content/Intent;)V
+    invoke-static/range {v1 .. v11}, Lcom/samsung/android/settings/usefulfeature/functionkey/BixbyKeyHelper;->newAction(Ljava/lang/String;IILandroid/graphics/drawable/Drawable;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILandroid/content/Intent;)Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;
+
+    move-result-object v0
 
     invoke-virtual {v13, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -365,8 +404,6 @@
 
     move-result-object v11
 
-    new-instance v0, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;
-
     const-string v1, "key_silent_mode"
 
     const/4 v2, 0x2
@@ -384,7 +421,9 @@
 
     const/4 v10, 0x0
 
-    invoke-direct/range {v0 .. v11}, Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;-><init>(Ljava/lang/String;IILandroid/graphics/drawable/Drawable;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILandroid/content/Intent;)V
+    invoke-static/range {v1 .. v11}, Lcom/samsung/android/settings/usefulfeature/functionkey/BixbyKeyHelper;->newAction(Ljava/lang/String;IILandroid/graphics/drawable/Drawable;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;ILandroid/content/Intent;)Lcom/samsung/android/settings/usefulfeature/functionkey/item/FunctionKeyAction;
+
+    move-result-object v0
 
     return-object v0
 .end method

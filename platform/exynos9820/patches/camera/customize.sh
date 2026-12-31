@@ -42,6 +42,9 @@ if grep -q "MLSCDetection" "$WORK_DIR/system/system/lib64/libDeepDocRectify.came
     SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
     EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
 fi
+if [ ! -f "$WORK_DIR/system/system/lib64/libSceneDetector_v1.camera.samsung.so" ]; then
+    ADD_TO_WORK_DIR "r9qxxx" "system" "system/lib64/libSceneDetector_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+fi
 for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1"; do
     if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
         LOGW "File not found: /system/system/lib64/$f.camera.samsung.so"

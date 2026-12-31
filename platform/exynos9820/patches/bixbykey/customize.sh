@@ -70,6 +70,11 @@ while IFS= read -r f; do
 done < <(grep -E -h -o "Lcom/(samsung/)?android/settings(lib)?/[^ ;]+;->[^ ]+" \
     "$KEY_DIR/BixbyKey"{Helper,ItemSettings,ShortPress}*.smali | sort -u)
 
+# The dex file of the source page is full, use a new one
+BIXBY_DIR="$SETTINGS_DIR/smali_classes6/com/samsung/android/settings/usefulfeature/functionkey"
+EVAL "mkdir -p \"$BIXBY_DIR\""
+EVAL "mv \"$KEY_DIR/\"Bixby*.smali \"$BIXBY_DIR/\""
+
 LOG "- Adding the Bixby button to the side button page"
 # The side button long press is always the power menu, so its row and the power off tips are not needed
 sed -i \
@@ -99,4 +104,4 @@ if grep -q "^\.method.* onAttach(Landroid/content/Context;)V" "$KEY_DIR/Function
         "${KEY_DIR//$SETTINGS_DIR\//}/FunctionKeySettings.smali" "strip" "onAttach(Landroid/content/Context;)V"
 fi
 
-unset SETTINGS_DIR SETTINGS_XML KEY_DIR KEY_CLASS HELPER DOUBLE_TITLE LONG_TITLE LONG_FILE f
+unset SETTINGS_DIR SETTINGS_XML KEY_DIR KEY_CLASS BIXBY_DIR HELPER DOUBLE_TITLE LONG_TITLE LONG_FILE f

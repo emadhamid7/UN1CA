@@ -5,14 +5,14 @@ Subject: [PATCH] Remove device specific checks
 
 Signed-off-by: dupazlasu <dupazlasu66@gmail.com>
 ---
- .../qs/tiles/ReduceBrightColorsTile.smali        | 16 ++--------------
+ .../systemui/qs/tiles/ReduceBrightColorsTile.smali       | 16 ++--------------
  1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali b/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
-index 356ad569..2d9c5f0e 100644
---- a/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
-+++ b/smali_classes2/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
-@@ -30,15 +30,7 @@
+diff --git a/smali_classes3/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali b/smali_classes3/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
+index 7846c4a..404a1e4 100644
+--- a/smali_classes3/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
++++ b/smali_classes3/com/android/systemui/qs/tiles/ReduceBrightColorsTile.smali
+@@ -36,15 +36,7 @@
  
      sput-object v0, Lcom/android/systemui/qs/tiles/ReduceBrightColorsTile;->excludeDeviceNameSet:Ljava/util/HashSet;
  
@@ -29,11 +29,11 @@ index 356ad569..2d9c5f0e 100644
  
      invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
  
-@@ -455,11 +447,7 @@
+@@ -503,11 +495,7 @@
  
      move-result v0
  
--    const-string v2, "ro.surface_flinger.protected_contents"
+-    const-string/jumbo v2, "ro.surface_flinger.protected_contents"
 -
 -    invoke-static {v2, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 -

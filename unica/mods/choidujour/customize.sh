@@ -2,8 +2,9 @@
 SKIPUNZIP=1
 
 # GitHub release with manifest.json and the changelogs, filled by .github/workflows/ota.yml
+# One UI 8.5 has its own release, the phones with One UI 8.0 do not see these builds
 # Do not use raw.githubusercontent.com, some internet providers block it
-OTA_URL="https://github.com/emadhamid7/UN1CA/releases/download/ota/"
+OTA_URL="https://github.com/emadhamid7/UN1CA/releases/download/ota-8.5/"
 
 # Key used to sign the flashable zip, see scripts/internal/build_full_ota_zip.sh
 OTA_CERT="aosp_testkey"
@@ -78,7 +79,7 @@ APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
 
 # Disable stock OTA references
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
+    "smali_classes5/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
     "isOTAUpgradeAllowed(Landroid/content/Context;)Z" "false"
 
 # Dynamically patch SecSettings

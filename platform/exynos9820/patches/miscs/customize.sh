@@ -29,6 +29,17 @@ SET_PROP "vendor" "debug.sf.high_fps_late_app_phase_offset_ns" "0"
 SET_PROP "vendor" "debug.sf.high_fps_late_sf_phase_offset_ns" "0"
 LOG_STEP_OUT
 
+# The One UI 8.5 SurfaceFlinger cannot change the resolution of these panels, they always run in WQHD+.
+# The stock density is the FHD+ one, use the WQHD+ one or everything looks too small
+if ! $TARGET_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
+    WQHD_DENSITY="$(GET_PROP "vendor" "ro.sf.init.lcd_density")"
+    if [ "$WQHD_DENSITY" ]; then
+        LOG "- Setting the WQHD+ screen density"
+        SET_PROP "vendor" "ro.sf.lcd_density" "$WQHD_DENSITY"
+    fi
+    unset WQHD_DENSITY
+fi
+
 LOG_STEP_IN "- Disabling HFR"
 SET_PROP "vendor" "debug.sf.show_refresh_rate_overlay_render_rate" "true"
 SET_PROP "vendor" "ro.surface_flinger.game_default_frame_rate_override" "60"

@@ -16,6 +16,7 @@ LOG_MISSING_PATCHES()
 SOURCE_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
 
+
 DELETE_FROM_WORK_DIR "system" "system/cameradata/portrait_data"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/cameradata/portrait_data" 0 0 755 "u:object_r:system_file:s0"
 if [ -f "$SRC_DIR/target/$TARGET_CODENAME/camera/singletake/service-feature.xml" ]; then
@@ -41,6 +42,7 @@ elif [[ "$SOURCE_PLATFORM_SDK_VERSION" == "$TARGET_PLATFORM_SDK_VERSION" ]]; the
 else
     _LOG "File not found: $SRC_DIR/target/$TARGET_CODENAME/camera/camera-feature.xml"
 fi
+
 
 LOG_STEP_IN
 if grep -q "DURING_SMARTVIEW" "$WORK_DIR/system/system/cameradata/camera-feature.xml" 2> /dev/null; then
@@ -349,10 +351,27 @@ fi
 while IFS= read -r f; do
     HEX_PATCH "$f" "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
 done < <(grep -r -w -l "ro.product.model" "$WORK_DIR/vendor" | grep "camera")
-HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
-    "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
-HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-    "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
+if [ -f "$WORK_DIR/system/system/lib/libstagefright.so" ]; then
+    HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
+        "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
+else
+    # Android 16 source firmware (for example S926B) is arm64-only and does
+    # not ship the legacy 32-bit stagefright library.
+    LOG "- Skipping 32-bit libstagefright model patch (library is absent)"
+fi
+if [ -f "$WORK_DIR/system/system/lib64/libstagefright.so" ]; then
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+        "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
+    # Fix the ARM64 __fread_chk buffer overflow in
+    # ACodec::reconfigEncoder4OtherApps.
+    # Source platform's ACodec reads 512 bytes into a 255-byte buffer via __fread_chk,
+    # causing SIGABRT in mediaserver when third-party apps (WhatsApp/Telegram) use
+    # the video encoder. Patch the read size from 0x200 to 0xff to match the buffer.
+    HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+        "02408052e30314aae41f8052" "e21f8052e30314aae41f8052"
+else
+    LOG "- Skipping 64-bit libstagefright model patch (library is absent)"
+fi
 
 # Fix object capture
 if [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "essi" ]] && \

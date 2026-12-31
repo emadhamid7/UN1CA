@@ -6,8 +6,15 @@ Subject: [PATCH] Add Bixby key single, double and long press
 The physical Bixby key (scan code 703) runs the actions picked in Settings.
 The side key long press is always the power menu.
 ---
+ .../android/server/policy/BixbyKeyHandler.smali    | 1095 ++++++++++++++++++++
+ .../policy/KeyCustomizationInfoManager.smali       |    3 +
+ .../android/server/policy/PhoneWindowManager.smali |   16 +
+ 3 files changed, 1114 insertions(+)
+ create mode 100644 smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
+
 diff --git a/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
 new file mode 100644
+index 0000000..9cc982c
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/BixbyKeyHandler.smali
 @@ -0,0 +1,1095 @@
@@ -1107,24 +1114,24 @@ new file mode 100644
 +    return-void
 +.end method
 diff --git a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali b/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
-index 54057a8..8754f12 100644
+index c07722e..842ae28 100644
 --- a/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
 +++ b/smali_classes2/com/android/server/policy/KeyCustomizationInfoManager.smali
-@@ -1337,6 +1337,9 @@
+@@ -1076,6 +1076,9 @@
  
      move-result p0
  
 +    # Side key long press is no longer configurable: always the power menu
 +    const/4 p0, 0x1
 +
-     const-string/jumbo v3, "getSideKeyLongInfoFromGlobalSetting sideKeyLongPressType="
+     const-string v3, "KeyCustomizationInfoManager"
  
-     const-string v4, "KeyCustomizationInfoManager"
+     const-string/jumbo v4, "getSideKeyLongInfoFromGlobalSetting sideKeyLongPressType="
 diff --git a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
-index 947fd30..21f0358 100644
+index 3824faf..ea3ceb6 100644
 --- a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
 +++ b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
-@@ -12706,6 +12706,22 @@
+@@ -18244,6 +18244,22 @@
  
      move/from16 v3, p2
  
@@ -1147,3 +1154,6 @@ index 947fd30..21f0358 100644
      invoke-virtual {v2}, Landroid/view/KeyEvent;->getKeyCode()I
  
      move-result v4
+-- 
+2.51.0
+

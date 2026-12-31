@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uploads the build found in out/ to the GitHub release "ota", used by .github/workflows/ci.yml
+# Uploads the build found in out/ to the GitHub release "ota-8.5", used by .github/workflows/ci.yml
 # - Whole ROM zip, in parts: GitHub only allows files under 2 GB, the app joins them while downloading
 # - Small update zips with only the files changed since the last builds (see small_update/small_update.py)
 # The phones do not see the build until "Publish OTA" is used (see publish_ota.sh)
@@ -7,6 +7,7 @@
 set -eo pipefail
 
 REPO="$GITHUB_REPOSITORY"
+OTA_TAG="ota-8.5" # Must be the same in unica/mods/choidujour/customize.sh
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 PART_SIZE=1900 # MB
 
@@ -28,7 +29,7 @@ GET_INFO()
 UPLOAD()
 {
     for i in 1 2 3 4 5 6 7 8; do
-        gh release upload ota "$1" -R "$REPO" --clobber && return 0
+        gh release upload "$OTA_TAG" "$1" -R "$REPO" --clobber && return 0
         sleep $((i * 15))
     done
     echo "::error::Could not upload $(basename "$1") to GitHub"
@@ -41,9 +42,9 @@ SIZE="$(stat -c "%s" "$ZIP")"
 NAME="${FILE_NAME%.zip}_$DATETIME.zip"
 COUNT="$(((SIZE + PART_SIZE * 1048576 - 1) / (PART_SIZE * 1048576)))"
 
-if ! gh release view ota -R "$REPO" > /dev/null 2>&1; then
+if ! gh release view "$OTA_TAG" -R "$REPO" > /dev/null 2>&1; then
     # Another build may be doing the same
-    gh release create ota -R "$REPO" --prerelease --title "UN1CA Updates" \
+    gh release create "$OTA_TAG" -R "$REPO" --prerelease --title "UN1CA Updates (One UI 8.5)" \
         --notes "Files read by the UN1CA Updates app. Do not delete this release." || true
 fi
 
@@ -59,14 +60,14 @@ MAKE_SMALL_UPDATES()
     [ "$TARGET_FILES" ] || return 1
 
     LAST=0
-    if gh release download ota -R "$REPO" -p manifest.json -O out/small/manifest.json; then
+    if gh release download "$OTA_TAG" -R "$REPO" -p manifest.json -O out/small/manifest.json; then
         LAST="$(jq --arg device "$DEVICE" '[.response[] | select(.device == $device) | .datetime] | max // 0' out/small/manifest.json)" || return 1
     fi
-    BASES="$(gh release view ota -R "$REPO" --json assets | jq -r --arg name "files_${DEVICE}_" --argjson last "$LAST" --argjson now "$DATETIME" \
+    BASES="$(gh release view "$OTA_TAG" -R "$REPO" --json assets | jq -r --arg name "files_${DEVICE}_" --argjson last "$LAST" --argjson now "$DATETIME" \
         '[.assets[].name | select(startswith($name)) | {name: ., time: (ltrimstr($name) | rtrimstr(".txt.gz") | tonumber)} |
             select(.time >= $last and .time < $now)] | sort_by(.time) | (.[:1] + .[1:][-4:])[].name')" || return 1
     for f in $BASES; do
-        gh release download ota -R "$REPO" -p "$f" -D out/small/old || return 1
+        gh release download "$OTA_TAG" -R "$REPO" -p "$f" -D out/small/old || return 1
     done
 
     echo "- $(date "+%H:%M:%S") Comparing with the last builds"
@@ -83,7 +84,7 @@ MAKE_SMALL_UPDATES()
             signapk -w "$SRC_DIR/security/$KEY.x509.pem" "$SRC_DIR/security/$KEY.pk8" "out/small/new/$TS.zip" "$SMALL" || return 1
             UPLOAD "$SMALL" || return 1
             RESULT="$(jq -c --arg filename "$NAME" --arg id "$(sha256sum < "$SMALL" | cut -d " " -f 1)" --argjson size "$(stat -c "%s" "$SMALL")" \
-                --arg url "https://github.com/$REPO/releases/download/ota/$NAME" '. + {filename: $filename, id: $id, size: $size, urls: [$url]}' <<< "$RESULT")"
+                --arg url "https://github.com/$REPO/releases/download/$OTA_TAG/$NAME" '. + {filename: $filename, id: $id, size: $size, urls: [$url]}' <<< "$RESULT")"
         fi
         echo "$RESULT" >> out/small/updates.txt
     done < <(jq -c '.[]' out/small/new/result.json)
@@ -100,7 +101,7 @@ for ((n = 1; n <= COUNT; n++)); do
     dd if="$ZIP" of="$PART" bs=1M skip="$(((n - 1) * PART_SIZE))" count="$PART_SIZE" status=none
     UPLOAD "$PART"
     rm -f "$PART"
-    URLS="$(jq -c --arg url "https://github.com/$REPO/releases/download/ota/$NAME.00$n" '. + [$url]' <<< "$URLS")"
+    URLS="$(jq -c --arg url "https://github.com/$REPO/releases/download/$OTA_TAG/$NAME.00$n" '. + [$url]' <<< "$URLS")"
 done
 
 UPDATES="[]"

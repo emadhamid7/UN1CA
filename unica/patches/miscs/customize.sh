@@ -25,3 +25,10 @@ SMALI_PATCH "system" "system/framework/services.jar" \
     '<clinit>()V' \
     'ro.product.model' \
     'ro.product.vendor.model'
+
+# One UI 8.5 ignores the system apps which are not in /system/etc/sysconfig/allowed-system-preload-apps.xml,
+# this includes the apps added by the ROM and the stock vendor overlays
+SMALI_PATCH "system" "system/framework/framework.jar" \
+    "smali_classes6/com/samsung/android/rune/PMRune.smali" "replaceall" \
+    "sput-boolean v1, Lcom/samsung/android/rune/PMRune;->PM_ALLOWED_SYSTEM_PRELOAD_APPS:Z" \
+    "const/4 v1, 0x0\n\n    sput-boolean v1, Lcom/samsung/android/rune/PMRune;->PM_ALLOWED_SYSTEM_PRELOAD_APPS:Z"

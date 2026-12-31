@@ -16,11 +16,11 @@ SERIAL_NO=""
 LATEST_FIRMWARE=""
 ZIP_FILE=""
 
-# Google Drive folder with one folder per device in it (S901B, G970F, N975F...)
+# Google Drive folder with one folder per device in it (S711B, G970F, N975F...)
 FW_DRIVE_FOLDER="${FW_DRIVE_FOLDER:-1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR}"
 RCLONE_REMOTE="${RCLONE_REMOTE:-mydrive}"
 # The patches are made for this source firmware, change it when they are updated
-PIN_SOURCE_FW="${PIN_SOURCE_FW:-S901BXXSPGZK3/S901BOXMPGZK3/S901BXXSPGZK3}"
+PIN_SOURCE_FW="${PIN_SOURCE_FW:-S711BXXSLGZL2/S711BOXMLGZL2/S711BXXSLGZL2}"
 DRIVE_PATH=""
 DRIVE_PDA=""
 DRIVE_FILES=()
@@ -71,6 +71,39 @@ FIND_DRIVE_FIRMWARE()
     done < <(grep -o -E "${MODEL#SM-}[A-Z0-9]{8}" <<< "$LIST" | sort -u)
 
     [ "$DRIVE_PDA" ]
+}
+
+# FIND_PINNED_FIRMWARE
+# Prints the full version of PIN_SOURCE_FW if Samsung still has it, even when there is a newer one
+FIND_PINNED_FIRMWARE()
+{
+    curl -s --retry 3 -m 10 -A "samsung $MODEL SyncML DM Client" \
+        "https://fota-cloud-dn.ospserver.net/firmware/$CSC/$MODEL/version.xml" | \
+        grep -o -E "${PIN_SOURCE_FW%%/*}/[A-Z0-9]+/[A-Z0-9]*" | head -n 1
+}
+
+# DOWNLOAD_VERSION <version> <folder>
+# Gets the AP and BL files of any version from Samsung, without an IMEI
+DOWNLOAD_VERSION()
+{
+    local SAMLOADER="$TOOLS_DIR/samloader-rs/bin/samloader"
+
+    if [ ! -x "$SAMLOADER" ]; then
+        LOG "- Building samloader-rs"
+        # The disk space steps of the workflow may delete it
+        export PATH="$HOME/.cargo/bin:$PATH"
+        if ! cargo --version &> /dev/null; then
+            curl -sSf --retry 3 https://sh.rustup.rs | sh -s -- -y --profile minimal &> /dev/null || return 1
+        fi
+        cargo install samloader --version 3.0.0 --locked --no-default-features --features nusb \
+            --root "$TOOLS_DIR/samloader-rs" &> /dev/null || return 1
+    fi
+
+    for _ in 1 2 3; do
+        "$SAMLOADER" download -m "$MODEL" -r "$CSC" -v "$1" --select ap,bl -d "$2" 1> /dev/null && return 0
+        sleep 10
+    done
+    return 1
 }
 
 PREPARE_SCRIPT()
@@ -186,14 +219,17 @@ for i in "${FIRMWARES[@]}"; do
     fi
 
     if ! $DRIVE_FW; then
-        LATEST_FIRMWARE="$(GET_LATEST_FIRMWARE "$MODEL" "$CSC")"
+        if $IS_SOURCE && [[ "$SOURCE_FW_LATEST" != "true" ]]; then
+            LATEST_FIRMWARE="$(FIND_PINNED_FIRMWARE)"
+            if [ ! "$LATEST_FIRMWARE" ]; then
+                LOGE "${PIN_SOURCE_FW%%/*} is not in Google Drive (folder ${MODEL#SM-}) and Samsung does not have it anymore"
+                exit 1
+            fi
+        else
+            LATEST_FIRMWARE="$(GET_LATEST_FIRMWARE "$MODEL" "$CSC")"
+        fi
         if [ ! "$LATEST_FIRMWARE" ]; then
             LOGE "Latest available firmware could not be fetched"
-            exit 1
-        fi
-        if $IS_SOURCE && [[ "$SOURCE_FW_LATEST" != "true" ]] && \
-                [[ "${LATEST_FIRMWARE%%/*}" != "${PIN_SOURCE_FW%%/*}" ]]; then
-            LOGE "${PIN_SOURCE_FW%%/*} is not in Google Drive and Samsung only has ${LATEST_FIRMWARE%%/*} now"
             exit 1
         fi
     fi
@@ -238,6 +274,12 @@ for i in "${FIRMWARES[@]}"; do
                 exit 1
             }
         done
+    elif $IS_SOURCE; then
+        LOG "- Getting it from Samsung servers"
+        if ! DOWNLOAD_VERSION "$LATEST_FIRMWARE" "$ODIN_DIR/${MODEL}_${CSC}"; then
+            LOG "\033[0;31m! Download failed\033[0m"
+            exit 1
+        fi
     else
     LOG "- Getting it from Samsung servers"
     # Anan's samloader stores its logs in the current working directory, let's move into OUT_DIR just for this time
@@ -248,12 +290,12 @@ for i in "${FIRMWARES[@]}"; do
     fi
 
     ZIP_FILE="$(find "$ODIN_DIR/${MODEL}_${CSC}" -name "*.zip" | sort -r | head -n 1)"
-    if [ ! "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
+    if [ ! "$ZIP_FILE" ] && ! compgen -G "$ODIN_DIR/${MODEL}_${CSC}/AP_*" > /dev/null; then
         LOG "\033[0;31m! Download failed\033[0m"
         exit 1
     fi
 
-    if $IS_SOURCE && [ "$SOURCE_FW_BACKUP" ]; then
+    if $IS_SOURCE && [ "$ZIP_FILE" ] && [ "$SOURCE_FW_BACKUP" ]; then
         LOG "- Copying $(basename "$ZIP_FILE") to $SOURCE_FW_BACKUP"
         rclone copyto "$ZIP_FILE" "$SOURCE_FW_BACKUP/${MODEL}_${CSC}_${LATEST_FIRMWARE%%/*}.zip" || LOGW "Could not copy the firmware to $SOURCE_FW_BACKUP"
     fi

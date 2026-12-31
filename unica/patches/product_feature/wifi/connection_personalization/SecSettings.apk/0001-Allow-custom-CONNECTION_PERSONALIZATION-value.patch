@@ -5,14 +5,14 @@ Subject: [PATCH] Allow custom CONNECTION_PERSONALIZATION value
 
 UN1CA: this patch is not complete! Please check unica/patches/product_feature/customize.sh for more info.
 ---
- .../android/settings/wifi/develop/btm/BtmController.smali       | 2 +-
+ .../android/settings/wifi/develop/compatibility/btm/BtmController.smali | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/develop/btm/BtmController.smali b/smali_classes3/com/samsung/android/settings/wifi/develop/btm/BtmController.smali
-index 35f1f2740..3f9a8166d 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/develop/btm/BtmController.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/develop/btm/BtmController.smali
-@@ -17,7 +17,7 @@
+diff --git a/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali b/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
+index 7e7d577..eb7c53a 100644
+--- a/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
++++ b/smali_classes2/com/samsung/android/settings/wifi/develop/compatibility/btm/BtmController.smali
+@@ -25,7 +25,7 @@
  .method public getAvailabilityStatus()I
      .locals 1
  
@@ -22,5 +22,5 @@ index 35f1f2740..3f9a8166d 100644
      invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
 -- 
-2.51.1
+2.51.0
 

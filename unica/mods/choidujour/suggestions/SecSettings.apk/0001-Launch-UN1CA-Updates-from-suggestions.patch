@@ -4,14 +4,19 @@ Date: Fri, 14 Nov 2025 01:10:03 +0100
 Subject: [PATCH] Launch UN1CA Updates from suggestions
 
 ---
- .../Settings$FOTASuggestionActivity.smali     | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ .../settings/Settings$FOTASuggestionActivity.smali | 33 ++++++++++++++--------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali b/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-index 1d2c2da8e..6f1e8f374 100644
---- a/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-+++ b/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-@@ -19,26 +19,37 @@
+diff --git a/smali/com/android/settings/Settings$FOTASuggestionActivity.smali b/smali/com/android/settings/Settings$FOTASuggestionActivity.smali
+index 334c499..b907f68 100644
+--- a/smali/com/android/settings/Settings$FOTASuggestionActivity.smali
++++ b/smali/com/android/settings/Settings$FOTASuggestionActivity.smali
+@@ -15,30 +15,41 @@
+ 
+ # virtual methods
+ .method public final onCreate(Landroid/os/Bundle;)V
+-    .locals 1
++    .locals 4
  
      invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
  
@@ -60,5 +65,5 @@ index 1d2c2da8e..6f1e8f374 100644
  
      return-void
 -- 
-2.51.2
+2.51.0
 
