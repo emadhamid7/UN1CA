@@ -37,6 +37,15 @@ BUILD_APKS()
     fi
 }
 
+# The rebuilt jars and apps need new profiles, ART does not compile the framework otherwise and the phone lags
+UPDATE_PROFILES()
+{
+    LOG_STEP_IN true "Updating ART profiles"
+    python3 "$SRC_DIR/scripts/internal/update_profiles.py" \
+        "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system" "$WORK_DIR/system/system" || exit 1
+    LOG_STEP_OUT
+}
+
 GET_WORK_DIR_HASH()
 {
     if [ "${TARGET_PLATFORM//none/}" ] && [ -d "$SRC_DIR/platform/$TARGET_PLATFORM" ]; then
@@ -178,6 +187,8 @@ if $BUILD_ROM; then
     else
         BUILD_APKS
     fi
+
+    UPDATE_PROFILES
 
     echo -n "$(GET_WORK_DIR_HASH)" > "$WORK_DIR/.completed"
 fi

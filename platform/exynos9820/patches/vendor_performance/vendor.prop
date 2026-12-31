@@ -11,3 +11,5 @@ dalvik.vm.dex2oat-threads=6
 # Idle maintenance: little cores only, less heat and battery drain
 dalvik.vm.background-dex2oat-cpu-set=0,1,2,3
 dalvik.vm.background-dex2oat-threads=4
+# SystemUI has no profile, it would run without being compiled until the phone charges overnight
+dalvik.vm.systemuicompilerfilter=speed
