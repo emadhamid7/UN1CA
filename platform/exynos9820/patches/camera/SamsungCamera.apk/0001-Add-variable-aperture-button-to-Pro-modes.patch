@@ -457,7 +457,7 @@ index 0000000..0c464bd
 +
 +    iput v0, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->bottomMargin:I
 +
-+    const/high16 v0, 0x41600000    # 14.0f
++    const/high16 v0, 0x42500000    # 52.0f, next to the display off button
 +
 +    mul-float/2addr v0, v1
 +

@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad <198732144+emadhamid7@users.noreply.github.com>
+Date: Thu, 31 Dec 2026 19:30:00 +0530
+Subject: [PATCH] Skip missing 21:9 photo sizes
+
+---
+diff --git a/smali_classes4/com/sec/android/app/camera/util/CameraResolutionMap.smali b/smali_classes4/com/sec/android/app/camera/util/CameraResolutionMap.smali
+index 46ac957..6df4d6e 100644
+--- a/smali_classes4/com/sec/android/app/camera/util/CameraResolutionMap.smali
++++ b/smali_classes4/com/sec/android/app/camera/util/CameraResolutionMap.smali
+@@ -353,6 +353,14 @@
+ 
+     invoke-static {}, Lcom/sec/android/app/camera/util/CameraResolutionMap;->initializeWideResolutionMap()V
+ 
++    # The 21:9 photo sizes are not in the feature file and end up as an empty name,
++    # which makes the camera crash when it looks for a wide-angle size
++    sget-object v0, Lcom/sec/android/app/camera/util/CameraResolutionMap;->mWideResolutionMap:Ljava/util/HashMap;
++
++    const-string v1, ""
++
++    invoke-virtual {v0, v1}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
++
+     invoke-static {}, Lcom/sec/android/app/camera/util/CameraResolutionMap;->initializeSensorCropResolutionMap()V
+ 
+     invoke-static {}, Lcom/sec/android/app/camera/util/CameraResolutionMap;->initializeWideMaxResolutionMap()V

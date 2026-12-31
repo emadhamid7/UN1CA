@@ -79,3 +79,7 @@ APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
 # Crop scanned documents with plain graphics code if the native scan engine fails
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0003-Crop-documents-without-the-native-scan-engine.patch"
+
+# The 8.5 camera also looks for 21:9 photo sizes, which are not in the feature files
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0004-Skip-missing-21-9-photo-sizes.patch"
