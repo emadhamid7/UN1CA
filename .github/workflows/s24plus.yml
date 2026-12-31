@@ -1,20 +1,20 @@
-name: Get S23 FE files
+name: Get S24+ files
 
-# Downloads the S23 FE firmware and puts the system files which are needed for
-# the One UI 8.5 patches in the "s23fe" release. Starts when this branch is pushed
+# Downloads the S24+ firmware and puts the system files which are needed for
+# the One UI 8.5 patches in the "s24plus" release. Starts when this branch is pushed
 
 on:
   push:
-    branches: ['s23fe']
+    branches: ['s24plus']
 
 permissions:
   contents: write
 
 env:
-  MODEL: SM-S711B
+  MODEL: SM-S926B
   REGION: EUX
-  # One UI 8.5, December 2026
-  FIRMWARE: S711BXXSLGZL2
+  # One UI 8.5, September 2026
+  FIRMWARE: S926BXXSHDZI1/S926BOXMHDZI1/S926BXXSHDZI1
   SAMLOADER_VERSION: "3.0.0"
 
 jobs:
@@ -43,14 +43,14 @@ jobs:
 
       - name: Download firmware
         run: |
-          VERSION="$(curl -sf --retry 5 -A "samsung $MODEL SyncML DM Client" \
+          # The newest firmware can be Android 17, only take the 8.5 ones (D in the version)
+          LIST="$(curl -sf --retry 5 -A "samsung $MODEL SyncML DM Client" \
             "https://fota-cloud-dn.ospserver.net/firmware/$REGION/$MODEL/version.xml" | \
-            grep -oE '<latest[^>]*>[^<]+' | head -n 1 | cut -d '>' -f 2)"
-          echo "Latest firmware: $VERSION"
-          if [[ "$VERSION" != "$FIRMWARE/"* ]]; then
-            echo "::warning::Samsung has ${VERSION%%/*} now, not $FIRMWARE. Using the new one"
-          fi
-          [ "$VERSION" ] || { echo "::error::Could not get the firmware version"; exit 1; }
+            grep -oE 'S926BXX[SU].D[A-Z0-9]{3}/[A-Z0-9]+/[A-Z0-9]*' | sort -u || true)"
+          echo "One UI 8.5 firmwares on the server:"
+          echo "$LIST"
+          VERSION="$(printf '%s\n' "$FIRMWARE" "$LIST" | grep . | sort -t / -k 1.10,1 | tail -n 1)"
+          echo "Using $VERSION"
           echo "$VERSION" > version.txt
           mkdir -p fw
           for i in 1 2 3; do
@@ -69,8 +69,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="$(cat version.txt)"
-          gh release view s23fe > /dev/null 2>&1 || \
-            gh release create s23fe --target "$GITHUB_SHA" --prerelease --title "S23 FE files" --notes "-"
-          gh release upload s23fe out/* --clobber
-          gh release edit s23fe --notes "Files of $VERSION for the One UI 8.5 patches, not a ROM"
+          gh release view s24plus > /dev/null 2>&1 || \
+            gh release create s24plus --target "$GITHUB_SHA" --prerelease --title "S24+ files" --notes "-"
+          gh release upload s24plus out/* --clobber
+          gh release edit s24plus --notes "Files of $VERSION for the resolution switch, not a ROM"
           ls -la out >> "$GITHUB_STEP_SUMMARY"

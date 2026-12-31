@@ -63,14 +63,7 @@ PACK()
     fi
 }
 
-APPS=(
-    BiometricSetting DAAgent DeviceDiagnostics EnvironmentAdaptiveDisplay ExternalStorageProvider
-    GlobalPostProcMgr KmxService KnoxCore LedCoverService ManagedProvisioning MotionPhoto MultiSoundSetting
-    Rampart SamsungCamera SamsungDeviceHealthManagerService SamsungSmartSuggestions SecSettings
-    SecSettingsIntelligence SecSetupWizard_Global SecSoundPicker SecureElement SecureFolder SettingsProvider
-    SohService SpriteWallpaper StorageManager SystemUI TeleService Telecom TouchWizHome_2017 Traceur
-    vexfwk_service wallpaper-res
-)
+APPS=(SecSettings SystemUI SettingsProvider)
 APP_PATHS=()
 for i in "${APPS[@]}"; do
     APP_PATHS+=("system/app/$i" "system/priv-app/$i" "system/system_ext/app/$i" "system/system_ext/priv-app/$i")
@@ -84,8 +77,6 @@ PACK core system "system/build.prop" "system/framework" "system/etc" "system/bin
     "system/apex/com.android.bt*" "system/apex/com.android.runtime*" "system/apex/com.android.vndk*" \
     "system/apex/com.google.android.art*" "*.rc"
 PACK core system_ext "etc" "framework"
-PACK core product "etc" "overlay"
-PACK vendor vendor "build.prop" "default.prop" "etc" "lib64/hw" "lib/hw"
 PACK libs system "system/lib" "system/lib64" "system/system_ext/lib" "system/system_ext/lib64"
 PACK libs system_ext "lib" "lib64"
 sudo chown "$(id -u):$(id -g)" out/*
