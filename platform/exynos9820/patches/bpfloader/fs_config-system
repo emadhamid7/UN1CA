@@ -1,0 +1,8 @@
+system/etc/bpf/semSmartHS.o 0 0 644 capabilities=0x0
+system/etc/netbpfload_compat 0 2000 755 capabilities=0x0
+system/etc/netbpfload_compat/bin 0 2000 755 capabilities=0x0
+system/etc/netbpfload_compat/bin/ethtool 0 2000 755 capabilities=0x0
+system/etc/netbpfload_compat/bin/for-system 1029 1000 750 capabilities=0x0
+system/etc/netbpfload_compat/bin/for-system/clatd 1029 1029 6755 capabilities=0x0
+system/etc/netbpfload_compat/bin/netbpfload 0 0 750 capabilities=0x0
+system/etc/netbpfload_compat/bin/ot-daemon 0 2000 755 capabilities=0x0

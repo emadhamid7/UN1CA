@@ -1,0 +1,4 @@
+id=bpfloader
+name=BPF loader fix
+author=Emad
+description=Lets the network BPF loader start on the 4.14 kernel and gives aconfigd the metadata folder these devices do not have.
