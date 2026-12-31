@@ -1,0 +1,76 @@
+name: Get S23 FE files
+
+# Downloads the S23 FE firmware and puts the system files which are needed for
+# the One UI 8.5 patches in the "s23fe" release. Starts when this branch is pushed
+
+on:
+  push:
+    branches: ['s23fe']
+
+permissions:
+  contents: write
+
+env:
+  MODEL: SM-S711B
+  REGION: EUX
+  # One UI 8.5, December 2026
+  FIRMWARE: S711BXXSLGZL2
+  SAMLOADER_VERSION: "3.0.0"
+
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/share/boost
+          sudo docker image prune --all --force > /dev/null || true
+          df -h
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lz4 attr erofs-utils android-sdk-libsparse-utils
+          sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe erofs || true
+          sudo modprobe f2fs || true
+          cargo install samloader --version "$SAMLOADER_VERSION" --locked --no-default-features --features nusb
+
+      - name: Download firmware
+        run: |
+          VERSION="$(curl -sf --retry 5 -A "samsung $MODEL SyncML DM Client" \
+            "https://fota-cloud-dn.ospserver.net/firmware/$REGION/$MODEL/version.xml" | \
+            grep -oE '<latest[^>]*>[^<]+' | head -n 1 | cut -d '>' -f 2)"
+          echo "Latest firmware: $VERSION"
+          if [[ "$VERSION" != "$FIRMWARE/"* ]]; then
+            echo "::warning::Samsung has ${VERSION%%/*} now, not $FIRMWARE. Using the new one"
+          fi
+          [ "$VERSION" ] || { echo "::error::Could not get the firmware version"; exit 1; }
+          echo "$VERSION" > version.txt
+          mkdir -p fw
+          for i in 1 2 3; do
+            samloader download -m "$MODEL" -r "$REGION" -v "$VERSION" --select ap -d fw && break
+            [ "$i" != 3 ] || exit 1
+            sleep 10
+          done
+          find fw -type f | xargs ls -la
+          df -h .
+
+      - name: Extract
+        run: bash extract.sh
+
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(cat version.txt)"
+          gh release view s23fe > /dev/null 2>&1 || \
+            gh release create s23fe --target "$GITHUB_SHA" --prerelease --title "S23 FE files" --notes "-"
+          gh release upload s23fe out/* --clobber
+          gh release edit s23fe --notes "Files of $VERSION for the One UI 8.5 patches, not a ROM"
+          ls -la out >> "$GITHUB_STEP_SUMMARY"
