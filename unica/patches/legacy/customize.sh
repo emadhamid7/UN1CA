@@ -198,6 +198,22 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     fi
 fi
 
+# Ensure HDR photo support (One UI 8.5 camera)
+# - The camera app no longer has the MPI HDR engines and crashes when a photo needs one of them
+# - Use the ArcSoft ones of the A26 instead, the app still supports those
+if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "36" ]; then
+    VENDOR_LIB_INFO="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO")"
+    if [[ "$VENDOR_LIB_INFO" == *"mfhdr.mpi.v1"* ]] || [[ "$VENDOR_LIB_INFO" == *"llhdr.mpi.v1"* ]]; then
+        PATCHED=true
+        VENDOR_LIB_INFO="${VENDOR_LIB_INFO//mfhdr.mpi.v1/mfhdr.arcsoft.v2}"
+        VENDOR_LIB_INFO="${VENDOR_LIB_INFO//llhdr.mpi.v1/llhdr.arcsoft.v1}"
+        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" "$VENDOR_LIB_INFO"
+        ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libhigh_dynamic_range.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+        ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/liblow_light_hdr.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    fi
+    unset VENDOR_LIB_INFO
+fi
+
 # Ensure Knox Matrix support
 # - Check if target firmware runs on One UI 5.1.1 or above
 TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
