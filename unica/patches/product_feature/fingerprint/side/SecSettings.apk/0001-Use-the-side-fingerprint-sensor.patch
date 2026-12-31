@@ -858,7 +858,7 @@ index 94bbf39..5876c0e 100644
 -    return-void
 -
 -    :cond_0
-+    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)V
++    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
      invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
  
      move-result-object v0
@@ -1133,7 +1133,7 @@ index e9f0cbc..26506c6 100644
 -
 -    :cond_7
 +    iget-object v1, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->mContext:Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;
-+    invoke-static {v1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)V
++    invoke-static {v1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
      new-instance v1, Landroid/content/Intent;
  
      invoke-direct {v1}, Landroid/content/Intent;-><init>()V
@@ -2084,7 +2084,7 @@ index 71f1b41..44addbd 100644
 -    move-result p1
 -
 -    if-nez p1, :cond_10
-+    invoke-static {p1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)V
++    invoke-static {p1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
  
      iget-object p1, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintSettings;->mFingerprintManager:Landroid/hardware/fingerprint/FingerprintManager;
  
@@ -2171,7 +2171,7 @@ index 71f1b41..44addbd 100644
 -    move-result v0
 -
 -    if-nez v0, :cond_4
-+    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)V
++    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
  
      new-instance v0, Landroid/content/Intent;
  
