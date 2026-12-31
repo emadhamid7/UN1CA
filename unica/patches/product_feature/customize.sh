@@ -378,10 +378,17 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
         "smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager\$Characteristics.smali" "replaceall" \
         "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
         "$TARGET_FINGERPRINT_CONFIG_SENSOR"
-    SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-        "$FP_SETTINGS_UTILS" "replaceall" \
-        "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
-        "$TARGET_FINGERPRINT_CONFIG_SENSOR"
+    if [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" == "side" ]] && \
+            [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")" != "side" ]]; then
+        # The fingerprint pages of the source only know in-display sensors, the patch has the side sensor ones
+        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "$MODPATH/fingerprint/side/SecSettings.apk/0001-Use-the-side-fingerprint-sensor.patch"
+    else
+        SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "$FP_SETTINGS_UTILS" "replaceall" \
+            "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
+            "$TARGET_FINGERPRINT_CONFIG_SENSOR"
+    fi
 
     SOURCE_FP_TYPE="$(GET_FINGERPRINT_SENSOR_TYPE "$SOURCE_FINGERPRINT_CONFIG_SENSOR")"
     TARGET_FP_TYPE="$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")"

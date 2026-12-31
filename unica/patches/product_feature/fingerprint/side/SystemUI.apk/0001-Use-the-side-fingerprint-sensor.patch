@@ -4,25 +4,1300 @@ Date: Thu, 31 Dec 2026 00:00:00 +0000
 Subject: [PATCH] Use the side fingerprint sensor
 
 ---
- smali/com/android/systemui/LsRune.smali | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ...ockedChanged$1$$ExternalSyntheticOutline0.smali |  23 ++
+ .../keyguard/KeyguardSecUpdateMonitorImpl$1.smali  |   4 +-
+ .../keyguard/KeyguardSecUpdateMonitorImpl.smali    | 345 +++++++++++----------
+ smali/com/android/systemui/LsRune.smali            |  10 +-
+ .../keyguard/KeyguardFastBioUnlockController.smali |  90 ++----
+ .../systemui/keyguard/KeyguardViewMediator.smali   |   2 +-
+ .../shade/NotificationPanelViewController.smali    |  53 ++--
+ ...ationController$$ExternalSyntheticLambda2.smali |  57 +---
+ .../phone/BiometricUnlockController.smali          | 162 ++++------
+ 9 files changed, 342 insertions(+), 404 deletions(-)
+ create mode 100644 smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali
 
+diff --git a/smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali b/smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali
+new file mode 100644
+index 0000000..248c717
+--- /dev/null
++++ b/smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali
+@@ -0,0 +1,23 @@
++.class public abstract synthetic Lcom/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0;
++.super Ljava/lang/Object;
++.source "SourceFile"
++
++
++# direct methods
++.method public static m(ILjava/lang/String;Ljava/lang/String;)V
++    .locals 1
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-static {p2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++.end method
+diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
+index 1132058..576fd11 100644
+--- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
++++ b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
+@@ -27,8 +27,8 @@
+     .locals 1
+ 
+     iget-object p0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;->this$0:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;
+-
+-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++    const/4 v0, 0x0
++    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
+ 
+     const-string p0, "KeyguardFingerprint"
+ 
+diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali
+index 9330db9..71dfb61 100644
+--- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali
++++ b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali
+@@ -226,6 +226,8 @@
+ 
+ .field public mSystemReady:Z
+ 
++.field public mIsSkipFPResponse:Z
++
+ .field public final mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
+ 
+ .field public final mTrustManager:Landroid/app/trust/TrustManager;
+@@ -5339,6 +5341,20 @@
+ 
+     const/16 v2, 0x2712
+ 
++    iget-boolean v3, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++
++    if-eqz v3, :cond_skip
++
++    if-ne p1, v2, :cond_skip
++
++    iget-object v3, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++
++    iget-object v4, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++
++    invoke-virtual {v3, v4}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    :cond_skip
++
+     if-eq p1, v2, :cond_1
+ 
+     const/16 v3, 0x2714
+@@ -5426,7 +5442,7 @@
+ .end method
+ 
+ .method public final handleFingerprintAuthFailed()V
+-    .locals 2
++    .locals 3
+ 
+     invoke-static {}, Lcom/android/systemui/util/Assert;->isMainThread()V
+ 
+@@ -5437,24 +5453,28 @@
+     invoke-virtual {v0}, Lcom/android/systemui/settings/UserTrackerImpl;->getUserId()I
+ 
+     move-result v0
++    iget-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    const-string v2, "KeyguardFingerprint"
++    if-eqz v1, :cond_0
++    const/4 v0, 0x0
++    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    const-string p0, "handleFingerprintAuthFailed( skipped FP response )"
++    invoke-static {v2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    return-void
++    :cond_0
+ 
+     const/4 v1, 0x1
+ 
+     invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isUnlockingWithBiometricAllowed(Z)Z
+ 
+     move-result v1
+-
+-    if-nez v1, :cond_0
++    if-nez v1, :cond_1
+ 
+     const-string p0, "handleFingerprintAuthFailed( unlock is not allowed. )"
+-
+-    const-string v0, "KeyguardFingerprint"
+-
+-    invoke-static {v0, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v2, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     return-void
+-
+-    :cond_0
++    :cond_1
+     invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->reportFailedBiometricUnlockAttempt(I)V
+ 
+     new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;
+@@ -5483,45 +5503,30 @@
+ .end method
+ 
+ .method public final handleFingerprintAuthenticated(IZ)V
+-    .locals 1
+-
+-    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z
+-
+-    if-eqz v0, :cond_1
+-
+-    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->is2StepVerification()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isForcedLock()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    iget-boolean v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mKeyguardShowing:Z
+-
+-    if-nez v0, :cond_1
+-
++    .locals 2
++    iget-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    const/4 v1, 0x0
++    if-eqz v0, :cond_0
++    iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    const-string p1, "KeyguardFingerprint"
++    const-string p2, "handleFingerprintAuthenticated( skipped FP response )"
++    invoke-static {p1, p2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->setFingerprintRunningState(I)V
++    const/4 p1, 0x0
++    iput-object p1, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mFingerprintCancelSignal:Landroid/os/CancellationSignal;
++    const/4 p1, 0x2
++    invoke-virtual {p0, p1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->updateFingerprintListeningState(I)V
++    invoke-static {}, Landroid/os/Trace;->endSection()V
++    return-void
+     :cond_0
+-    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->removeMaskViewForOpticalFpSensor()V
+-
+-    :cond_1
+     sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_SUB_DISPLAY_COVER:Z
+ 
+-    if-eqz v0, :cond_2
+-
+-    const/4 v0, 0x0
+-
+-    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mForceStartFinger:Z
+-
+-    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mNeedSubBioAuth:Z
+-
+-    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mNeedSubWofFpAuth:Z
++    if-eqz v0, :cond_1
++    iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mForceStartFinger:Z
++    iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mNeedSubBioAuth:Z
++    iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mNeedSubWofFpAuth:Z
+ 
+-    :cond_2
++    :cond_1
+     invoke-super {p0, p1, p2}, Lcom/android/keyguard/KeyguardUpdateMonitor;->handleFingerprintAuthenticated(IZ)V
+ 
+     return-void
+@@ -5724,6 +5729,24 @@
+ 
+     move-result v2
+ 
++    iget-boolean v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++
++    if-eqz v3, :cond_skip
++
++    const/4 v3, 0x0
++
++    iput-boolean v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++
++    const-string v0, "KeyguardFingerprint"
++
++    const-string v1, "handleFingerprintHelp( skipped FP response )"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++
++    :cond_skip
++
+     const/4 v3, -0x1
+ 
+     const/4 v4, 0x1
+@@ -9643,17 +9666,38 @@
+ .end method
+ 
+ .method public final handleStartedGoingToSleep(I)V
+-    .locals 2
++    .locals 4
++    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
++    if-eqz v0, :cond_0
++    invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->isEnabledWof()Z
++    move-result v0
++    if-eqz v0, :cond_0
++    invoke-static {}, Lcom/android/systemui/util/DeviceType;->isSideFingerprintExclusiveSupported()Z
++    move-result v0
++    if-nez v0, :cond_0
++    const/4 v0, 0x2
++    if-ne p1, v0, :cond_0
++    iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++    const/4 v0, 0x1
++    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++    iget-object v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++    const-wide/16 v2, 0x2bc
++    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    const-string v0, "KeyguardFingerprint"
++    const-string v1, "ScreenOff by the powerKey. If it receives a response within 700ms, it will skip."
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :cond_0
+ 
+     sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_BACKGROUND_AUTHENTICATION:Z
+ 
+     const/4 v1, 0x0
+-
+-    if-eqz v0, :cond_0
++    if-eqz v0, :cond_1
+ 
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsFPCanceledByForegroundApp:Z
+-
+-    :cond_0
++    :cond_1
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsShortcutLaunchInProgress:Z
+ 
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsFaceWidgetFullScreenMode:Z
+@@ -9661,25 +9705,21 @@
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsStartFacePossible:Z
+ 
+     sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_SUB_DISPLAY_COVER:Z
+-
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_2
+ 
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mForceStartFinger:Z
+ 
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mNeedSubBioAuth:Z
+-
+-    :cond_1
++    :cond_2
+     invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->setFaceAuthenticated(Z)V
+ 
+     invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->setFingerprintAuthenticated(Z)V
+ 
+     sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_ESIM:Z
+-
+-    if-eqz v0, :cond_2
++    if-eqz v0, :cond_3
+ 
+     invoke-virtual {p0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->clearESimRemoved()V
+-
+-    :cond_2
++    :cond_3
+     invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->setUnlockingKeyguard(Z)V
+ 
+     invoke-super {p0, p1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->handleStartedGoingToSleep(I)V
+@@ -9688,30 +9728,32 @@
+ .end method
+ 
+ .method public final handleStartedWakingUp(I)V
+-    .locals 2
+-
+-    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_SUB_DISPLAY_COVER:Z
++    .locals 3
++    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
+ 
+     const/4 v1, 0x0
+ 
+     if-eqz v0, :cond_0
++    iget-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    if-eqz v0, :cond_0
++    iget-object v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++    iget-object v2, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++    invoke-virtual {v0, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++    iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    const-string v0, "KeyguardFingerprint"
++    const-string/jumbo v2, "skip FP response canceled by handleStartedWakingUp : wakeup reason = "
++    invoke-static {p1, v2, v0}, Lcom/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0;->m(ILjava/lang/String;Ljava/lang/String;)V
++    :cond_0
++    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_SUB_DISPLAY_COVER:Z
++    if-eqz v0, :cond_1
+ 
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mNeedSubWofFpAuth:Z
+-
+-    :cond_0
++    :cond_1
+     iget v0, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mPhoneState:I
+-
+-    if-nez v0, :cond_1
++    if-nez v0, :cond_2
+ 
+     iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsFPCanceledByProximity:Z
+ 
+-    :cond_1
+-    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
+-
+-    if-eqz v0, :cond_2
+-
+-    invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->sendScreenStatus(Z)V
+-
+     :cond_2
+     invoke-super {p0, p1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->handleStartedWakingUp(I)V
+ 
+@@ -16259,7 +16301,7 @@
+ .end method
+ 
+ .method public final startListeningForFingerprint(Z)V
+-    .locals 18
++    .locals 19
+ 
+     move-object/from16 v0, p0
+ 
+@@ -16274,64 +16316,44 @@
+     invoke-virtual {v0, v8}, Lcom/android/keyguard/KeyguardUpdateMonitor;->isUnlockWithFingerprintPossible(I)Z
+ 
+     move-result v1
+-
+-    const-string v2, "KeyguardFingerprint"
+-
+-    if-eqz v1, :cond_4
++    const-string v10, "KeyguardFingerprint"
++    if-eqz v1, :cond_5
+ 
+     iget v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
+-
+-    const/4 v10, 0x1
+-
+-    add-int/2addr v1, v10
++    const/4 v11, 0x1
++    add-int/2addr v1, v11
+ 
+     iput v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
+ 
+     const-string/jumbo v1, "startListeningForFingerprint"
+-
+-    sget-object v3, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
+-
+-    const/4 v4, 0x0
+-
+-    invoke-static {v2, v3, v1, v4}, Lcom/android/systemui/keyguard/KeyguardDumpLog;->log(Ljava/lang/String;Lcom/android/systemui/log/core/LogLevel;Ljava/lang/String;Ljava/lang/Throwable;)V
++    sget-object v2, Lcom/android/systemui/log/core/LogLevel;->DEBUG:Lcom/android/systemui/log/core/LogLevel;
++    const/4 v3, 0x0
++    invoke-static {v10, v2, v1, v3}, Lcom/android/systemui/keyguard/KeyguardDumpLog;->log(Ljava/lang/String;Lcom/android/systemui/log/core/LogLevel;Ljava/lang/String;Ljava/lang/Throwable;)V
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+-
+-    const-string/jumbo v3, "startListeningForFingerprint() "
+-
+-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    iget v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "\n    callers: "
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v3, 0x3
+-
+-    const-string v5, " - "
+-
+-    invoke-static {v3, v5}, Landroid/os/Debug;->getCallers(ILjava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const-string/jumbo v2, "startListeningForFingerprint() "
++    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++    iget v2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
++    const-string v2, "\n    callers: "
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++    const/4 v2, 0x3
++    const-string v4, " - "
++    invoke-static {v2, v4}, Landroid/os/Debug;->getCallers(ILjava/lang/String;)Ljava/lang/String;
++    move-result-object v2
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ 
+     move-result-object v1
+-
+-    invoke-static {v2, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v10, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     iget-object v1, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mFingerprintCancelSignal:Landroid/os/CancellationSignal;
+ 
+     if-eqz v1, :cond_0
+ 
+     invoke-virtual {v1}, Landroid/os/CancellationSignal;->cancel()V
+-
+-    iput-object v4, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mFingerprintCancelSignal:Landroid/os/CancellationSignal;
++    iput-object v3, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mFingerprintCancelSignal:Landroid/os/CancellationSignal;
+ 
+     :cond_0
+     iget-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mContext:Landroid/content/Context;
+@@ -16339,14 +16361,11 @@
+     invoke-virtual {v1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+ 
+     move-result-object v1
+-
+-    const-string v3, "android.hardware.fingerprint"
+-
+-    invoke-virtual {v1, v3}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
++    const-string v2, "android.hardware.fingerprint"
++    invoke-virtual {v1, v2}, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
+ 
+     move-result v1
+-
+-    if-eqz v1, :cond_3
++    if-eqz v1, :cond_4
+ 
+     new-instance v1, Landroid/os/CancellationSignal;
+ 
+@@ -16381,46 +16400,32 @@
+     move-result v1
+ 
+     if-eqz v1, :cond_1
+-
+-    iget-object v13, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mFingerprintCancelSignal:Landroid/os/CancellationSignal;
+-
+-    new-instance v14, Lcom/android/keyguard/SecFpAuthCallback;
++    iget-object v14, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mFingerprintCancelSignal:Landroid/os/CancellationSignal;
++    new-instance v15, Lcom/android/keyguard/SecFpAuthCallback;
+ 
+     iget v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFingerprintAuthenticationSequence:I
+ 
+     iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda17;
+ 
+     new-instance v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
+-
+-    invoke-direct {v4, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
++    invoke-direct {v4, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
+ 
+     iput-object v0, v4, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Ljava/lang/Object;
+ 
+     invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
+-
+-    invoke-direct {v14, v1, v3, v4}, Lcom/android/keyguard/SecFpAuthCallback;-><init>(ILjava/util/function/Consumer;Ljava/lang/Runnable;)V
+-
+-    iget-object v15, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mAuthHandler:Landroid/os/Handler;
+-
+-    new-instance v1, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;
+-
+-    invoke-direct {v1}, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;-><init>()V
+-
+-    invoke-virtual {v1, v8}, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;->setUserId(I)Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;->build()Landroid/hardware/fingerprint/FingerprintAuthenticateOptions;
+-
+-    move-result-object v16
+-
+-    const/16 v17, 0x1
+-
+-    const/4 v12, 0x0
+-
+-    move-object v11, v2
+-
+-    invoke-virtual/range {v11 .. v17}, Landroid/hardware/fingerprint/FingerprintManager;->authenticate(Landroid/hardware/fingerprint/FingerprintManager$CryptoObject;Landroid/os/CancellationSignal;Landroid/hardware/fingerprint/FingerprintManager$AuthenticationCallback;Landroid/os/Handler;Landroid/hardware/fingerprint/FingerprintAuthenticateOptions;Z)V
++    invoke-direct {v15, v1, v3, v4}, Lcom/android/keyguard/SecFpAuthCallback;-><init>(ILjava/util/function/Consumer;Ljava/lang/Runnable;)V
++    iget-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mAuthHandler:Landroid/os/Handler;
++    new-instance v3, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;
++    invoke-direct {v3}, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;-><init>()V
++    invoke-virtual {v3, v8}, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;->setUserId(I)Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;
++    move-result-object v3
++    invoke-virtual {v3}, Landroid/hardware/fingerprint/FingerprintAuthenticateOptions$Builder;->build()Landroid/hardware/fingerprint/FingerprintAuthenticateOptions;
++    move-result-object v17
++    const/16 v18, 0x1
++    const/4 v13, 0x0
++    move-object/from16 v16, v1
++    move-object v12, v2
++    invoke-virtual/range {v12 .. v18}, Landroid/hardware/fingerprint/FingerprintManager;->authenticate(Landroid/hardware/fingerprint/FingerprintManager$CryptoObject;Landroid/os/CancellationSignal;Landroid/hardware/fingerprint/FingerprintManager$AuthenticationCallback;Landroid/os/Handler;Landroid/hardware/fingerprint/FingerprintAuthenticateOptions;Z)V
+ 
+     goto :goto_0
+ 
+@@ -16455,8 +16460,7 @@
+     iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda17;
+ 
+     new-instance v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
+-
+-    invoke-direct {v6, v10}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
++    invoke-direct {v6, v11}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;-><init>(I)V
+ 
+     iput-object v0, v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Ljava/lang/Object;
+ 
+@@ -16475,21 +16479,30 @@
+     invoke-virtual/range {v2 .. v9}, Landroid/hardware/fingerprint/FingerprintManager;->authenticate(Landroid/hardware/fingerprint/FingerprintManager$CryptoObject;Landroid/os/CancellationSignal;Landroid/hardware/fingerprint/FingerprintManager$AuthenticationCallback;Landroid/os/Handler;III)V
+ 
+     :goto_0
+-    invoke-virtual {v0, v10}, Lcom/android/keyguard/KeyguardUpdateMonitor;->setFingerprintRunningState(I)V
+-
+-    return-void
++    invoke-virtual {v0, v11}, Lcom/android/keyguard/KeyguardUpdateMonitor;->setFingerprintRunningState(I)V
++    iget-boolean v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    if-eqz v1, :cond_3
++    iget-object v1, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++    iget-object v2, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++    invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++    iget-object v1, v0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++    iget-object v0, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++    const-wide/16 v2, 0x2bc
++    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
++    const-string v0, "FP started by the power key. If it receives a response within 700ms, it will skip."
++    invoke-static {v10, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     :cond_3
+-    const-string/jumbo v0, "startListeningForFingerprint() return - fingerprint service is not supported"
+-
+-    invoke-static {v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     return-void
+ 
+     :cond_4
++    const-string/jumbo v0, "startListeningForFingerprint() return - fingerprint service is not supported"
++    invoke-static {v10, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
++    return-void
++    :cond_5
+     const-string v0, "Can\'t start startListeningForFingerprint()"
+-
+-    invoke-static {v2, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v10, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     return-void
+ .end method
+@@ -16582,7 +16595,7 @@
+ .end method
+ 
+ .method public final stopListeningForFingerprint()V
+-    .locals 2
++    .locals 3
+ 
+     const-string v0, "KeyguardUpdateMonitor"
+ 
+@@ -16604,8 +16617,18 @@
+     const/4 v0, 0x0
+ 
+     invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardUpdateMonitor;->setFingerprintRunningState(I)V
+-
+-    sget-object p0, Lcom/android/systemui/LsRune;->VALUE_SUB_DISPLAY_POLICY:Ljava/lang/String;
++    sget-boolean v1, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
++    if-eqz v1, :cond_1
++    iget-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    if-eqz v1, :cond_1
++    iget-object v1, p0, Lcom/android/keyguard/KeyguardUpdateMonitor;->mHandler:Lcom/android/keyguard/KeyguardUpdateMonitor$16;
++    iget-object v2, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
++    invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++    iput-boolean v0, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsSkipFPResponse:Z
++    const-string p0, "KeyguardFingerprint"
++    const-string/jumbo v0, "skip FP response canceled by stopListeningForFingerprint"
++    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :cond_1
+ 
+     return-void
+ .end method
 diff --git a/smali/com/android/systemui/LsRune.smali b/smali/com/android/systemui/LsRune.smali
-index 0c96b58..840b554 100644
+index 0c96b58..c4112c6 100644
 --- a/smali/com/android/systemui/LsRune.smali
 +++ b/smali/com/android/systemui/LsRune.smali
-@@ -737,9 +737,9 @@
+@@ -132,6 +132,8 @@
+ 
+ .field public static final SECURITY_FINGERPRINT_HOME:Z
+ 
++.field public static final SECURITY_FINGERPRINT_SIDE:Z
++
+ .field public static final SECURITY_FINGERPRINT_IN_DISPLAY:Z
+ 
+ .field public static final SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z
+@@ -737,9 +739,11 @@
  
      const/16 v16, 0x1
  
 -    sput-boolean v16, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
 +    sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
++
++    sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z
  
 -    sput-boolean v16, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z
-+    sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY_OPTICAL:Z
++    sput-boolean v16, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
  
      const-string v0, "SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES"
  
+@@ -751,7 +755,7 @@
+ 
+     sput-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_HOME:Z
+ 
+-    sput-boolean v2, Lcom/android/systemui/LsRune;->SECURITY_BACKGROUND_AUTHENTICATION:Z
++    sput-boolean v16, Lcom/android/systemui/LsRune;->SECURITY_BACKGROUND_AUTHENTICATION:Z
+ 
+     const-string v0, "SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_PUNCHHOLE_VI"
+ 
+diff --git a/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali b/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali
+index 8c83e5c..251959c 100644
+--- a/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali
++++ b/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali
+@@ -475,9 +475,8 @@
+     goto/16 :goto_1
+ 
+     :cond_1
+-    if-eqz v0, :cond_a
+-
+-    if-nez v1, :cond_a
++    if-eqz v0, :cond_b
++    if-nez v1, :cond_b
+ 
+     if-eq p1, v4, :cond_3
+ 
+@@ -496,7 +495,7 @@
+     goto :goto_1
+ 
+     :cond_2
+-    if-nez v2, :cond_a
++    if-nez v2, :cond_b
+ 
+     invoke-virtual {p0, v5}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->setWakeAndUnlock(Z)V
+ 
+@@ -509,94 +508,80 @@
+     goto :goto_1
+ 
+     :cond_3
++    sget-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
++    if-nez v3, :cond_4
+     sget-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_HOME:Z
+-
+-    if-eqz v3, :cond_4
++    if-eqz v3, :cond_5
++    :cond_4
+ 
+     iget-object v3, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+     invoke-virtual {v3}, Lcom/android/systemui/util/SettingsHelper;->isEnabledWof()Z
+ 
+     move-result v3
+-
+-    if-eqz v3, :cond_a
+-
+-    :cond_4
++    if-eqz v3, :cond_b
++    :cond_5
+     invoke-virtual {p0, v4}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->setWakeAndUnlock(Z)V
+-
+-    if-eqz v2, :cond_5
++    if-eqz v2, :cond_6
+ 
+     iput-boolean v4, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isInvisibleAfterGoingAwayTransStarted:Z
+-
+-    :cond_5
++    :cond_6
+     iget-object v3, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+     invoke-virtual {v3}, Lcom/android/systemui/util/SettingsHelper;->isEnabledBiometricUnlockVI()Z
+ 
+     move-result v3
+-
+-    if-eqz v3, :cond_6
++    if-eqz v3, :cond_7
+ 
+     move v3, v5
+ 
+     goto :goto_0
+-
+-    :cond_6
++    :cond_7
+     iget-boolean v3, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->curIsAodBrighterThanNormal:Z
+ 
+     :goto_0
+-    if-eqz v3, :cond_7
++    if-eqz v3, :cond_8
+ 
+     sget-boolean v6, Lcom/android/systemui/LsRune;->AOD_FULLSCREEN:Z
+-
+-    if-eqz v6, :cond_8
++    if-eqz v6, :cond_9
+ 
+     iget-object v6, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->settingsHelper:Lcom/android/systemui/util/SettingsHelper;
+ 
+     invoke-virtual {v6}, Lcom/android/systemui/util/SettingsHelper;->isAODShown()Z
+ 
+     move-result v6
+-
+-    if-eqz v6, :cond_8
++    if-eqz v6, :cond_9
+ 
+     iget-object v6, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->aodAmbientWallpaperHelper:Lcom/android/systemui/aod/AODAmbientWallpaperHelper;
+ 
+     invoke-virtual {v6}, Lcom/android/systemui/aod/AODAmbientWallpaperHelper;->isAODFullScreenMode()Z
+ 
+     move-result v6
+-
+-    if-eqz v6, :cond_8
+-
+-    :cond_7
++    if-eqz v6, :cond_9
++    :cond_8
+     iget-object v6, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->screenLifecycle:Lcom/android/systemui/keyguard/ScreenLifecycle;
+ 
+     iget v6, v6, Lcom/android/systemui/keyguard/ScreenLifecycle;->mScreenState:I
+-
+-    if-nez v6, :cond_9
+-
+-    :cond_8
++    if-nez v6, :cond_a
++    :cond_9
+     iget-object v6, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->windowVisibilityController:Lcom/android/systemui/keyguard/WindowVisibilityController;
+ 
+     iput-object v6, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->curVisibilityController:Lcom/android/systemui/keyguard/VisibilityController;
+-
+-    if-eqz v3, :cond_a
++    if-eqz v3, :cond_b
+ 
+     iput-boolean v4, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->needsBlankScreen:Z
+ 
+     goto :goto_1
+-
+-    :cond_9
++    :cond_a
+     iget-object v3, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->surfaceVisibilityController:Lcom/android/systemui/keyguard/SurfaceVisibilityController;
+ 
+     iput-object v3, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->curVisibilityController:Lcom/android/systemui/keyguard/VisibilityController;
+ 
+     iput-boolean v4, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isInvisibleAfterGoingAwayTransStarted:Z
+-
+-    :cond_a
++    :cond_b
+     :goto_1
+     iget-object v3, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->curVisibilityController:Lcom/android/systemui/keyguard/VisibilityController;
+-
+-    if-eqz v3, :cond_b
++    if-eqz v3, :cond_c
+ 
+     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+@@ -613,19 +598,16 @@
+     move-result-object v3
+ 
+     invoke-static {v3}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->logD(Ljava/lang/String;)V
+-
+-    :cond_b
++    :cond_c
+     invoke-virtual {p0}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isFastWakeAndUnlockMode()Z
+ 
+     move-result v3
+-
+-    if-nez v3, :cond_c
++    if-nez v3, :cond_d
+ 
+     invoke-virtual {p0}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isFastUnlockMode()Z
+ 
+     move-result v6
+-
+-    if-nez v6, :cond_c
++    if-nez v6, :cond_d
+ 
+     const-string v3, ", animation="
+ 
+@@ -654,19 +636,15 @@
+     invoke-virtual {p0}, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->reset()V
+ 
+     goto :goto_3
+-
+-    :cond_c
++    :cond_d
+     iget-boolean p1, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isInvisibleAfterGoingAwayTransStarted:Z
+-
+-    if-eqz v3, :cond_d
++    if-eqz v3, :cond_e
+ 
+     iget-boolean v0, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->needsBlankScreen:Z
+-
+-    if-eqz v0, :cond_d
++    if-eqz v0, :cond_e
+ 
+     goto :goto_2
+-
+-    :cond_d
++    :cond_e
+     move v4, v5
+ 
+     :goto_2
+@@ -696,8 +674,7 @@
+ 
+     :goto_3
+     iget-boolean p1, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isBrightnessChangedCallbackRegistered:Z
+-
+-    if-eqz p1, :cond_e
++    if-eqz p1, :cond_f
+ 
+     const-string/jumbo p1, "unregisterBrightnessListener"
+ 
+@@ -712,8 +689,7 @@
+     invoke-virtual {p1, v0}, Lcom/android/systemui/settings/DisplayTrackerImpl;->removeCallback(Lcom/android/systemui/settings/DisplayTracker$Callback;)V
+ 
+     iput-boolean v5, p0, Lcom/android/systemui/keyguard/KeyguardFastBioUnlockController;->isBrightnessChangedCallbackRegistered:Z
+-
+-    :cond_e
++    :cond_f
+     return-void
+ .end method
+ 
+diff --git a/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali b/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali
+index 7270a63..1cf634a 100644
+--- a/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali
++++ b/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali
+@@ -8675,7 +8675,7 @@
+ 
+     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+-    sget-boolean v4, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
++    sget-boolean v4, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
+ 
+     if-nez v4, :cond_8
+ 
+diff --git a/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali b/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali
+index e03084b..459a50a 100644
+--- a/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali
++++ b/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali
+@@ -15407,8 +15407,7 @@
+     const/4 v4, -0x1
+ 
+     iput v4, p0, Lcom/android/systemui/shade/NotificationPanelViewController;->mPanelInVisibleReason:I
+-
+-    if-nez v0, :cond_8
++    if-nez v0, :cond_9
+ 
+     iput v4, p0, Lcom/android/systemui/shade/NotificationPanelViewController;->mPanelInVisibleReason:I
+ 
+@@ -15492,33 +15491,45 @@
+     move v4, v2
+ 
+     :cond_5
++    sget-boolean v5, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
++    if-eqz v5, :cond_6
+     invoke-virtual {p0}, Lcom/android/systemui/shade/NotificationPanelViewController;->isKeyguardShowing$2()Z
+ 
+     move-result v5
+ 
+     if-eqz v5, :cond_6
++    iget-object v5, p0, Lcom/android/systemui/shade/NotificationPanelViewController;->mBioUnlockControllerLazy:Ldagger/Lazy;
++    invoke-interface {v5}, Ldagger/Lazy;->get()Ljava/lang/Object;
++    move-result-object v5
++    check-cast v5, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;
++    invoke-virtual {v5}, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->isWakeAndUnlock()Z
++    move-result v5
++    if-eqz v5, :cond_6
++    const/4 v4, 0x4
++    iput v4, p0, Lcom/android/systemui/shade/NotificationPanelViewController;->mPanelInVisibleReason:I
++    move v4, v2
++    :cond_6
++    invoke-virtual {p0}, Lcom/android/systemui/shade/NotificationPanelViewController;->isKeyguardShowing$2()Z
++    move-result v5
++    if-eqz v5, :cond_7
+ 
+     iget-boolean v5, p0, Lcom/android/systemui/shade/NotificationPanelViewController;->mFullScreenModeEnabled:Z
+-
+-    if-eqz v5, :cond_6
++    if-eqz v5, :cond_7
+ 
+     const/4 v4, 0x5
+ 
+     iput v4, p0, Lcom/android/systemui/shade/NotificationPanelViewController;->mPanelInVisibleReason:I
+ 
+     move v4, v2
+-
+-    :cond_6
+-    if-eqz v4, :cond_7
++    :cond_7
++    if-eqz v4, :cond_8
+ 
+     goto :goto_2
+-
+-    :cond_7
++    :cond_8
+     move v4, v2
+ 
+     goto :goto_3
+-
+-    :cond_8
++    :cond_9
+     :goto_2
+     move v4, v1
+ 
+@@ -15530,27 +15541,21 @@
+     invoke-virtual {p0}, Landroid/widget/FrameLayout;->getVisibility()I
+ 
+     move-result p0
+-
+-    if-nez p0, :cond_9
++    if-nez p0, :cond_a
+ 
+     goto :goto_4
+-
+-    :cond_9
++    :cond_a
+     move v1, v2
+ 
+     :goto_4
+-    if-ne v1, v4, :cond_b
+-
+-    if-nez v4, :cond_a
+-
+-    if-eq v3, v5, :cond_a
++    if-ne v1, v4, :cond_c
++    if-nez v4, :cond_b
++    if-eq v3, v5, :cond_b
+ 
+     goto :goto_5
+-
+-    :cond_a
+-    return v4
+-
+     :cond_b
++    return v4
++    :cond_c
+     :goto_5
+     invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 
+diff --git a/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali b/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali
+index 752d7c0..ed762d6 100644
+--- a/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali
++++ b/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali
+@@ -17,63 +17,17 @@
+     iget-object p0, p0, Lcom/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2;->f$0:Lcom/android/systemui/statusbar/KeyguardSecIndicationController;
+ 
+     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+-
+-    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
+-
+-    if-eqz v0, :cond_3
+-
+-    iget-object v0, p0, Lcom/android/systemui/statusbar/KeyguardIndicationController;->mContext:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+-
+-    move-result-object v0
+-
+-    iget-object v0, v0, Landroid/content/res/Configuration;->windowConfiguration:Landroid/app/WindowConfiguration;
+-
+-    invoke-virtual {v0}, Landroid/app/WindowConfiguration;->getRotation()I
+-
+-    move-result v0
+-
+-    const/4 v1, 0x1
+-
+-    if-eq v0, v1, :cond_2
+-
+-    const/4 v1, 0x2
+-
+-    if-eq v0, v1, :cond_1
+-
+-    const/4 v1, 0x3
+-
+-    if-eq v0, v1, :cond_0
+-
+-    const v0, 0x7e130a7e
++    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
++    if-eqz v0, :cond_0
++    const v0, 0x7e130b95
+ 
+     goto :goto_0
+ 
+     :cond_0
+-    const v0, 0x7e130a80
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    const v0, 0x7e130a7f
+-
+-    goto :goto_0
+-
+-    :cond_2
+-    const v0, 0x7e130a81
+-
+-    goto :goto_0
+-
+-    :cond_3
+     const/4 v0, 0x0
+ 
+     :goto_0
+-    if-eqz v0, :cond_4
++    if-eqz v0, :cond_1
+ 
+     iget-object v1, p0, Lcom/android/systemui/statusbar/KeyguardIndicationController;->mTopIndicationView:Lcom/android/systemui/statusbar/phone/KeyguardIndicationTextView;
+ 
+@@ -84,7 +38,6 @@
+     move-result-object p0
+ 
+     invoke-virtual {v1, p0}, Landroid/widget/TextView;->announceForAccessibility(Ljava/lang/CharSequence;)V
+-
+-    :cond_4
++    :cond_1
+     return-void
+ .end method
+diff --git a/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali b/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali
+index d114cf0..65feefc 100644
+--- a/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali
++++ b/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali
+@@ -1789,7 +1789,7 @@
+ .end method
+ 
+ .method public final onBiometricHelp(ILjava/lang/String;Landroid/hardware/biometrics/BiometricSourceType;)V
+-    .locals 7
++    .locals 9
+ 
+     sget-object v0, Landroid/hardware/biometrics/BiometricSourceType;->FINGERPRINT:Landroid/hardware/biometrics/BiometricSourceType;
+ 
+@@ -1811,140 +1811,101 @@
+     goto/16 :goto_4
+ 
+     :cond_1
+-    sget-object v0, Lcom/android/systemui/LsRune;->VALUE_SUB_DISPLAY_POLICY:Ljava/lang/String;
+-
+-    const/4 v0, 0x0
+-
+-    invoke-virtual {p0, p3, v0}, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->vibrate(Landroid/hardware/biometrics/BiometricSourceType;Z)V
++    sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_SIDE:Z
++    const/4 v1, -0x1
++    const/4 v2, 0x0
++    if-eqz v0, :cond_2
++    if-ne p1, v1, :cond_3
++    :cond_2
++    invoke-virtual {p0, p3, v2}, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->vibrate(Landroid/hardware/biometrics/BiometricSourceType;Z)V
++    :cond_3
+ 
+     const/4 p3, 0x1
+-
+-    if-eq p1, p3, :cond_8
+-
+-    const/4 v1, 0x2
+-
+-    if-eq p1, v1, :cond_7
+-
+-    const/4 v1, 0x3
+-
+-    if-eq p1, v1, :cond_6
+-
+-    const/4 v1, 0x5
+-
+-    if-eq p1, v1, :cond_5
+-
+-    const/16 v1, 0x3e9
+-
+-    if-eq p1, v1, :cond_4
+-
+-    const/16 v1, 0x3eb
+-
+-    if-eq p1, v1, :cond_3
+-
+-    const/16 v1, 0x3ec
+-
+-    if-eq p1, v1, :cond_2
++    if-eq p1, p3, :cond_a
++    const/4 v0, 0x2
++    if-eq p1, v0, :cond_9
++    const/4 v0, 0x3
++    if-eq p1, v0, :cond_8
++    const/4 v0, 0x5
++    if-eq p1, v0, :cond_7
++    const/16 v0, 0x3e9
++    if-eq p1, v0, :cond_6
++    const/16 v0, 0x3eb
++    if-eq p1, v0, :cond_5
++    const/16 v0, 0x3ec
++    if-eq p1, v0, :cond_4
+ 
+     :goto_0
+-    move-object v3, p2
++    move-object v5, p2
+ 
+     goto :goto_1
+ 
+-    :cond_2
++    :cond_4
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a57
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    const v0, 0x7e130a57
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+     move-result-object p2
+ 
+     goto :goto_0
+ 
+-    :cond_3
++    :cond_5
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a53
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    const v0, 0x7e130a53
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+     move-result-object p2
+ 
+     goto :goto_0
+ 
+-    :cond_4
++    :cond_6
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a56
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    const v0, 0x7e130a56
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+     move-result-object p2
+ 
+     goto :goto_0
+ 
+-    :cond_5
++    :cond_7
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a55
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    const v0, 0x7e130a55
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+     move-result-object p2
+ 
+     goto :goto_0
+ 
+-    :cond_6
++    :cond_8
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a51
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+-
++    const v0, 0x7e130a51
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+     move-result-object p2
+-
+     goto :goto_0
+-
+-    :cond_7
++    :cond_9
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a52
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+-
++    const v0, 0x7e130a52
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+     move-result-object p2
+-
+     goto :goto_0
+-
+-    :cond_8
++    :cond_a
+     iget-object p2, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mContext:Landroid/content/Context;
+-
+-    const v1, 0x7e130a54
+-
+-    invoke-virtual {p2, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++    const v0, 0x7e130a54
++    invoke-virtual {p2, v0}, Landroid/content/Context;->getString(I)Ljava/lang/String;
+ 
+     move-result-object p2
+ 
+     goto :goto_0
+ 
+     :goto_1
+-    sget-boolean p2, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
+-
+-    if-nez p2, :cond_b
+ 
+     invoke-virtual {p0}, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->isUpdatePossible()Z
+ 
+     move-result p2
+-
+-    if-eqz p2, :cond_b
+-
+-    const/4 p2, -0x1
+-
+-    if-eq p1, p2, :cond_b
+-
+-    iget-object v1, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mBiometricToastView:Lcom/android/keyguard/biometrics/KeyguardBiometricToastView;
+-
+-    sget-object v2, Lcom/android/keyguard/biometrics/KeyguardBiometricToastView$ToastType;->FingerprintAuthenticationHelp:Lcom/android/keyguard/biometrics/KeyguardBiometricToastView$ToastType;
++    if-eqz p2, :cond_d
++    if-eq p1, v1, :cond_d
++    iget-object v3, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mBiometricToastView:Lcom/android/keyguard/biometrics/KeyguardBiometricToastView;
++    sget-object v4, Lcom/android/keyguard/biometrics/KeyguardBiometricToastView$ToastType;->FingerprintAuthenticationHelp:Lcom/android/keyguard/biometrics/KeyguardBiometricToastView$ToastType;
+ 
+     iget-object p1, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mUpdateMonitor:Lcom/android/keyguard/KeyguardUpdateMonitor;
+ 
+@@ -1961,38 +1922,31 @@
+     move-result p2
+ 
+     invoke-virtual {p1, p2}, Lcom/android/keyguard/KeyguardUpdateMonitor;->getUserHasTrust(I)Z
+-
+-    move-result v4
++    move-result v6
+ 
+     iget-object p1, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mKeyguardStateController:Lcom/android/systemui/statusbar/policy/KeyguardStateController;
+ 
+     check-cast p1, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;
+-
+-    iget-boolean v5, p1, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mCanDismissLockScreen:Z
++    iget-boolean v7, p1, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mCanDismissLockScreen:Z
+ 
+     iget-boolean p1, p1, Lcom/android/systemui/statusbar/policy/KeyguardStateControllerImpl;->mOccluded:Z
+-
+-    if-nez p1, :cond_a
++    if-nez p1, :cond_c
+ 
+     iget p0, p0, Lcom/android/systemui/statusbar/phone/BiometricUnlockController;->mDynamicLockMode:I
+-
+-    if-ne p0, p3, :cond_9
++    if-ne p0, p3, :cond_b
+ 
+     goto :goto_2
+-
+-    :cond_9
+-    move v6, v0
++    :cond_b
++    move v8, v2
+ 
+     goto :goto_3
+-
+-    :cond_a
++    :cond_c
+     :goto_2
+-    move v6, p3
++    move v8, p3
+ 
+     :goto_3
+-    invoke-virtual/range {v1 .. v6}, Lcom/android/keyguard/biometrics/KeyguardBiometricToastView;->update(Lcom/android/keyguard/biometrics/KeyguardBiometricToastView$ToastType;Ljava/lang/String;ZZZ)V
+-
+-    :cond_b
++    invoke-virtual/range {v3 .. v8}, Lcom/android/keyguard/biometrics/KeyguardBiometricToastView;->update(Lcom/android/keyguard/biometrics/KeyguardBiometricToastView$ToastType;Ljava/lang/String;ZZZ)V
++    :cond_d
+     :goto_4
+     return-void
+ .end method
 -- 
 2.51.0
 
