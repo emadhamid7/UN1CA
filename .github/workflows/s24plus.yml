@@ -41,8 +41,36 @@ jobs:
           sudo modprobe f2fs || true
           cargo install samloader --version "$SAMLOADER_VERSION" --locked --no-default-features --features nusb
 
-      - name: Download firmware
+      # S926B folder in the Google Drive firmware folder: the whole firmware zip, or the AP file (zipped or not)
+      - name: Get firmware from Google Drive
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
         run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
+          mkdir -p ~/.config/rclone fw
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          DIR="mydrive,root_folder_id=1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR:S926B"
+          LIST="$(rclone lsf --files-only --retries 3 "$DIR" || true)"
+          echo "$LIST"
+          # Only One UI 8.5 (D in the version), not BL/CP/CSC
+          FILE="$(grep -E 'S926BXX[SU].D[A-Z0-9]{3}' <<< "$LIST" | grep -vE '^(BL|CP|CSC|HOME_CSC)_' | \
+            grep -E '\.(zip|md5|tar)$' | sort | tail -n 1 || true)"
+          if [ ! "$FILE" ]; then
+            echo "::warning::No One UI 8.5 firmware in the S926B folder of Google Drive, trying Samsung"
+            exit 0
+          fi
+          echo "Using $FILE"
+          rclone copyto "$DIR/$FILE" "fw/$FILE"
+          if [[ "$FILE" == *".zip" ]]; then
+            unzip -o "fw/$FILE" '*AP_*' -d fw
+            rm -f "fw/$FILE"
+          fi
+          find fw -type f -name "AP_*" | grep . || { echo "::error::No AP file in $FILE"; exit 1; }
+          grep -oE 'S926BXX[SU].D[A-Z0-9]{3}' <<< "$FILE" | head -n 1 > version.txt
+
+      - name: Download firmware from Samsung
+        run: |
+          [ ! -s version.txt ] || exit 0
           # The newest firmware can be Android 17, only take the 8.5 ones (D in the version)
           LIST="$(curl -sf --retry 5 -A "samsung $MODEL SyncML DM Client" \
             "https://fota-cloud-dn.ospserver.net/firmware/$REGION/$MODEL/version.xml" | \
