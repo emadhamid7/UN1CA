@@ -1,8 +1,3 @@
-LOG_STEP_IN "- Downloading latest Sprite Wallpaper app"
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "000008552712")" \
-    "$WORK_DIR/system/system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
-LOG_STEP_OUT
-
 LOG_STEP_IN "- Removing \"AI-generated content\" watermark"
 
 IMG_GEN_APPS="
@@ -21,7 +16,7 @@ do
     
     # Replace AI-generated strings with a non-breaking space (U+00A0)
     find "$APKTOOL_DIR/$APP" -name "strings.xml" -exec perl -CSD -0777 -pi -e \
-    's{(<string\b[^>]*name="[^"]*watermark_text[^"]*"[^>]*>)[^<]*(</string>)}{$1.chr(0xA0).$2}gse' {} +
+    's{(<string\b[^>]*name="[^"]*watermark_(?:text|msg)[^"]*"[^>]*>)[^<]*(</string>)}{$1.chr(0xA0).$2}gse' {} +
 
     # Replace watermark drawables with sub-pixel (0.1px) vector placeholders
     # Only touch res/drawable*, a layout/values file replaced by a <vector> would crash the app
