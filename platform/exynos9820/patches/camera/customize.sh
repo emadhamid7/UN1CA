@@ -28,8 +28,8 @@ ADD_TO_WORK_DIR "p3sxxx" "system" "system/lib64/libSwIsp_core.camera.samsung.so"
 ADD_TO_WORK_DIR "p3sxxx" "system" "system/lib64/libSwIsp_wrapper_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
-# Night mode and document scan need these, not every source has them
-for f in "libAIQSolution_MPI" "libLocalTM_pcc" "libSemanticMap_v1" "libObjectDetector_v1" "libDeepDocRectify"; do
+# Night mode needs these, not every source has them
+for f in "libAIQSolution_MPI" "libLocalTM_pcc" "libSemanticMap_v1" "libObjectDetector_v1"; do
     if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
         ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib64/$f.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
     fi
@@ -43,7 +43,10 @@ LOG_STEP_IN "- Fixing document scan"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libenn_wrapper_system.so"
 # The document scanner and the camera need functions the stock detector does not have, see smartscan/libSmartScan.c
 LOG "- Adding the new page detection functions to /system/system/lib64/libSmartScan.camera.samsung.so"
-LC_ALL=C sed "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
+# - It also has an AI check of the found page, turn it off as it crashes the camera: the library it needs
+#   (libDLInterface_hidl) is gone, and its error handling does not work with the newer libc++
+LC_ALL=C sed -e "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
+    -e "s/document_verifier_cnn\.tflite/document_verifier_off.tflite/g" \
     "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
 SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""

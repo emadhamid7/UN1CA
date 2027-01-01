@@ -19,4 +19,3 @@
 /system/lib64/libLocalTM_pcc\.camera\.samsung\.so u:object_r:system_lib_file:s0
 /system/lib64/libSemanticMap_v1\.camera\.samsung\.so u:object_r:system_lib_file:s0
 /system/lib64/libObjectDetector_v1\.camera\.samsung\.so u:object_r:system_lib_file:s0
-/system/lib64/libDeepDocRectify\.camera\.samsung\.so u:object_r:system_lib_file:s0

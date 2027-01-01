@@ -19,4 +19,3 @@ system/lib64/libAIQSolution_MPI.camera.samsung.so 0 0 644 capabilities=0x0
 system/lib64/libLocalTM_pcc.camera.samsung.so 0 0 644 capabilities=0x0
 system/lib64/libSemanticMap_v1.camera.samsung.so 0 0 644 capabilities=0x0
 system/lib64/libObjectDetector_v1.camera.samsung.so 0 0 644 capabilities=0x0
-system/lib64/libDeepDocRectify.camera.samsung.so 0 0 644 capabilities=0x0
