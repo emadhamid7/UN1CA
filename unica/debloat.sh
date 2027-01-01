@@ -52,7 +52,10 @@ system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
 system/priv-app/EsimKeyString
+system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
+system/etc/permissions/privapp-permissions-google-euicc.xml
 system/priv-app/EsimClient
+system/priv-app/EuiccGoogle
 system/priv-app/EuiccService
 "
 
@@ -137,6 +140,37 @@ system/priv-app/FacAtFunction
 system/priv-app/FactoryTestProvider
 "
 
+# Knox and company management
+# KnoxCore, KPECore, KLMSAgent and ContainerService are needed by Secure Folder
+SYSTEM_DEBLOAT+="
+system/app/BBCAgent
+system/app/BlockchainBasicKit
+system/app/MDMApp
+system/app/UniversalMDMClient
+system/etc/default-permissions/default-permissions-com.sec.enterprise.knox.cloudmdm.smdms.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.kgclient.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.analytics.uploader.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.er.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.kfbp.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.knnr.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.mpos.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.pushmanager.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.sandbox.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.knox.zt.framework.xml
+system/etc/permissions/signature-permissions-com.samsung.android.kgclient.xml
+system/etc/permissions/signature-permissions-com.sec.enterprise.knox.cloudmdm.smdms.xml
+system/etc/sysconfig/preinstalled-packages-com.samsung.android.coldwalletservice.xml
+system/priv-app/KnoxERAgent
+system/priv-app/KnoxFrameBufferProvider
+system/priv-app/KnoxGuard
+system/priv-app/KnoxMposAgent
+system/priv-app/KnoxNeuralNetworkRuntime
+system/priv-app/KnoxPushManager
+system/priv-app/KnoxSandbox
+system/priv-app/KnoxZtFramework
+system/priv-app/knoxanalyticsagent
+"
+
 # Language packs
 SYSTEM_DEBLOAT+="$(find "$WORK_DIR/system" -type d -name "*TTSVoice*" | sed "s|$WORK_DIR/system/||g")"
 
@@ -147,9 +181,9 @@ system/priv-app/LedCoverService
 "
 
 # Link to Windows
-# Replace full apk with stub apk to save space
 SYSTEM_DEBLOAT+="
 system/priv-app/YourPhone_P1_5
+system/priv-app/YourPhone_Stub
 "
 
 # Live Transcribe
@@ -284,6 +318,18 @@ SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.settingshelper.xml
 system/etc/sysconfig/settingshelper.xml
 system/priv-app/SHClient
+"
+
+# Smart Tethering, Auto Hotspot, Secure Wi-Fi and Wi-Fi tips
+SYSTEM_DEBLOAT+="
+system/app/Fast
+system/app/SmartTethering
+system/app/WifiAiService
+system/app/WifiGuider
+system/etc/default-permissions/default-permissions-com.samsung.android.mcf.autohotspot.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.fast.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.mcf.autohotspot.xml
+system/priv-app/AutoHotspotMDE
 "
 
 # Smart Touch Call
