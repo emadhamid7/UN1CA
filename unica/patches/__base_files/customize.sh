@@ -55,3 +55,21 @@ DELETE_FROM_WORK_DIR "system" "system/etc/init/wland_sys.rc"
 DELETE_FROM_WORK_DIR "system" "system/bin/wland"
 DELETE_FROM_WORK_DIR "system" "system/bin/slsi_wlan_mib_sys"
 DELETE_FROM_WORK_DIR "system" "system/bin/slsi_wlan_udi_log_sys"
+
+# The libhwui of the A series always draws with OpenGL, which gives black pictures in the recent apps with the
+# Mali driver of these devices. The one of the S23 FE is the same library, but it draws with Vulkan
+# <folder> <sha1 of the A54 one> <sha1 of the S23 FE one>
+while read -r LIB_DIR OLD NEW; do
+    HWUI="$WORK_DIR/system/system/$LIB_DIR/libhwui.so"
+    if ! sha1sum "$HWUI" | grep -q "^$OLD"; then
+        LOGW "Unknown libhwui.so, it was not replaced: /system/system/$LIB_DIR/libhwui.so"
+        continue
+    fi
+    LOG "- Patching /system/system/$LIB_DIR/libhwui.so"
+    EVAL "zstd -q -d -f --long=27 --patch-from=\"$HWUI\" \"$MODPATH/hwui/$LIB_DIR.bin\" -o \"$TMP_DIR/libhwui.so\"" || return 1
+    sha1sum "$TMP_DIR/libhwui.so" | grep -q "^$NEW" || ABORT "The patched libhwui.so is wrong"
+    EVAL "cat \"$TMP_DIR/libhwui.so\" > \"$HWUI\"" || return 1
+    rm -f "$TMP_DIR/libhwui.so"
+done <<< "lib 3fc7081572da547247b08c8c1d6968087fc8b33d ff13e943499c2e88499a10bc8f8effaa12f9e200
+lib64 cbd21ff79e662d5e01c568129abdd7e6745a4f6d c9bc6295525977a8d9edfbf4abdc7c5ac0ecfeba"
+unset LIB_DIR OLD NEW HWUI
