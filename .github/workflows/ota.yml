@@ -14,14 +14,6 @@ on:
         options:
           - 'all'
           - 'beyond0lte'
-          - 'beyond1lte'
-          - 'beyond2lte'
-          - 'beyondx'
-          - 'd1'
-          - 'd1xks'
-          - 'd2s'
-          - 'd2x'
-          - 'd2xks'
 
 permissions:
   contents: write

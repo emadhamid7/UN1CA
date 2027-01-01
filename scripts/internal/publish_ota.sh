@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sends the builds uploaded by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
-# All of the files are in the GitHub release "ota-8.5":
+# All of the files are in the GitHub release "ota-a54":
 # - UN1CA_*.zip.00*: whole ROMs, in parts
 # - UN1CA_*-update.zip: small updates, each one is for the build in "incremental"
 # - files_<device>_<date>.txt.gz: file list of each build, to make the next small updates
@@ -11,7 +11,7 @@
 set -eo pipefail
 
 REPO="$GITHUB_REPOSITORY"
-OTA_TAG="ota-8.5" # Must be the same in unica/mods/choidujour/customize.sh
+OTA_TAG="ota-a54" # Must be the same in unica/mods/choidujour/customize.sh
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 TMP="$(mktemp -d)"
 MANIFEST="$TMP/manifest.json"

@@ -4,7 +4,7 @@ SKIPUNZIP=1
 # GitHub release with manifest.json and the changelogs, filled by .github/workflows/ota.yml
 # One UI 8.5 has its own release, the phones with One UI 8.0 do not see these builds
 # Do not use raw.githubusercontent.com, some internet providers block it
-OTA_URL="https://github.com/emadhamid7/UN1CA/releases/download/ota-8.5/"
+OTA_URL="https://github.com/emadhamid7/UN1CA/releases/download/ota-a54/"
 
 # Key used to sign the flashable zip, see scripts/internal/build_full_ota_zip.sh
 OTA_CERT="aosp_testkey"

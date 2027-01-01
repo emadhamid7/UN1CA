@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Uploads the build found in out/ to the GitHub release "ota-8.5", used by .github/workflows/ci.yml
+# Uploads the build found in out/ to the GitHub release "ota-a54", used by .github/workflows/ci.yml
 # - Whole ROM zip, in parts: GitHub only allows files under 2 GB, the app joins them while downloading
 # - Small update zips with only the files changed since the last builds (see small_update/small_update.py)
 # The phones do not see the build until "Publish OTA" is used (see publish_ota.sh)
@@ -7,7 +7,7 @@
 set -eo pipefail
 
 REPO="$GITHUB_REPOSITORY"
-OTA_TAG="ota-8.5" # Must be the same in unica/mods/choidujour/customize.sh
+OTA_TAG="ota-a54" # Must be the same in unica/mods/choidujour/customize.sh
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 PART_SIZE=1900 # MB
 
@@ -44,7 +44,7 @@ COUNT="$(((SIZE + PART_SIZE * 1048576 - 1) / (PART_SIZE * 1048576)))"
 
 if ! gh release view "$OTA_TAG" -R "$REPO" > /dev/null 2>&1; then
     # Another build may be doing the same
-    gh release create "$OTA_TAG" -R "$REPO" --prerelease --title "UN1CA Updates (One UI 8.5)" \
+    gh release create "$OTA_TAG" -R "$REPO" --prerelease --title "UN1CA Updates (One UI 8.5, S10e)" \
         --notes "Files read by the UN1CA Updates app. Do not delete this release." || true
 fi
 

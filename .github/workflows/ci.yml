@@ -6,20 +6,9 @@ on:
       target:
         description: 'Device to build'
         type: choice
-        default: 'all'
+        default: 'beyond0lte'
         options:
-          - 'all'
-          - 's10'
-          - 'note10'
           - 'beyond0lte'
-          - 'beyond1lte'
-          - 'beyond2lte'
-          - 'beyondx'
-          - 'd1'
-          - 'd1xks'
-          - 'd2s'
-          - 'd2x'
-          - 'd2xks'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target }}
@@ -59,14 +48,7 @@ jobs:
         env:
           TARGET: ${{ inputs.target }}
         run: |
-          s10='"beyond0lte","beyond1lte","beyond2lte","beyondx"'
-          note10='"d1","d1xks","d2s","d2x","d2xks"'
-          case "$TARGET" in
-            "all") matrix="[$s10,$note10]" ;;
-            "s10") matrix="[$s10]" ;;
-            "note10") matrix="[$note10]" ;;
-            *) matrix="[\"$TARGET\"]" ;;
-          esac
+          matrix="[\"$TARGET\"]"
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
