@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 00:00:00 +0000
+Subject: [PATCH] Allow SystemUI to reboot to recovery
+
+---
+diff --git a/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali b/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
+index aa82af7..b642625 100644
+--- a/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
++++ b/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
+@@ -3951,6 +3951,35 @@
+     return-void
+ .end method
+ 
++.method public static isRecoveryRebootFromSystemUi(Landroid/content/Context;Ljava/lang/String;)Z
++    .locals 1
++
++    const-string/jumbo v0, "recovery"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    const-string/jumbo v0, "android.permission.STATUS_BAR_SERVICE"
++
++    invoke-virtual {p0, v0}, Landroid/content/Context;->checkCallingPermission(Ljava/lang/String;)I
++
++    move-result v0
++
++    if-nez v0, :cond_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method public final reboot(ZLjava/lang/String;Z)V
+     .locals 3
+ 
+@@ -4039,6 +4068,12 @@
+ 
+     iget-object v0, v0, Lcom/android/server/power/PowerManagerService;->mContext:Landroid/content/Context;
+ 
++    invoke-static {v0, p2}, Lcom/android/server/power/PowerManagerService$BinderService;->isRecoveryRebootFromSystemUi(Landroid/content/Context;Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_2
++
+     const-string/jumbo v1, "android.permission.REBOOT"
+ 
+     const/4 v2, 0x0
+-- 
+2.43.0

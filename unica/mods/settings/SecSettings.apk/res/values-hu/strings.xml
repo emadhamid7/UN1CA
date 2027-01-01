@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Újraindítás</string>
     <string name="unica_menu_reboot_title">Újraindítási opciók</string>
     <string name="unica_native_blur_title">Élő elmosódás effekt engedélyezése</string>
+    <string name="unica_recovery_button_title">Recovery gomb a bekapcsológomb menüjében</string>
     <string name="unica_rom_version_title">ROM verziója</string>
     <string name="unica_secure_ss_title">Biztonságos képernyőfotó engedélyezése</string>
     <string name="unica_settings_title">UN1CA Beállítások</string>

@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">إعادة التشغيل</string>
     <string name="unica_menu_reboot_title">خيارات إعادة التشغيل</string>
     <string name="unica_native_blur_title">تفعيل تأثير الضباب المباشر</string>
+    <string name="unica_recovery_button_title">زر الاسترداد في قائمة الطاقة</string>
     <string name="unica_rom_version_title">إصدار الروم</string>
     <string name="unica_secure_ss_title">السماح بالتقاط صورة شاشة آمنة</string>
     <string name="unica_settings_title">إعدادات UN1CA</string>

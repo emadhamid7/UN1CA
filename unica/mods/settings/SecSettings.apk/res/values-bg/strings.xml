@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Рестартиране</string>
     <string name="unica_menu_reboot_title">Опции за рестартиране</string>
     <string name="unica_native_blur_title">Включване на blur ефект</string>
+    <string name="unica_recovery_button_title">Бутон Recovery в менюто за захранване</string>
     <string name="unica_rom_version_title">ROM версия</string>
     <string name="unica_secure_ss_title">Позволяване на скрийншот в защитени приложения</string>
     <string name="unica_settings_title">UN1CA Настройки</string>

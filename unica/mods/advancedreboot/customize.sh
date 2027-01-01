@@ -1,7 +1,4 @@
-LOG "- Applying Recovery power menu button patch"
-APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-    "$MODPATH/recovery/SystemUI.apk/0001-Add-recovery-power-menu-action.patch"
+DECODE_APK "system_ext" "priv-app/SystemUI/SystemUI.apk"
 
-LOG "- Applying SystemUI reboot to recovery permission patch"
-APPLY_PATCH "system" "system/framework/services.jar" \
-    "$MODPATH/recovery/services.jar/0001-Allow-SystemUI-reboot-to-recovery.patch"
+LOG "- Adding the recovery button icon and text to /system_ext/priv-app/SystemUI/SystemUI.apk"
+EVAL "cp -a \"$MODPATH/SystemUI.apk/res\" \"$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk/\""

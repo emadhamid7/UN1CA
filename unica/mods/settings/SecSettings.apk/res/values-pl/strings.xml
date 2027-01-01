@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Uruchom ponownie</string>
     <string name="unica_menu_reboot_title">Opcje ponownego uruchamiania</string>
     <string name="unica_native_blur_title">Włącz efekt rozmycia na żywo</string>
+    <string name="unica_recovery_button_title">Przycisk Recovery w menu zasilania</string>
     <string name="unica_rom_version_title">Wersja ROM-u</string>
     <string name="unica_secure_ss_title">Zezwól na zrzuty ekranu w chronionych oknach</string>
     <string name="unica_settings_title">Ustawienia UN1CA</string>

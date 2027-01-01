@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">재부팅</string>
     <string name="unica_menu_reboot_title">재부팅 메뉴</string>
     <string name="unica_native_blur_title">라이브 블러 효과 활성화</string>
+    <string name="unica_recovery_button_title">전원 메뉴에 Recovery 버튼 표시</string>
     <string name="unica_rom_version_title">ROM 버전</string>
     <string name="unica_secure_ss_title">보안 스크린샷 허용</string>
     <string name="unica_settings_title">UN1CA 설정</string>

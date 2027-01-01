@@ -25,6 +25,7 @@
     <string name="unica_menu_item_reboot_title">Reboot</string>
     <string name="unica_menu_reboot_title">Reboot options</string>
     <string name="unica_native_blur_title">Enable live blur effect</string>
+    <string name="unica_recovery_button_title">Recovery button in power menu</string>
     <string name="unica_rom_version_title">ROM version</string>
     <string name="unica_secure_ss_title">Allow secure screenshot</string>
     <string name="unica_settings_title">Unica settings</string>
