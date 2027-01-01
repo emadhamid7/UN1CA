@@ -276,6 +276,11 @@ elif xxd -p -c 0 "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" | \
     # Galaxy S23 FE (One UI 8.5)
     VK_FROM="88d6743948050037"
     VK_TO="88d674392a000014"
+elif xxd -p -c 0 "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" | \
+        grep -q "8816643948050037"; then
+    # Galaxy A54 5G (One UI 8.5)
+    VK_FROM="8816643948050037"
+    VK_TO="881664392a000014"
 fi
 
 HEX_PATCH "$TMP_DIR/unknown/apex_payload/lib64/libbluetooth_jni.so" \

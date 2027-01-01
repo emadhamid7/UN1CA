@@ -9,11 +9,11 @@ Subject: [PATCH] Use the side fingerprint sensor
  .../SuwBiometricsDisclaimerActivity.smali          |  111 +-
  .../fingerprint/FingerprintAlwaysOnSettings.smali  |  119 +-
  .../fingerprint/FingerprintEntry$2.smali           |   83 +-
- .../biometrics/fingerprint/FingerprintEntry.smali  |   37 +-
- .../fingerprint/FingerprintLockSettings.smali      |  145 +-
+ .../biometrics/fingerprint/FingerprintEntry.smali  |   35 +-
+ .../fingerprint/FingerprintLockSettings.smali      |  143 +-
  .../fingerprint/FingerprintSettings$6.smali        |  290 +---
- .../fingerprint/FingerprintSettings.smali          | 1394 ++++++--------------
- .../fingerprint/FingerprintSettingsUtils.smali     |  320 +----
+ .../fingerprint/FingerprintSettings.smali          | 1390 ++++++--------------
+ .../fingerprint/FingerprintSettingsUtils.smali     |  319 +----
  .../fingerprint/FingerprintShowIconSettings.smali  |  100 +-
  ...lFeature$FingerprintUsefulFeatureFragment.smali |  593 +++------
  .../fingerprint/RegisterFingerprint.smali          |  408 ++----
@@ -23,12 +23,12 @@ Subject: [PATCH] Use the side fingerprint sensor
  .../SuwFingerprintUsefulFeature$1.smali            |   52 -
  .../fingerprint/SuwFingerprintUsefulFeature.smali  |  420 ++----
  .../eternal/provider/items/BiometricsItem.smali    |  501 +++----
- 19 files changed, 1200 insertions(+), 3701 deletions(-)
+ 19 files changed, 1197 insertions(+), 3695 deletions(-)
  rename smali_classes5/com/samsung/android/settings/biometrics/fingerprint/{SuwFingerprintUsefulFeature$$ExternalSyntheticLambda6.smali => SuwFingerprintUsefulFeature$$ExternalSyntheticLambda4.smali} (84%)
  delete mode 100644 smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$1.smali
 
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/BiometricsDisclaimerActivity.smali b/smali_classes5/com/samsung/android/settings/biometrics/BiometricsDisclaimerActivity.smali
-index 4241ef4..8336dcb 100644
+index dcedffd3..d6a1ad55 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/BiometricsDisclaimerActivity.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/BiometricsDisclaimerActivity.smali
 @@ -1303,8 +1303,7 @@
@@ -188,7 +188,7 @@ index 4241ef4..8336dcb 100644
      :try_end_1
      .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/BiometricsRadioButtonPreference.smali b/smali_classes5/com/samsung/android/settings/biometrics/BiometricsRadioButtonPreference.smali
-index fc449bd..34091d5 100644
+index 4f1470ec..91019653 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/BiometricsRadioButtonPreference.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/BiometricsRadioButtonPreference.smali
 @@ -69,11 +69,10 @@
@@ -364,7 +364,7 @@ index fc449bd..34091d5 100644
  
  .method public final performClick()V
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/SuwBiometricsDisclaimerActivity.smali b/smali_classes5/com/samsung/android/settings/biometrics/SuwBiometricsDisclaimerActivity.smali
-index 8efdbbc..3e4776c 100644
+index 58820d44..01d3a0af 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/SuwBiometricsDisclaimerActivity.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/SuwBiometricsDisclaimerActivity.smali
 @@ -342,7 +342,7 @@
@@ -560,7 +560,7 @@ index 8efdbbc..3e4776c 100644
  .end method
  
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintAlwaysOnSettings.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintAlwaysOnSettings.smali
-index 9c9fe93..2430eb5 100644
+index e0e53193..92476726 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintAlwaysOnSettings.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintAlwaysOnSettings.smali
 @@ -152,8 +152,7 @@
@@ -716,7 +716,7 @@ index 9c9fe93..2430eb5 100644
      return-void
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry$2.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry$2.smali
-index 42c265a..0019c64 100644
+index d7fc35f9..b0d8fb1a 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry$2.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry$2.smali
 @@ -127,10 +127,9 @@
@@ -839,7 +839,7 @@ index 42c265a..0019c64 100644
      return-object p0
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry.smali
-index 94bbf39..5876c0e 100644
+index 3e5d2f00..f2ee3d89 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintEntry.smali
 @@ -1120,18 +1120,7 @@
@@ -847,7 +847,7 @@ index 94bbf39..5876c0e 100644
  
      iget-object v0, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintEntry;->mContext:Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintEntry;
 -
--    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
+     invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
 -
 -    move-result v0
 -
@@ -858,7 +858,6 @@ index 94bbf39..5876c0e 100644
 -    return-void
 -
 -    :cond_0
-+    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
      invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
  
      move-result-object v0
@@ -936,7 +935,7 @@ index 94bbf39..5876c0e 100644
  
      iput-boolean v3, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintEntry;->mIsWaitingResult:Z
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings.smali
-index e9f0cbc..26506c6 100644
+index 5d9bf01d..55289360 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings.smali
 @@ -1237,28 +1237,15 @@
@@ -1018,24 +1017,15 @@ index e9f0cbc..26506c6 100644
      invoke-static {}, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils;->isSupportFasterRecognition()V
  
      iget-object v2, v0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->result_intent:Landroid/content/Intent;
-@@ -2207,8 +2187,6 @@
- 
-     return-void
- 
--    nop
--
-     :pswitch_data_0
-     .packed-switch 0x3e8
-         :pswitch_4
-@@ -3785,6 +3763,7 @@
+@@ -3783,6 +3763,7 @@
      invoke-virtual {p0}, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->closeSessionAndFinish()V
  
      return-void
 +    nop
  
-     :sswitch_data_0
-     .sparse-switch
-@@ -3963,13 +3942,10 @@
+     nop
+ 
+@@ -3963,13 +3944,10 @@
      iput v1, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->mKeepSessionAndActivity:I
  
      :cond_1
@@ -1053,7 +1043,7 @@ index e9f0cbc..26506c6 100644
  
      const-string v0, "Mobile keyboard attached"
  
-@@ -4004,13 +3980,10 @@
+@@ -4004,13 +3982,10 @@
      return-void
  
      :cond_2
@@ -1071,7 +1061,7 @@ index e9f0cbc..26506c6 100644
  
      invoke-static {}, Lcom/android/settings/Utils;->isTablet()Z
  
-@@ -4025,63 +3998,8 @@
+@@ -4025,63 +4000,8 @@
      return-void
  
      :cond_4
@@ -1137,7 +1127,7 @@ index e9f0cbc..26506c6 100644
      new-instance v1, Landroid/content/Intent;
  
      invoke-direct {v1}, Landroid/content/Intent;-><init>()V
-@@ -4190,12 +4108,10 @@
+@@ -4190,12 +4110,10 @@
      iput v0, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->mKeepSessionAndActivity:I
  
      iget-boolean v0, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->mHasEnrolledFingerprint:Z
@@ -1152,7 +1142,7 @@ index e9f0cbc..26506c6 100644
  
      const/16 v0, 0x3e9
  
-@@ -4207,23 +4123,20 @@
+@@ -4207,23 +4125,20 @@
      move-exception v0
  
      goto :goto_1
@@ -1180,7 +1170,7 @@ index e9f0cbc..26506c6 100644
  
      iget v2, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintLockSettings;->mUserId:I
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings$6.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings$6.smali
-index dc59a54..dc1fca4 100644
+index e3f529ce..07025428 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings$6.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings$6.smali
 @@ -5,7 +5,7 @@
@@ -1543,7 +1533,7 @@ index dc59a54..dc1fca4 100644
      return-object p0
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings.smali
-index 71f1b41..44addbd 100644
+index 7defe712..85b5a0dc 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettings.smali
 @@ -27,6 +27,8 @@
@@ -2074,20 +2064,20 @@ index 71f1b41..44addbd 100644
      new-instance p0, Ljava/lang/StringBuilder;
  
      const-string p2, "Unknown key:"
-@@ -3688,12 +3607,7 @@
+@@ -3688,13 +3607,8 @@
      invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getActivity()Landroidx/fragment/app/FragmentActivity;
  
      move-result-object p1
 -
--    invoke-static {p1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
--
+     invoke-static {p1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
+ 
 -    move-result p1
 -
 -    if-nez p1, :cond_10
-+    invoke-static {p1}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
- 
+-
      iget-object p1, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintSettings;->mFingerprintManager:Landroid/hardware/fingerprint/FingerprintManager;
  
+     iget v0, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintSettings;->mUserId:I
 @@ -3787,20 +3701,7 @@
      invoke-virtual {p1}, Landroid/hardware/biometrics/BiometricPrompt$Builder;->build()Landroid/hardware/biometrics/BiometricPrompt;
  
@@ -2149,7 +2139,7 @@ index 71f1b41..44addbd 100644
  
      :sswitch_data_0
      .sparse-switch
-@@ -4241,19 +4132,17 @@
+@@ -4241,20 +4132,18 @@
      if-eqz v0, :cond_0
  
      invoke-virtual {p0}, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintSettings;->showMobileKeyboardToastMsg()V
@@ -2166,15 +2156,15 @@ index 71f1b41..44addbd 100644
  
      move-result-object v0
 -
--    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
--
+     invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
+ 
 -    move-result v0
 -
 -    if-nez v0, :cond_4
-+    invoke-static {v0}, Lcom/samsung/android/settings/security/SecurityUtils;->isDisableScreenForDisplayFingerprint(Landroid/content/Context;)Z
- 
+-
      new-instance v0, Landroid/content/Intent;
  
+     invoke-direct {v0}, Landroid/content/Intent;-><init>()V
 @@ -4375,18 +4264,6 @@
      invoke-virtual {p0, p1, v0}, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintSettings;->startActivityForResultWrapper$1(ILandroid/content/Intent;)V
  
@@ -3668,7 +3658,7 @@ index 71f1b41..44addbd 100644
      return-void
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali
-index 19c9374..794a141 100644
+index 1a1987b9..741d4530 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintSettingsUtils.smali
 @@ -131,37 +131,49 @@
@@ -3862,17 +3852,16 @@ index 19c9374..794a141 100644
  .method public static getFingerprintUnlockEnabled(Lcom/android/internal/widget/LockPatternUtils;I)Z
      .locals 1
  
-@@ -450,8 +355,7 @@
- 
+@@ -451,7 +356,7 @@
      :cond_1
      new-instance v1, Ljava/lang/StringBuilder;
--
--    const-string v2, "isNotAvailableFingerprintWithMobileKeyboard : config = google_touch_display_optical,settings=3,aod_transition_animation context = "
+ 
+-    const-string v2, "isNotAvailableFingerprintWithMobileKeyboard : config = google_touch_display_optical,settings=3,no_delay_in_screen_off context = "
 +    const-string v2, "isNotAvailableFingerprintWithMobileKeyboard : config = google_touch_side,settings=3,swipe_enroll context = "
  
      invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
  
-@@ -480,48 +384,39 @@
+@@ -480,48 +385,39 @@
      return-void
  .end method
  
@@ -3941,7 +3930,7 @@ index 19c9374..794a141 100644
  .method public static removeFingerprintLock(ILandroid/content/Context;Lcom/android/internal/widget/LockPatternUtils;)V
      .locals 2
  
-@@ -598,40 +493,6 @@
+@@ -598,40 +494,6 @@
      return-void
  .end method
  
@@ -3982,7 +3971,7 @@ index 19c9374..794a141 100644
  .method public static setFingerprintLock(ILandroid/content/Context;Lcom/android/internal/widget/LockPatternUtils;)V
      .locals 2
  
-@@ -648,67 +509,6 @@
+@@ -648,67 +510,6 @@
      return-void
  .end method
  
@@ -4051,7 +4040,7 @@ index 19c9374..794a141 100644
      .locals 1
  
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintShowIconSettings.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintShowIconSettings.smali
-index 5da92dd..3da35bd 100644
+index cf8e0fbd..540800f2 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintShowIconSettings.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintShowIconSettings.smali
 @@ -469,7 +469,7 @@
@@ -4179,7 +4168,7 @@ index 5da92dd..3da35bd 100644
      return-void
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintUsefulFeature$FingerprintUsefulFeatureFragment.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintUsefulFeature$FingerprintUsefulFeatureFragment.smali
-index 9d7fa8f..efaa074 100644
+index 1f9839aa..e1c82444 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintUsefulFeature$FingerprintUsefulFeatureFragment.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/FingerprintUsefulFeature$FingerprintUsefulFeatureFragment.smali
 @@ -18,22 +18,22 @@
@@ -5013,7 +5002,7 @@ index 9d7fa8f..efaa074 100644
  
      iget v1, p0, Lcom/samsung/android/settings/biometrics/fingerprint/FingerprintUsefulFeature$FingerprintUsefulFeatureFragment;->mUserId:I
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/RegisterFingerprint.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/RegisterFingerprint.smali
-index e911868..d19458b 100644
+index 50f14477..a1ee906b 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/RegisterFingerprint.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/RegisterFingerprint.smali
 @@ -500,147 +500,15 @@
@@ -5640,7 +5629,7 @@ index e911868..d19458b 100644
  
  .method public final onDestroy()V
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda1.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda1.smali
-index 1dbfce0..7ed484b 100644
+index 7b98d092..61d7306b 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda1.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda1.smali
 @@ -7,36 +7,18 @@
@@ -5726,7 +5715,7 @@ index 1dbfce0..7ed484b 100644
 -    .end packed-switch
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda2.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda2.smali
-index 4a6b9f5..8e61686 100644
+index 44f1c67f..cd1b8e95 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda2.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda2.smali
 @@ -80,8 +80,7 @@
@@ -5768,7 +5757,7 @@ index 4a6b9f5..8e61686 100644
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda4.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda4.smali
 new file mode 100644
-index 0000000..8fc5ea3
+index 00000000..8fc5ea38
 --- /dev/null
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda4.smali
 @@ -0,0 +1,23 @@
@@ -5797,13 +5786,13 @@ index 0000000..8fc5ea3
 +.end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda6.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda6.smali
 deleted file mode 100644
-index ecb2ae3..0000000
+index 0f66aa3b..00000000
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda6.smali
 +++ /dev/null
 @@ -1,30 +0,0 @@
 -.class public final synthetic Lcom/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$$ExternalSyntheticLambda6;
 -.super Ljava/lang/Object;
--.source "qb/118276780 b33e5de5634f2ad7a780b0ff58be63500791e91305f53a77ac67348617d00afd"
+-.source "qb/115832422 3a19691087a6359124ab852ff995c8baa032c6cca1c948d8e87fde04cffa62ed"
 -
 -# interfaces
 -.implements Landroidx/activity/result/ActivityResultCallback;
@@ -5833,13 +5822,13 @@ index ecb2ae3..0000000
 -.end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$1.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$1.smali
 deleted file mode 100644
-index 3585498..0000000
+index 729102ff..00000000
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$1.smali
 +++ /dev/null
 @@ -1,52 +0,0 @@
 -.class public final Lcom/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature$1;
 -.super Ljava/lang/Object;
--.source "qb/118276780 b33e5de5634f2ad7a780b0ff58be63500791e91305f53a77ac67348617d00afd"
+-.source "qb/115832422 3a19691087a6359124ab852ff995c8baa032c6cca1c948d8e87fde04cffa62ed"
 -
 -# interfaces
 -.implements Landroid/widget/AdapterView$OnItemSelectedListener;
@@ -5890,7 +5879,7 @@ index 3585498..0000000
 -    return-void
 -.end method
 diff --git a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature.smali b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature.smali
-index cfa9379..0518e41 100644
+index fd901383..e8d9b367 100644
 --- a/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature.smali
 +++ b/smali_classes5/com/samsung/android/settings/biometrics/fingerprint/SuwFingerprintUsefulFeature.smali
 @@ -16,6 +16,8 @@
@@ -6510,7 +6499,7 @@ index cfa9379..0518e41 100644
      return-void
  .end method
 diff --git a/smali_classes5/com/samsung/android/settings/eternal/provider/items/BiometricsItem.smali b/smali_classes5/com/samsung/android/settings/eternal/provider/items/BiometricsItem.smali
-index 9e1adb5..7eb91c1 100644
+index 6524ea99..5a8cce68 100644
 --- a/smali_classes5/com/samsung/android/settings/eternal/provider/items/BiometricsItem.smali
 +++ b/smali_classes5/com/samsung/android/settings/eternal/provider/items/BiometricsItem.smali
 @@ -16,7 +16,7 @@

@@ -6,18 +6,18 @@ Subject: [PATCH] unica: mods: knoxpatch: adapt QPR2 ICD bypass
 ---
  .../devicepolicy/DevicePolicyManagerService.smali  | 14 -------------
  .../server/knox/dar/DarManagerService.smali        |  2 --
- .../com/android/server/pm/UserManagerService.smali | 16 ---------------
+ .../com/android/server/pm/UserManagerService.smali | 14 -------------
  .../keystore/AttestParameterSpec$Builder.smali     | 11 -----------
  .../security/keystore/AttestParameterSpec.smali    |  2 --
  .../security/keystore/AttestationUtils.smali       | 23 ++++++++--------------
  .../android/ssdid/SemSsdidManagerService.smali     |  2 --
- 7 files changed, 8 insertions(+), 62 deletions(-)
+ 7 files changed, 8 insertions(+), 60 deletions(-)
 
 diff --git a/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali b/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali
-index 4a9c338..a2fe960 100644
+index ec0db9f8..e1311d47 100644
 --- a/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali
 +++ b/smali/com/android/server/devicepolicy/DevicePolicyManagerService.smali
-@@ -63943,20 +63943,6 @@
+@@ -62868,20 +62868,6 @@
  
      invoke-direct {v7, v0, v8}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
  
@@ -39,10 +39,10 @@ index 4a9c338..a2fe960 100644
  
      move-result-object v7
 diff --git a/smali/com/android/server/knox/dar/DarManagerService.smali b/smali/com/android/server/knox/dar/DarManagerService.smali
-index 93a1fcb..a720986 100644
+index 7a3ba785..4fe6fb28 100644
 --- a/smali/com/android/server/knox/dar/DarManagerService.smali
 +++ b/smali/com/android/server/knox/dar/DarManagerService.smali
-@@ -2225,8 +2225,6 @@
+@@ -1785,8 +1785,6 @@
  
      iput-object v0, v10, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mChallenge:[B
  
@@ -52,34 +52,32 @@ index 93a1fcb..a720986 100644
  
      iput-object v9, v10, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mSpec:Landroid/security/keystore/KeyGenParameterSpec;
 diff --git a/smali_classes2/com/android/server/pm/UserManagerService.smali b/smali_classes2/com/android/server/pm/UserManagerService.smali
-index e4c9684..e4f0e8b 100644
+index 713324d1..c14acc3c 100644
 --- a/smali_classes2/com/android/server/pm/UserManagerService.smali
 +++ b/smali_classes2/com/android/server/pm/UserManagerService.smali
-@@ -7058,22 +7058,6 @@
+@@ -6967,20 +6967,6 @@
  
-     invoke-direct {v8, v0, v9}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
+     invoke-direct {v5, v0, v7}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;-><init>(Ljava/lang/String;[B)V
  
--    const-class v9, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
+-    const-class v7, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;
 -
--    const-string/jumbo v13, "mVerifiableIntegrity"
+-    const-string/jumbo v15, "mVerifiableIntegrity"
 -
--    invoke-virtual {v9, v13}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+-    invoke-virtual {v7, v15}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 -
--    move-result-object v9
+-    move-result-object v7
 -
--    const/4 v13, 0x1
+-    invoke-virtual {v7, v8}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 -
--    invoke-virtual {v9, v13}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+-    sget-object v15, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 -
--    sget-object v13, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+-    invoke-virtual {v7, v5, v15}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 -
--    invoke-virtual {v9, v8, v13}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
--
-     invoke-virtual {v8}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->build()Lcom/samsung/android/security/keystore/AttestParameterSpec;
+     invoke-virtual {v5}, Lcom/samsung/android/security/keystore/AttestParameterSpec$Builder;->build()Lcom/samsung/android/security/keystore/AttestParameterSpec;
  
-     move-result-object v8
+     move-result-object v5
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
-index 140cc9f..5fdee92 100644
+index fabb30c5..d94b5329 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec$Builder.smali
 @@ -8,19 +8,12 @@
@@ -121,7 +119,7 @@ index 140cc9f..5fdee92 100644
  
      iput-boolean p0, v0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mSAKUidRequired:Z
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
-index 2a64214..e66ff2a 100644
+index 5f766d09..c2293d28 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
 @@ -11,5 +11,3 @@
@@ -131,7 +129,7 @@ index 2a64214..e66ff2a 100644
 -
 -.field public mVerifiableIntegrity:Z
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali b/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
-index 17dc0c7..bb8ab11 100644
+index ef8eef9f..54cf7184 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestationUtils.smali
 @@ -328,9 +328,9 @@
@@ -227,7 +225,7 @@ index 17dc0c7..bb8ab11 100644
  
      iput-object p1, v0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mSpec:Landroid/security/keystore/KeyGenParameterSpec;
 diff --git a/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali b/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali
-index 9719bcc..71733a2 100644
+index 90e63847..da5fd58b 100644
 --- a/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali
 +++ b/smali_classes2/com/samsung/android/ssdid/SemSsdidManagerService.smali
 @@ -201,8 +201,6 @@

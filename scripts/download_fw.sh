@@ -16,11 +16,11 @@ SERIAL_NO=""
 LATEST_FIRMWARE=""
 ZIP_FILE=""
 
-# Google Drive folder with one folder per device in it (S711B, G970F, N975F...)
+# Google Drive folder with one folder per device in it (A546B, G970F, N975F...)
 FW_DRIVE_FOLDER="${FW_DRIVE_FOLDER:-1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR}"
 RCLONE_REMOTE="${RCLONE_REMOTE:-mydrive}"
 # The patches are made for this source firmware, change it when they are updated
-PIN_SOURCE_FW="${PIN_SOURCE_FW:-S711BXXSLGZL2/S711BOXMLGZL2/S711BXXSLGZL2}"
+PIN_SOURCE_FW="${PIN_SOURCE_FW:-A546BXXSNFZJ3}"
 DRIVE_PATH=""
 DRIVE_PDA=""
 DRIVE_FILES=()

@@ -1,5 +1,17 @@
 /system u:object_r:system_file:s0
 /system/lib u:object_r:system_lib_file:s0
 /system/lib/libnfc_sec_jni\.so u:object_r:system_lib_file:s0
+/system/lib/libsec_semHal\.so u:object_r:system_lib_file:s0
+/system/lib/libsec_semTlc\.so u:object_r:system_lib_file:s0
+/system/lib/libsec_skpmHal\.so u:object_r:system_lib_file:s0
+/system/lib/libsec_skpmTlc\.so u:object_r:system_lib_file:s0
+/system/lib/vendor\.samsung\.hardware\.security\.sem@1\.0\.so u:object_r:system_lib_file:s0
+/system/lib/vendor\.samsung\.hardware\.security\.skpm@1\.0\.so u:object_r:system_lib_file:s0
 /system/lib64 u:object_r:system_lib_file:s0
 /system/lib64/libnfc_sec_jni\.so u:object_r:system_lib_file:s0
+/system/lib64/libsec_semHal\.so u:object_r:system_lib_file:s0
+/system/lib64/libsec_semTlc\.so u:object_r:system_lib_file:s0
+/system/lib64/libsec_skpmHal\.so u:object_r:system_lib_file:s0
+/system/lib64/libsec_skpmTlc\.so u:object_r:system_lib_file:s0
+/system/lib64/vendor\.samsung\.hardware\.security\.sem@1\.0\.so u:object_r:system_lib_file:s0
+/system/lib64/vendor\.samsung\.hardware\.security\.skpm@1\.0\.so u:object_r:system_lib_file:s0

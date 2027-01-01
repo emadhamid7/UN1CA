@@ -63,11 +63,14 @@ if [[ "$SOURCE_PRODUCT_SHIPPING_API_LEVEL" != "$TARGET_PRODUCT_SHIPPING_API_LEVE
     else
         LOG "HdmVendorController has no shipping API literal; skipping legacy patch"
     fi
-    SMALI_PATCH "system" "system/framework/services.jar" \
-        "smali/com/android/server/knox/dar/ddar/ta/TAProxy.smali" "replace" \
-        "updateServiceHolder(Z)V" \
-        "$SOURCE_PRODUCT_SHIPPING_API_LEVEL" \
-        "$TARGET_PRODUCT_SHIPPING_API_LEVEL"
+    # Not every source has the dual DAR service
+    if [ -f "$APKTOOL_DIR/system/framework/services.jar/smali/com/android/server/knox/dar/ddar/ta/TAProxy.smali" ]; then
+        SMALI_PATCH "system" "system/framework/services.jar" \
+            "smali/com/android/server/knox/dar/ddar/ta/TAProxy.smali" "replace" \
+            "updateServiceHolder(Z)V" \
+            "$SOURCE_PRODUCT_SHIPPING_API_LEVEL" \
+            "$TARGET_PRODUCT_SHIPPING_API_LEVEL"
+    fi
     SMALI_PATCH "system" "system/framework/services.jar" \
         "smali/com/android/server/SystemServer.smali" "replace" \
         "startOtherServices(Lcom/android/server/utils/TimingsTraceAndSlog;)V" \
@@ -417,10 +420,15 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
     unset SOURCE_FP_TYPE TARGET_FP_TYPE
 
     if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR" ]]; then
+        # The app of the A26 is used for the side sensor, look at unica/patches/__base_files
+        BIOMETRIC_SETTING_CONFIG="$SOURCE_FINGERPRINT_CONFIG_SENSOR"
+        if [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" == "side" ]]; then
+            BIOMETRIC_SETTING_CONFIG="google_touch_side,settings=3,swipe_enroll"
+        fi
         SMALI_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
             "smali/com/samsung/android/biometrics/app/setting/DisplayStateManager.smali" "replace" \
             "<init>(Lcom/samsung/android/biometrics/app/setting/BiometricsUIService;)V" \
-            "$SOURCE_FINGERPRINT_CONFIG_SENSOR" \
+            "$BIOMETRIC_SETTING_CONFIG" \
             "$TARGET_FINGERPRINT_CONFIG_SENSOR"
     fi
 fi
@@ -778,10 +786,14 @@ if [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/vendor/etc/permissions/android.hardware
     if [[ -z "$STRONGBOX_WORKER" ]]; then
         ABORT "Failed to locate DeviceIDProvisionWorker.smali in framework.jar"
     fi
-    SMALI_PATCH "system" "system/framework/framework.jar" \
-        "$STRONGBOX_WORKER" "return" \
-        "isSupportStrongboxDeviceID()Z" \
-        "false"
+    # Already disabled when the source has no StrongBox either
+    if ! grep -A 4 "isSupportStrongboxDeviceID()Z" "$APKTOOL_DIR/system/framework/framework.jar/$STRONGBOX_WORKER" | \
+            grep -q "0x0$"; then
+        SMALI_PATCH "system" "system/framework/framework.jar" \
+            "$STRONGBOX_WORKER" "return" \
+            "isSupportStrongboxDeviceID()Z" \
+            "false"
+    fi
 fi
 
 # SEC_PRODUCT_FEATURE_WLAN_CONFIG_CPU_CSTATE_DISABLE_THRESHOLD

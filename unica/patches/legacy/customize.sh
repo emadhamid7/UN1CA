@@ -488,6 +488,11 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
                 "20f128eb00286bd10220" "20f128eb00286be00220"
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
                 "5398022800f0668345f24c34" "5398022800bf00bf45f24c34"
+        elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "20f1f0ea00286bd10220"; then
+            HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
+                "20f1f0ea00286bd10220" "20f1f0ea00286be00220"
+            HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
+                "5398022800f0668345f24c34" "5398022800bf00bf45f24c34"
         else
             ABORT "No known patch available for the supplied libstagefright.so"
         fi

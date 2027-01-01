@@ -1,5 +1,17 @@
 system 0 0 755 capabilities=0x0
 system/lib 0 0 755 capabilities=0x0
 system/lib/libnfc_sec_jni.so 0 0 644 capabilities=0x0
+system/lib/libsec_semHal.so 0 0 644 capabilities=0x0
+system/lib/libsec_semTlc.so 0 0 644 capabilities=0x0
+system/lib/libsec_skpmHal.so 0 0 644 capabilities=0x0
+system/lib/libsec_skpmTlc.so 0 0 644 capabilities=0x0
+system/lib/vendor.samsung.hardware.security.sem@1.0.so 0 0 644 capabilities=0x0
+system/lib/vendor.samsung.hardware.security.skpm@1.0.so 0 0 644 capabilities=0x0
 system/lib64 0 0 755 capabilities=0x0
 system/lib64/libnfc_sec_jni.so 0 0 644 capabilities=0x0
+system/lib64/libsec_semHal.so 0 0 644 capabilities=0x0
+system/lib64/libsec_semTlc.so 0 0 644 capabilities=0x0
+system/lib64/libsec_skpmHal.so 0 0 644 capabilities=0x0
+system/lib64/libsec_skpmTlc.so 0 0 644 capabilities=0x0
+system/lib64/vendor.samsung.hardware.security.sem@1.0.so 0 0 644 capabilities=0x0
+system/lib64/vendor.samsung.hardware.security.skpm@1.0.so 0 0 644 capabilities=0x0

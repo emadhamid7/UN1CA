@@ -4,17 +4,17 @@ Date: Thu, 31 Dec 2026 00:00:00 +0000
 Subject: [PATCH] Use the side fingerprint sensor
 
 ---
- .../server/biometrics/SemBiometricFeature.smali    | 28 ++++++++++++----------
- .../sensors/fingerprint/FingerprintService$1.smali | 20 ++++++----------
- ...erprintProvider$$ExternalSyntheticLambda2.smali | 14 ++++-------
- .../aidl/SemFingerprintEnrollClient.smali          | 10 ++++----
- 4 files changed, 32 insertions(+), 40 deletions(-)
+ .../server/biometrics/SemBiometricFeature.smali      |  8 ++++++--
+ .../sensors/fingerprint/FingerprintService$1.smali   | 20 +++++++-------------
+ ...ngerprintProvider$$ExternalSyntheticLambda2.smali | 14 +++++---------
+ .../aidl/SemFingerprintEnrollClient.smali            | 10 ++++------
+ 4 files changed, 22 insertions(+), 30 deletions(-)
 
 diff --git a/smali/com/android/server/biometrics/SemBiometricFeature.smali b/smali/com/android/server/biometrics/SemBiometricFeature.smali
-index 2e07bfe..58571ce 100644
+index efb689ae..293af0be 100644
 --- a/smali/com/android/server/biometrics/SemBiometricFeature.smali
 +++ b/smali/com/android/server/biometrics/SemBiometricFeature.smali
-@@ -40,6 +40,8 @@
+@@ -42,6 +42,8 @@
  
  .field public static final FP_FEATURE_SUPPORT_LOCAL_HBM_IN_HOUSE:Z
  
@@ -23,63 +23,22 @@ index 2e07bfe..58571ce 100644
  .field public static final FP_FEATURE_TSP_BLOCK:Z
  
  .field public static final FP_FEATURE_USE_AOSP_HAL:Z
-@@ -183,10 +185,6 @@
+@@ -185,9 +187,11 @@
  
      sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_USE_AOSP_HAL:Z
  
 -    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
--
++    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
++
++    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
+ 
 -    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
--
-     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
- 
-     move-result-object v0
-@@ -196,14 +194,12 @@
-     invoke-virtual {v0, v4}, Lcom/samsung/android/feature/SemFloatingFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
- 
-     move-result-object v0
--
--    const-string/jumbo v5, "ultrasonic"
-+    const-string/jumbo v5, "display"
- 
-     invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
- 
-     move-result v0
--
--    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
-+    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
- 
-     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
- 
-@@ -212,14 +208,22 @@
-     invoke-virtual {v0, v4}, Lcom/samsung/android/feature/SemFloatingFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
- 
-     move-result-object v0
--
--    const-string/jumbo v4, "side"
-+    const-string/jumbo v5, "optical"
-+    invoke-virtual {v0, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-+    move-result v0
-+    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
-+    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
-+    move-result-object v0
-+    invoke-virtual {v0, v4}, Lcom/samsung/android/feature/SemFloatingFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
-+    move-result-object v0
-+    const-string/jumbo v4, "ultrasonic"
- 
-     invoke-virtual {v0, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
- 
-     move-result v0
--
--    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_SIDE:Z
-+    sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
-+    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_SIDE:Z
 +    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SWIPE_ENROLL:Z
  
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
  
 diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali
-index 1b23b85..8c87bd1 100644
+index 7a18f3aa..c170e514 100644
 --- a/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali
 +++ b/smali/com/android/server/biometrics/sensors/fingerprint/FingerprintService$1.smali
 @@ -4770,7 +4770,7 @@
@@ -132,7 +91,7 @@ index 1b23b85..8c87bd1 100644
  
  .method public final semHideUdfpsIcon()V
 diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali
-index 7100ea7..b58a52c 100644
+index 44d8f912..c3f2c027 100644
 --- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali
 +++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/FingerprintProvider$$ExternalSyntheticLambda2.smali
 @@ -89,25 +89,21 @@
@@ -175,7 +134,7 @@ index 7100ea7..b58a52c 100644
      :cond_5
      :goto_1
 diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
-index 35bd7ec..8c4b173 100644
+index ba3148de..479df3ad 100644
 --- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
 +++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
 @@ -1064,7 +1064,7 @@

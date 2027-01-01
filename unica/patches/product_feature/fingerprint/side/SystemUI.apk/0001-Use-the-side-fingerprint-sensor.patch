@@ -4,7 +4,6 @@ Date: Thu, 31 Dec 2026 00:00:00 +0000
 Subject: [PATCH] Use the side fingerprint sensor
 
 ---
- ...ockedChanged$1$$ExternalSyntheticOutline0.smali |  23 ++
  .../keyguard/KeyguardSecUpdateMonitorImpl$1.smali  |   4 +-
  .../keyguard/KeyguardSecUpdateMonitorImpl.smali    | 345 +++++++++++----------
  smali/com/android/systemui/LsRune.smali            |  10 +-
@@ -13,40 +12,10 @@ Subject: [PATCH] Use the side fingerprint sensor
  .../shade/NotificationPanelViewController.smali    |  53 ++--
  ...ationController$$ExternalSyntheticLambda2.smali |  57 +---
  .../phone/BiometricUnlockController.smali          | 162 ++++------
- 9 files changed, 342 insertions(+), 404 deletions(-)
- create mode 100644 smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali
+ 8 files changed, 319 insertions(+), 404 deletions(-)
 
-diff --git a/smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali b/smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali
-new file mode 100644
-index 0000000..248c717
---- /dev/null
-+++ b/smali/com/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0.smali
-@@ -0,0 +1,23 @@
-+.class public abstract synthetic Lcom/android/keyguard/ConnectedDisplayConstraintLayoutKeyguardPresentation$keyguardStateCallback$1$onUnlockedChanged$1$$ExternalSyntheticOutline0;
-+.super Ljava/lang/Object;
-+.source "SourceFile"
-+
-+
-+# direct methods
-+.method public static m(ILjava/lang/String;Ljava/lang/String;)V
-+    .locals 1
-+
-+    new-instance v0, Ljava/lang/StringBuilder;
-+
-+    invoke-direct {v0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-+
-+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-+
-+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-+
-+    move-result-object p0
-+
-+    invoke-static {p2, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-+
-+    return-void
-+.end method
 diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
-index 1132058..576fd11 100644
+index 889369fd..4de05e91 100644
 --- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
 +++ b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl$1.smali
 @@ -27,8 +27,8 @@
@@ -61,10 +30,10 @@ index 1132058..576fd11 100644
      const-string p0, "KeyguardFingerprint"
  
 diff --git a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali
-index 9330db9..71dfb61 100644
+index e22750b5..5396166b 100644
 --- a/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali
 +++ b/smali/com/android/keyguard/KeyguardSecUpdateMonitorImpl.smali
-@@ -226,6 +226,8 @@
+@@ -222,6 +222,8 @@
  
  .field public mSystemReady:Z
  
@@ -73,7 +42,7 @@ index 9330db9..71dfb61 100644
  .field public final mTimeoutSkipFPResponse:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$1;
  
  .field public final mTrustManager:Landroid/app/trust/TrustManager;
-@@ -5339,6 +5341,20 @@
+@@ -5190,6 +5192,20 @@
  
      const/16 v2, 0x2712
  
@@ -94,7 +63,7 @@ index 9330db9..71dfb61 100644
      if-eq p1, v2, :cond_1
  
      const/16 v3, 0x2714
-@@ -5426,7 +5442,7 @@
+@@ -5275,7 +5291,7 @@
  .end method
  
  .method public final handleFingerprintAuthFailed()V
@@ -103,7 +72,7 @@ index 9330db9..71dfb61 100644
  
      invoke-static {}, Lcom/android/systemui/util/Assert;->isMainThread()V
  
-@@ -5437,24 +5453,28 @@
+@@ -5286,24 +5302,28 @@
      invoke-virtual {v0}, Lcom/android/systemui/settings/UserTrackerImpl;->getUserId()I
  
      move-result v0
@@ -140,7 +109,7 @@ index 9330db9..71dfb61 100644
      invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->reportFailedBiometricUnlockAttempt(I)V
  
      new-instance v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda13;
-@@ -5483,45 +5503,30 @@
+@@ -5332,45 +5352,30 @@
  .end method
  
  .method public final handleFingerprintAuthenticated(IZ)V
@@ -206,7 +175,7 @@ index 9330db9..71dfb61 100644
      invoke-super {p0, p1, p2}, Lcom/android/keyguard/KeyguardUpdateMonitor;->handleFingerprintAuthenticated(IZ)V
  
      return-void
-@@ -5724,6 +5729,24 @@
+@@ -5573,6 +5578,24 @@
  
      move-result v2
  
@@ -231,7 +200,7 @@ index 9330db9..71dfb61 100644
      const/4 v3, -0x1
  
      const/4 v4, 0x1
-@@ -9643,17 +9666,38 @@
+@@ -9467,17 +9490,38 @@
  .end method
  
  .method public final handleStartedGoingToSleep(I)V
@@ -275,7 +244,7 @@ index 9330db9..71dfb61 100644
      iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsShortcutLaunchInProgress:Z
  
      iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsFaceWidgetFullScreenMode:Z
-@@ -9661,25 +9705,21 @@
+@@ -9485,25 +9529,21 @@
      iput-boolean v1, p0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mIsStartFacePossible:Z
  
      sget-boolean v0, Lcom/android/systemui/LsRune;->SECURITY_SUB_DISPLAY_COVER:Z
@@ -305,7 +274,7 @@ index 9330db9..71dfb61 100644
      invoke-virtual {p0, v1}, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->setUnlockingKeyguard(Z)V
  
      invoke-super {p0, p1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->handleStartedGoingToSleep(I)V
-@@ -9688,30 +9728,32 @@
+@@ -9512,30 +9552,32 @@
  .end method
  
  .method public final handleStartedWakingUp(I)V
@@ -352,7 +321,7 @@ index 9330db9..71dfb61 100644
      :cond_2
      invoke-super {p0, p1}, Lcom/android/keyguard/KeyguardUpdateMonitor;->handleStartedWakingUp(I)V
  
-@@ -16259,7 +16301,7 @@
+@@ -15986,7 +16028,7 @@
  .end method
  
  .method public final startListeningForFingerprint(Z)V
@@ -361,7 +330,7 @@ index 9330db9..71dfb61 100644
  
      move-object/from16 v0, p0
  
-@@ -16274,64 +16316,44 @@
+@@ -16001,64 +16043,44 @@
      invoke-virtual {v0, v8}, Lcom/android/keyguard/KeyguardUpdateMonitor;->isUnlockWithFingerprintPossible(I)Z
  
      move-result v1
@@ -446,7 +415,7 @@ index 9330db9..71dfb61 100644
  
      :cond_0
      iget-object v1, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mContext:Landroid/content/Context;
-@@ -16339,14 +16361,11 @@
+@@ -16066,14 +16088,11 @@
      invoke-virtual {v1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
  
      move-result-object v1
@@ -464,7 +433,7 @@ index 9330db9..71dfb61 100644
  
      new-instance v1, Landroid/os/CancellationSignal;
  
-@@ -16381,46 +16400,32 @@
+@@ -16108,46 +16127,32 @@
      move-result v1
  
      if-eqz v1, :cond_1
@@ -527,7 +496,7 @@ index 9330db9..71dfb61 100644
  
      goto :goto_0
  
-@@ -16455,8 +16460,7 @@
+@@ -16182,8 +16187,7 @@
      iget-object v3, v0, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl;->mFpMsgConsumer:Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda17;
  
      new-instance v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;
@@ -537,7 +506,7 @@ index 9330db9..71dfb61 100644
  
      iput-object v0, v6, Lcom/android/keyguard/KeyguardSecUpdateMonitorImpl$$ExternalSyntheticLambda16;->f$0:Ljava/lang/Object;
  
-@@ -16475,21 +16479,30 @@
+@@ -16202,21 +16206,30 @@
      invoke-virtual/range {v2 .. v9}, Landroid/hardware/fingerprint/FingerprintManager;->authenticate(Landroid/hardware/fingerprint/FingerprintManager$CryptoObject;Landroid/os/CancellationSignal;Landroid/hardware/fingerprint/FingerprintManager$AuthenticationCallback;Landroid/os/Handler;III)V
  
      :goto_0
@@ -576,7 +545,7 @@ index 9330db9..71dfb61 100644
  
      return-void
  .end method
-@@ -16582,7 +16595,7 @@
+@@ -16309,7 +16322,7 @@
  .end method
  
  .method public final stopListeningForFingerprint()V
@@ -585,7 +554,7 @@ index 9330db9..71dfb61 100644
  
      const-string v0, "KeyguardUpdateMonitor"
  
-@@ -16604,8 +16617,18 @@
+@@ -16331,8 +16344,18 @@
      const/4 v0, 0x0
  
      invoke-virtual {p0, v0}, Lcom/android/keyguard/KeyguardUpdateMonitor;->setFingerprintRunningState(I)V
@@ -607,7 +576,7 @@ index 9330db9..71dfb61 100644
      return-void
  .end method
 diff --git a/smali/com/android/systemui/LsRune.smali b/smali/com/android/systemui/LsRune.smali
-index 0c96b58..c4112c6 100644
+index 4a618e54..329d85fb 100644
 --- a/smali/com/android/systemui/LsRune.smali
 +++ b/smali/com/android/systemui/LsRune.smali
 @@ -132,6 +132,8 @@
@@ -643,7 +612,7 @@ index 0c96b58..c4112c6 100644
      const-string v0, "SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_PUNCHHOLE_VI"
  
 diff --git a/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali b/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali
-index 8c83e5c..251959c 100644
+index 9e7217f8..0d33b4ff 100644
 --- a/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali
 +++ b/smali_classes2/com/android/systemui/keyguard/KeyguardFastBioUnlockController.smali
 @@ -475,9 +475,8 @@
@@ -851,10 +820,10 @@ index 8c83e5c..251959c 100644
  .end method
  
 diff --git a/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali b/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali
-index 7270a63..1cf634a 100644
+index 55de2687..04dca11e 100644
 --- a/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali
 +++ b/smali_classes2/com/android/systemui/keyguard/KeyguardViewMediator.smali
-@@ -8675,7 +8675,7 @@
+@@ -8665,7 +8665,7 @@
  
      invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
  
@@ -864,7 +833,7 @@ index 7270a63..1cf634a 100644
      if-nez v4, :cond_8
  
 diff --git a/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali b/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali
-index e03084b..459a50a 100644
+index 56ba92ff..558b129a 100644
 --- a/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali
 +++ b/smali_classes3/com/android/systemui/shade/NotificationPanelViewController.smali
 @@ -15407,8 +15407,7 @@
@@ -968,7 +937,7 @@ index e03084b..459a50a 100644
      invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
  
 diff --git a/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali b/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali
-index 752d7c0..ed762d6 100644
+index ee819e5c..3770578e 100644
 --- a/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/KeyguardSecIndicationController$$ExternalSyntheticLambda2.smali
 @@ -17,63 +17,17 @@
@@ -1049,7 +1018,7 @@ index 752d7c0..ed762d6 100644
      return-void
  .end method
 diff --git a/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali b/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali
-index d114cf0..65feefc 100644
+index cdc2bbab..5c5ed6e4 100644
 --- a/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali
 +++ b/smali_classes3/com/android/systemui/statusbar/phone/BiometricUnlockController.smali
 @@ -1789,7 +1789,7 @@
