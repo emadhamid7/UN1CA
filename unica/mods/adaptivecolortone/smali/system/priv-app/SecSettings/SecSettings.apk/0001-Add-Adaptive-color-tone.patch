@@ -1,0 +1,682 @@
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Subject: [PATCH] Add Adaptive color tone
+
+Show the switch in Display settings.
+
+---
+ smali/com/android/settings/DisplaySettings$4.smali | 12 +++
+ .../settings/bixby/target/WhiteBalanceAction.smali | 58 ++++++++++++--
+ .../settings/display/NewModePreview$3.smali        | 72 ++++++++++++++---
+ .../settings/display/NewModePreview$6.smali        | 53 +++++++++----
+ .../android/settings/display/NewModePreview.smali  | 92 ++++++++++++++++------
+ .../display/SecAdaptiveDisplaySettings$21.smali    | 41 +++++++---
+ .../display/SecAdaptiveDisplaySettings.smali       | 32 +++++++-
+ .../controller/SecEADPreferenceController.smali    | 19 ++++-
+ 8 files changed, 307 insertions(+), 72 deletions(-)
+
+diff --git a/smali/com/android/settings/DisplaySettings$4.smali b/smali/com/android/settings/DisplaySettings$4.smali
+index c7f813d..70f2ad0 100644
+--- a/smali/com/android/settings/DisplaySettings$4.smali
++++ b/smali/com/android/settings/DisplaySettings$4.smali
+@@ -31,6 +31,18 @@
+ 
+     invoke-static {v6, v7, v8}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
++    const-string v7, "ead_enabled"
++
++    invoke-static {v6, v7, v8}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
++    const-string v7, "notified_ead_camera_use"
++
++    invoke-static {v6, v7, v8}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
++    const-string v7, "notified_ead_camera_use_routine"
++
++    invoke-static {v6, v7, v8}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++
+     new-instance v7, Lcom/samsung/android/settings/display/ScreenModeSettingManager;
+ 
+     invoke-direct {v7, v0}, Lcom/samsung/android/settings/display/ScreenModeSettingManager;-><init>(Landroid/content/Context;)V
+diff --git a/smali_classes5/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali b/smali_classes5/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
+index 2c36e08..a089b52 100644
+--- a/smali_classes5/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
++++ b/smali_classes5/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
+@@ -217,7 +217,7 @@
+ .end method
+ 
+ .method public final doSupportAction()Landroid/os/Bundle;
+-    .locals 3
++    .locals 4
+ 
+     invoke-static {}, Lcom/samsung/android/settings/Rune;->supportScreenMode()Z
+ 
+@@ -279,15 +279,38 @@
+ 
+     invoke-static {p0, v0, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+-    move-result p0
++    move-result v0
+ 
+-    if-eqz p0, :cond_2
++    const/4 v2, 0x1
+ 
+-    const/4 v1, 0x1
++    if-eqz v0, :cond_2
++
++    move v0, v2
++
++    goto :goto_0
+ 
+     :cond_2
+-    if-nez v1, :cond_3
++    move v0, v1
++
++    :goto_0
++    const-string v3, "ead_enabled"
++
++    invoke-static {p0, v3, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result p0
++
++    if-eqz p0, :cond_3
+ 
++    move v1, v2
++
++    :cond_3
++    if-nez v0, :cond_5
++
++    if-eqz v1, :cond_4
++
++    goto :goto_1
++
++    :cond_4
+     const-string/jumbo p0, "true"
+ 
+     invoke-static {p0}, Lcom/samsung/android/settings/bixby/target/actions/Action;->createResult(Ljava/lang/String;)Landroid/os/Bundle;
+@@ -296,18 +319,37 @@
+ 
+     return-object p0
+ 
+-    :cond_3
++    :cond_5
++    :goto_1
+     new-instance p0, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    if-eqz v1, :cond_4
++    if-eqz v0, :cond_6
+ 
+     const-string v0, "eye_comfort_shield"
+ 
+     invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+-    :cond_4
++    :cond_6
++    if-eqz v1, :cond_8
++
++    invoke-virtual {p0}, Ljava/lang/StringBuilder;->length()I
++
++    move-result v0
++
++    if-lez v0, :cond_7
++
++    const-string v0, ","
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    :cond_7
++    const-string v0, "adaptive_color_tone"
++
++    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    :cond_8
+     new-instance v0, Landroid/os/Bundle;
+ 
+     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+diff --git a/smali_classes5/com/samsung/android/settings/display/NewModePreview$3.smali b/smali_classes5/com/samsung/android/settings/display/NewModePreview$3.smali
+index 10b7d42..cda8aef 100644
+--- a/smali_classes5/com/samsung/android/settings/display/NewModePreview$3.smali
++++ b/smali_classes5/com/samsung/android/settings/display/NewModePreview$3.smali
+@@ -12,7 +12,7 @@
+ 
+ # virtual methods
+ .method public final onClick(Landroid/view/View;)V
+-    .locals 4
++    .locals 6
+ 
+     iget-object p1, p0, Lcom/samsung/android/settings/display/NewModePreview$3;->this$0:Lcom/samsung/android/settings/display/NewModePreview;
+ 
+@@ -104,28 +104,78 @@
+ 
+     invoke-static {v2, v3, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
+ 
+-    sget-object v0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
++    move-result v2
+ 
+-    new-instance v0, Landroid/app/AlertDialog$Builder;
++    const/4 v3, 0x1
+ 
+-    iget-object v2, p0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
++    if-eqz v2, :cond_2
+ 
+-    invoke-direct {v0, v2}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
++    move v2, v3
+ 
+-    const/4 v2, 0x1
++    goto :goto_0
+ 
+-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
++    :cond_2
++    move v2, v0
+ 
+-    move-result-object v0
++    :goto_0
++    sget-object v4, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
+ 
+-    const v2, 0x7f152a65
++    invoke-virtual {p0}, Lcom/android/settings/SettingsPreferenceFragment;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setTitle(I)Landroid/app/AlertDialog$Builder;
++    move-result-object v4
+ 
+-    move-result-object v0
++    const-string v5, "ead_enabled"
++
++    invoke-static {v4, v5, v0}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v4
++
++    if-eqz v4, :cond_3
++
++    move v0, v3
++
++    :cond_3
++    if-eqz v2, :cond_4
++
++    if-eqz v0, :cond_4
++
++    const v0, 0x7f152a64
++
++    const v2, 0x7f152a63
++
++    goto :goto_1
++
++    :cond_4
++    if-nez v2, :cond_5
++
++    if-eqz v0, :cond_5
++
++    const v0, 0x7f152a67
++
++    const v2, 0x7f152a66
++
++    goto :goto_1
++
++    :cond_5
++    const v0, 0x7f152a65
+ 
+     const v2, 0x7f152a62
+ 
++    :goto_1
++    new-instance v4, Landroid/app/AlertDialog$Builder;
++
++    iget-object v5, p0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
++
++    invoke-direct {v4, v5}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
++
++    invoke-virtual {v4, v3}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v3
++
++    invoke-virtual {v3, v0}, Landroid/app/AlertDialog$Builder;->setTitle(I)Landroid/app/AlertDialog$Builder;
++
++    move-result-object v0
++
+     invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setMessage(I)Landroid/app/AlertDialog$Builder;
+ 
+     move-result-object v0
+diff --git a/smali_classes5/com/samsung/android/settings/display/NewModePreview$6.smali b/smali_classes5/com/samsung/android/settings/display/NewModePreview$6.smali
+index ca46adb..034c93f 100644
+--- a/smali_classes5/com/samsung/android/settings/display/NewModePreview$6.smali
++++ b/smali_classes5/com/samsung/android/settings/display/NewModePreview$6.smali
+@@ -12,7 +12,7 @@
+ 
+ # virtual methods
+ .method public final onClick(Landroid/content/DialogInterface;I)V
+-    .locals 3
++    .locals 4
+ 
+     iget-object p2, p0, Lcom/samsung/android/settings/display/NewModePreview$6;->this$0:Lcom/samsung/android/settings/display/NewModePreview;
+ 
+@@ -49,45 +49,68 @@
+ 
+     new-instance v0, Landroid/content/ComponentName;
+ 
+-    const-string v1, "com.samsung.android.bluelightfilter"
++    const-string v2, "com.samsung.android.bluelightfilter"
+ 
+-    const-string v2, "com.samsung.android.bluelightfilter.BlueLightFilterService"
++    const-string v3, "com.samsung.android.bluelightfilter.BlueLightFilterService"
+ 
+-    invoke-direct {v0, v1, v2}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
++    invoke-direct {v0, v2, v3}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     invoke-virtual {p2, v0}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
+ 
+     const-string v0, "BLUE_LIGHT_FILTER_SERVICE_TYPE"
+ 
+-    const/16 v1, 0x16
++    const/16 v2, 0x16
+ 
+-    invoke-virtual {p2, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
++    invoke-virtual {p2, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
+ 
+-    iget-object p0, p0, Lcom/samsung/android/settings/display/NewModePreview$6;->this$0:Lcom/samsung/android/settings/display/NewModePreview;
++    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview$6;->this$0:Lcom/samsung/android/settings/display/NewModePreview;
+ 
+-    iget-object p0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
++    iget-object v0, v0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
+ 
+-    invoke-virtual {p0, p2}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
++    invoke-virtual {v0, p2}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+     goto :goto_0
+ 
+     :catch_0
+-    move-exception p0
++    move-exception p2
+ 
+-    const-string p2, "ModePreview"
++    const-string v0, "ModePreview"
+ 
+-    const-string v0, "BlueLightFilterService is not available"
++    const-string v2, "BlueLightFilterService is not available"
+ 
+-    invoke-static {p2, v0}, Landroid/util/secutil/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v0, v2}, Landroid/util/secutil/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+ 
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
++    invoke-virtual {p2}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     :cond_0
+     :goto_0
+-    sget-object p0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
++    sget-object p2, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
++
++    iget-object p2, p0, Lcom/samsung/android/settings/display/NewModePreview$6;->this$0:Lcom/samsung/android/settings/display/NewModePreview;
++
++    invoke-virtual {p2}, Lcom/android/settings/SettingsPreferenceFragment;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object p2
++
++    const-string v0, "ead_enabled"
++
++    invoke-static {p2, v0, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result p2
++
++    if-eqz p2, :cond_1
++
++    iget-object p0, p0, Lcom/samsung/android/settings/display/NewModePreview$6;->this$0:Lcom/samsung/android/settings/display/NewModePreview;
++
++    invoke-virtual {p0}, Lcom/android/settings/SettingsPreferenceFragment;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object p0
++
++    invoke-static {p0, v0, v1}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+ 
++    :cond_1
+     invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
+ 
+     return-void
+diff --git a/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali
+index c4d3d4c..762c844 100644
+--- a/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali
++++ b/smali_classes5/com/samsung/android/settings/display/NewModePreview.smali
+@@ -1794,6 +1794,22 @@
+ 
+     move-result-object v0
+ 
++    const-string v1, "ead_enabled"
++
++    invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lcom/samsung/android/settings/display/NewModePreview;->mEadObserver:Lcom/samsung/android/settings/display/NewModePreview$9;
++
++    invoke-virtual {v0, v1, v3, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++
++    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
+     const-string/jumbo v1, "sec_display_preset_index"
+ 
+     invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
+@@ -1847,6 +1863,16 @@
+ 
+     move-result-object v0
+ 
++    iget-object v1, p0, Lcom/samsung/android/settings/display/NewModePreview;->mEadObserver:Lcom/samsung/android/settings/display/NewModePreview$9;
++
++    invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
++
++    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
+     iget-object p0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mSeekBarObserver:Lcom/samsung/android/settings/display/NewModePreview$9;
+ 
+     invoke-virtual {v0, p0}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+@@ -1870,7 +1896,7 @@
+ .end method
+ 
+ .method public final setEnabledExclusiveSettings()V
+-    .locals 5
++    .locals 6
+ 
+     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+ 
+@@ -1878,7 +1904,7 @@
+ 
+     if-nez v0, :cond_0
+ 
+-    goto :goto_3
++    goto/16 :goto_4
+ 
+     :cond_0
+     iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mContext:Landroid/content/Context;
+@@ -1917,68 +1943,90 @@
+ 
+     sget-object v4, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
+ 
+-    if-nez v0, :cond_2
++    invoke-virtual {p0}, Lcom/android/settings/SettingsPreferenceFragment;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    if-nez v3, :cond_2
++    move-result-object v4
++
++    const-string v5, "ead_enabled"
++
++    invoke-static {v4, v5, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result v4
++
++    if-eqz v4, :cond_2
++
++    move v4, v1
+ 
+     goto :goto_1
+ 
+     :cond_2
+-    move v1, v2
++    move v4, v2
+ 
+     :goto_1
+-    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mPresetCool:Landroid/widget/TextView;
++    if-nez v0, :cond_3
+ 
+-    if-eqz v0, :cond_3
++    if-nez v3, :cond_3
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
++    if-nez v4, :cond_3
++
++    goto :goto_2
+ 
+     :cond_3
+-    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mPresetWarm:Landroid/widget/TextView;
++    move v1, v2
++
++    :goto_2
++    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mPresetCool:Landroid/widget/TextView;
+ 
+     if-eqz v0, :cond_4
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
+ 
+     :cond_4
+-    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mPresetSeekBar:Landroid/widget/SeekBar;
++    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mPresetWarm:Landroid/widget/TextView;
+ 
+     if-eqz v0, :cond_5
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setEnabled(Z)V
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
+ 
+     :cond_5
++    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mPresetSeekBar:Landroid/widget/SeekBar;
++
++    if-eqz v0, :cond_6
++
++    invoke-virtual {v0, v1}, Landroid/widget/SeekBar;->setEnabled(Z)V
++
++    :cond_6
+     iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mAdvancedSettingButton:Lcom/samsung/android/settings/widget/SecRoundButtonView;
+ 
+     const/16 v3, 0x8
+ 
+-    if-eqz v0, :cond_7
++    if-eqz v0, :cond_8
+ 
+-    if-eqz v1, :cond_6
++    if-eqz v1, :cond_7
+ 
+     move v4, v2
+ 
+-    goto :goto_2
++    goto :goto_3
+ 
+-    :cond_6
++    :cond_7
+     move v4, v3
+ 
+-    :goto_2
++    :goto_3
+     invoke-virtual {v0, v4}, Landroid/widget/Button;->setVisibility(I)V
+ 
+-    :cond_7
++    :cond_8
+     iget-object p0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mQuestionIcon:Lcom/airbnb/lottie/LottieAnimationView;
+ 
+-    if-eqz p0, :cond_9
++    if-eqz p0, :cond_a
+ 
+-    if-eqz v1, :cond_8
++    if-eqz v1, :cond_9
+ 
+     move v2, v3
+ 
+-    :cond_8
++    :cond_9
+     invoke-virtual {p0, v2}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+-    :cond_9
+-    :goto_3
++    :cond_a
++    :goto_4
+     return-void
+ .end method
+diff --git a/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings$21.smali b/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings$21.smali
+index 5a223af..3f8b700 100644
+--- a/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings$21.smali
++++ b/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings$21.smali
+@@ -5,7 +5,7 @@
+ 
+ # virtual methods
+ .method public final getNonIndexableKeys(Landroid/content/Context;)Ljava/util/List;
+-    .locals 4
++    .locals 6
+ 
+     invoke-super {p0, p1}, Lcom/android/settings/search/BaseSearchIndexProvider;->getNonIndexableKeys(Landroid/content/Context;)Ljava/util/List;
+ 
+@@ -15,7 +15,7 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_2
++    if-eqz v0, :cond_3
+ 
+     invoke-static {p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->isDesktopWindowingAndNonDefaultDisplay(Landroid/content/Context;)Z
+ 
+@@ -33,24 +33,46 @@
+ 
+     move-result v1
+ 
++    const/4 v2, 0x1
++
+     if-eqz v1, :cond_0
+ 
+-    const/4 v3, 0x1
++    move v1, v2
++
++    goto :goto_0
+ 
+     :cond_0
++    move v1, v3
++
++    :goto_0
+     invoke-static {p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->isAccessibilityVisionEnabled(Landroid/content/Context;)Z
+ 
+-    move-result p1
++    move-result v4
+ 
+-    if-nez v0, :cond_1
++    invoke-virtual {p1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+ 
+-    if-nez v3, :cond_1
++    move-result-object p1
+ 
+-    if-nez p1, :cond_1
++    const-string v5, "ead_enabled"
+ 
+-    goto :goto_0
++    invoke-static {p1, v5, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
++    move-result p1
++
++    if-eqz p1, :cond_1
++
++    move v3, v2
+ 
+     :cond_1
++    if-nez v0, :cond_2
++
++    if-nez v1, :cond_2
++
++    if-nez v4, :cond_2
++
++    if-eqz v3, :cond_3
++
++    :cond_2
+     const-string/jumbo p1, "vividness_intensity"
+ 
+     move-object v0, p0
+@@ -59,8 +81,7 @@
+ 
+     invoke-virtual {v0, p1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+-    :cond_2
+-    :goto_0
++    :cond_3
+     return-object p0
+ .end method
+ 
+diff --git a/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali b/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
+index 645c58a..15e593e 100644
+--- a/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
++++ b/smali_classes5/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
+@@ -1960,6 +1960,16 @@
+ 
+     sget-object v0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
+ 
++    iget-object v0, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    iget-object v1, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mEadObserver:Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings$3;
++
++    invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
++
+     iget-boolean v0, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mIsSupportAdvancedWhiteBalance:Z
+ 
+     if-eqz v0, :cond_1
+@@ -2051,14 +2061,30 @@
+ 
+     move-result-object v1
+ 
+-    const/4 v2, 0x0
++    iget-object v2, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mBluelightFilterObserver:Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings$3;
+ 
+-    iget-object v3, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mBluelightFilterObserver:Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings$3;
++    const/4 v3, 0x0
+ 
+-    invoke-virtual {v0, v1, v2, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++    invoke-virtual {v0, v1, v3, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+ 
+     sget-object v0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
+ 
++    iget-object v0, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mContext:Landroid/content/Context;
++
++    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "ead_enabled"
++
++    invoke-static {v1}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v1
++
++    iget-object v2, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mEadObserver:Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings$3;
++
++    invoke-virtual {v0, v1, v3, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
++
+     iget-boolean v0, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mIsSupportAdvancedWhiteBalance:Z
+ 
+     if-eqz v0, :cond_2
+diff --git a/smali_classes5/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali b/smali_classes5/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
+index 6e4b698..4d9f882 100644
+--- a/smali_classes5/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
++++ b/smali_classes5/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
+@@ -163,11 +163,24 @@
+ .end method
+ 
+ .method public getAvailabilityStatus()I
+-    .locals 0
++    .locals 1
+ 
+-    sget-object p0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
++    sget-object v0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
++
++    iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
++
++    invoke-static {p0}, Lcom/samsung/android/settings/display/SecDisplayUtils;->isDesktopWindowingAndNonDefaultDisplay(Landroid/content/Context;)Z
++
++    move-result p0
+ 
+-    const/4 p0, 0x3
++    if-eqz p0, :cond_0
++
++    const/4 p0, 0x5
++
++    return p0
++
++    :cond_0
++    const/4 p0, 0x0
+ 
+     return p0
+ .end method
+-- 
+2.51.0
+

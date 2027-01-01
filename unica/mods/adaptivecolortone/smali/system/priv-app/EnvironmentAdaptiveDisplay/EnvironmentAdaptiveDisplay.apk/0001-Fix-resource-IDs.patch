@@ -1,0 +1,196 @@
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Subject: [PATCH] Use the resource IDs of the source framework
+
+
+---
+ .../android/sead/EadFlickerController.smali        |  8 ++++----
+ .../samsung/android/sead/EadLuxController.smali    |  8 ++++----
+ .../sead/EnvironmentAdaptiveDisplayService.smali   | 22 +++++++++++-----------
+ 3 files changed, 19 insertions(+), 19 deletions(-)
+
+diff --git a/smali/com/samsung/android/sead/EadFlickerController.smali b/smali/com/samsung/android/sead/EadFlickerController.smali
+index 1b5e003..7cf3da0 100644
+--- a/smali/com/samsung/android/sead/EadFlickerController.smali
++++ b/smali/com/samsung/android/sead/EadFlickerController.smali
+@@ -780,7 +780,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070056
++    const v1, 0x107005d
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -792,7 +792,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005a
++    const v1, 0x1070061
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -804,7 +804,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070058
++    const v1, 0x107005f
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -816,7 +816,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005c
++    const v1, 0x1070063
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+diff --git a/smali/com/samsung/android/sead/EadLuxController.smali b/smali/com/samsung/android/sead/EadLuxController.smali
+index 0799fe2..8f4bee6 100644
+--- a/smali/com/samsung/android/sead/EadLuxController.smali
++++ b/smali/com/samsung/android/sead/EadLuxController.smali
+@@ -1073,7 +1073,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070055
++    const v1, 0x107005c
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -1085,7 +1085,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070059
++    const v1, 0x1070060
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -1097,7 +1097,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070057
++    const v1, 0x107005e
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -1109,7 +1109,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005b
++    const v1, 0x1070062
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+diff --git a/smali/com/samsung/android/sead/EnvironmentAdaptiveDisplayService.smali b/smali/com/samsung/android/sead/EnvironmentAdaptiveDisplayService.smali
+index 3ff7dac..cb457d6 100644
+--- a/smali/com/samsung/android/sead/EnvironmentAdaptiveDisplayService.smali
++++ b/smali/com/samsung/android/sead/EnvironmentAdaptiveDisplayService.smali
+@@ -1132,7 +1132,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x1070047
++    const v1, 0x107004a
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3074,7 +3074,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005d
++    const v1, 0x1070064
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3092,7 +3092,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107005e
++    const v1, 0x1070065
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3112,7 +3112,7 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070063
++    const v2, 0x107006a
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3128,7 +3128,7 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070064
++    const v2, 0x107006b
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getIntArray(I)[I
+ 
+@@ -3144,7 +3144,7 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x107005f
++    const v2, 0x1070066
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3164,7 +3164,7 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070060
++    const v2, 0x1070067
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3188,7 +3188,7 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070061
++    const v2, 0x1070068
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3208,7 +3208,7 @@
+ 
+     move-result-object v1
+ 
+-    const v2, 0x1070062
++    const v2, 0x1070069
+ 
+     invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3227,7 +3227,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107006e
++    const v1, 0x1070075
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+@@ -3241,7 +3241,7 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x107004b
++    const v1, 0x107004e
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+-- 
+2.51.0
+
