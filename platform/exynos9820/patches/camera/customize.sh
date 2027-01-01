@@ -28,6 +28,13 @@ ADD_TO_WORK_DIR "p3sxxx" "system" "system/lib64/libSwIsp_core.camera.samsung.so"
 ADD_TO_WORK_DIR "p3sxxx" "system" "system/lib64/libSwIsp_wrapper_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 LOG_STEP_OUT
 
+# Night mode and document scan need these, not every source has them
+for f in "libAIQSolution_MPI" "libLocalTM_pcc" "libSemanticMap_v1" "libObjectDetector_v1" "libDeepDocRectify"; do
+    if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
+        ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib64/$f.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    fi
+done
+
 # Fix document scan, text capture and smart crop
 # "system" folder of this module:
 # - libSmartScan: stock S10/Note10 page detector, the one from the source firmware needs a newer NPU
@@ -45,7 +52,9 @@ fi
 if [ ! -f "$WORK_DIR/system/system/lib64/libSceneDetector_v1.camera.samsung.so" ]; then
     ADD_TO_WORK_DIR "r9qxxx" "system" "system/lib64/libSceneDetector_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 fi
-for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1"; do
+# The apps can only open the libraries of this list
+for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1" "libAIQSolution_MPI" \
+        "libLocalTM_pcc" "libObjectDetector_v1" "libMultiFrameProcessing30" "libSwIsp_wrapper_v1"; do
     if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
         LOGW "File not found: /system/system/lib64/$f.camera.samsung.so"
     elif ! grep -q "^$f.camera.samsung.so" "$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt"; then
