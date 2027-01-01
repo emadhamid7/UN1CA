@@ -36,8 +36,11 @@ SET_PROP "vendor" "ro.surface_flinger.enable_frame_rate_override" "false"
 SET_PROP "vendor" "ro.surface_flinger.use_content_detection_for_refresh_rate" "false"
 LOG_STEP_OUT
 
-LOG_STEP_IN "- Enabling Vulkan"
-SET_PROP "vendor" "ro.hwui.use_vulkan" "true"
+LOG_STEP_IN "- Using OpenGL instead of Vulkan"
+SET_PROP "vendor" "debug.renderengine.vulkan" "false"
+LOG_STEP_OUT
+
+LOG_STEP_IN "- Enabling HWUI hint manager"
 SET_PROP "vendor" "debug.hwui.use_hint_manager" "true"
 LOG_STEP_OUT
 
