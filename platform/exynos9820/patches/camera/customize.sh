@@ -90,3 +90,11 @@ APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
 # The 8.5 camera also looks for 21:9 photo sizes, which are not in the feature files
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0004-Skip-missing-21-9-photo-sizes.patch"
+
+# Text and document scan, the camera driver does not tell if there is text
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0005-Scan-text-and-documents-without-the-camera-driver.patch"
+
+# The full screen size of the cropped front camera is not in the camera app
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0006-Add-the-full-screen-size-of-the-front-camera.patch"
