@@ -240,15 +240,17 @@ if [ -f "$WORK_DIR/kernel/vendor_boot.img" ]; then
         PATCHED=true
         DELETE_FROM_WORK_DIR "system" "system/bin/heatmap"
         DELETE_FROM_WORK_DIR "system" "system/etc/init/init.sec-heatmap.rc"
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libectcore.so"
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libparam_A55_250328.so"
+        for f in "libectcore.so" "libparam_A55_250328.so"; do
+            [ ! -f "$WORK_DIR/system/system/lib64/$f" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/$f"
+        done
     fi
 else
     PATCHED=true
     DELETE_FROM_WORK_DIR "system" "system/bin/heatmap"
     DELETE_FROM_WORK_DIR "system" "system/etc/init/init.sec-heatmap.rc"
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libectcore.so"
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libparam_A55_250328.so"
+    for f in "libectcore.so" "libparam_A55_250328.so"; do
+        [ ! -f "$WORK_DIR/system/system/lib64/$f" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/$f"
+    done
 fi
 
 # Support camera light sensor

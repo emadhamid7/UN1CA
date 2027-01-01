@@ -9,6 +9,9 @@ system/priv-app/SpriteWallpaper/SpriteWallpaper.apk
 
 for APP in $IMG_GEN_APPS
 do
+    # Not every source has all of these apps
+    [ -f "$WORK_DIR/system/$APP" ] || continue
+
     # Decode apks
     DECODE_APK "system" "$APP"
     

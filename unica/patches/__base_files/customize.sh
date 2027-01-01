@@ -22,6 +22,16 @@ if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" == *"side"* ]]; then
     DELETE_FROM_WORK_DIR "system" "system/priv-app/BiometricSetting/oat"
 fi
 
+# Single Take needs this model for its cropped photos, the source does not have it
+if [ ! -d "$WORK_DIR/vendor/etc/singletake/SmartCrop" ]; then
+    EVAL "mkdir -p \"$WORK_DIR/vendor/etc/singletake/SmartCrop\""
+    GET_FILE "compare/S711B-vendor.zip" "vendor/etc/singletake/SmartCrop/SmartCrop.tflite" \
+        "$WORK_DIR/vendor/etc/singletake/SmartCrop/SmartCrop.tflite" \
+        "c6682ff4bb0d0c9ab5d7b33060d0fef1728d0663"
+    SET_METADATA "vendor" "etc/singletake/SmartCrop" 0 2000 755 "u:object_r:vendor_configs_file:s0"
+    SET_METADATA "vendor" "etc/singletake/SmartCrop/SmartCrop.tflite" 0 0 644 "u:object_r:vendor_configs_file:s0"
+fi
+
 unset -f GET_FILE
 
 # The A54 talks to the secure element over AIDL, older vendors only have the HIDL services.
