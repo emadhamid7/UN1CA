@@ -424,6 +424,11 @@ if [[ "$SOURCE_FINGERPRINT_CONFIG_SENSOR" != "$TARGET_FINGERPRINT_CONFIG_SENSOR"
         BIOMETRIC_SETTING_CONFIG="$SOURCE_FINGERPRINT_CONFIG_SENSOR"
         if [[ "$(GET_FINGERPRINT_SENSOR_TYPE "$TARGET_FINGERPRINT_CONFIG_SENSOR")" == "side" ]]; then
             BIOMETRIC_SETTING_CONFIG="google_touch_side,settings=3,swipe_enroll"
+            if [[ "$TARGET_FINGERPRINT_CONFIG_SENSOR" != *"swipe_enroll"* ]]; then
+                # The first page of that app is only made for sensors which are registered by swiping
+                LOG "- Using the first page for touch sensors in /system/system/priv-app/BiometricSetting/BiometricSetting.apk"
+                EVAL "cp -a \"$MODPATH/fingerprint/side/BiometricSetting.apk/res/layout/fingerprint_register_first_screen.xml\" \"$APKTOOL_DIR/system/priv-app/BiometricSetting/BiometricSetting.apk/res/layout/fingerprint_register_first_screen.xml\"" || return 1
+            fi
         fi
         SMALI_PATCH "system" "system/priv-app/BiometricSetting/BiometricSetting.apk" \
             "smali/com/samsung/android/biometrics/app/setting/DisplayStateManager.smali" "replace" \
