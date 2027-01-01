@@ -41,14 +41,12 @@ done
 # - libeden_wrapper_system/libsnap_aidl: S21 (p3sxxx) AI runtime, it still supports the older Exynos NPU (EDEN)
 LOG_STEP_IN "- Fixing document scan"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libenn_wrapper_system.so"
-if grep -q "MLSCDetection" "$WORK_DIR/system/system/lib64/libDeepDocRectify.camera.samsung.so" 2> /dev/null; then
-    # The crop library needs a function the stock detector has under another name, see smartscan/libSmartScan.c
-    LOG "- Adding MLSCDetection to /system/system/lib64/libSmartScan.camera.samsung.so"
-    LC_ALL=C sed "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
-        "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
-    SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
-fi
+# The document scanner and the camera need functions the stock detector does not have, see smartscan/libSmartScan.c
+LOG "- Adding the new page detection functions to /system/system/lib64/libSmartScan.camera.samsung.so"
+LC_ALL=C sed "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
+    "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
+SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
 if [ ! -f "$WORK_DIR/system/system/lib64/libSceneDetector_v1.camera.samsung.so" ]; then
     ADD_TO_WORK_DIR "r9qxxx" "system" "system/lib64/libSceneDetector_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 fi
