@@ -185,13 +185,16 @@ if ! $PRESERVE_NATIVE_DISPLAY_STACK && ! $SOURCE_COMMON_SUPPORT_DYN_RESOLUTION_C
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" "WQHD,FHD,HD"
 
         if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "36" ] && [[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" != "qssi" ]]; then
-            # S24+ 8.5 files, they are from the same Android build as the source and know the screen resolutions.
-            # There are no 32-bit ones, the source libraries work with them
+            # S24+ 8.5 files, they are from the same Android build as the source and know the screen resolutions
             ADD_TO_WORK_DIR "e2sxxx" "system" "system/bin/bootanimation" 0 2000 755 "u:object_r:bootanim_exec:s0"
             ADD_TO_WORK_DIR "e2sxxx" "system" "system/bin/surfaceflinger" 0 2000 755 "u:object_r:surfaceflinger_exec:s0"
             ADD_TO_WORK_DIR "e2sxxx" "system" "system/lib64/libandroid_runtime.so" 0 0 644 "u:object_r:system_lib_file:s0"
             ADD_TO_WORK_DIR "e2sxxx" "system" "system/lib64/libgui.so" 0 0 644 "u:object_r:system_lib_file:s0"
             ADD_TO_WORK_DIR "e2sxxx" "system" "system/lib64/libui.so" 0 0 644 "u:object_r:system_lib_file:s0"
+            # The S24+ has no 32-bit libraries. The ones of the A54 send other data to SurfaceFlinger, 32-bit apps
+            # would not be drawn with them. The ones of the S23 FE match
+            ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib/libandroid_runtime.so" 0 0 644 "u:object_r:system_lib_file:s0"
+            ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib/libgui.so" 0 0 644 "u:object_r:system_lib_file:s0"
         else
             ADD_TO_WORK_DIR "$([[ "$TARGET_OS_SINGLE_SYSTEM_IMAGE" == "qssi" ]] && echo "b0qxxx" || echo "b0sxxx")" \
                 "system" "system/bin/bootanimation" 0 2000 755 "u:object_r:bootanim_exec:s0"

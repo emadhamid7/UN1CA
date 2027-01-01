@@ -13,12 +13,12 @@ index c906d26..0f37539 100644
 +++ b/smali/com/samsung/android/biometrics/app/setting/Utils$Config.smali
 @@ -149,7 +149,7 @@
  
-     sput-boolean v5, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
+     sput-boolean v6, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
  
 -    sput-boolean v3, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
 +    sput-boolean v2, Lcom/samsung/android/biometrics/app/setting/Utils$Config;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
  
-     const-string v5, "powerkey"
+     const-string v6, "powerkey"
  
 -- 
 2.51.0

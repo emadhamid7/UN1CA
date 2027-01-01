@@ -44,7 +44,7 @@ COUNT="$(((SIZE + PART_SIZE * 1048576 - 1) / (PART_SIZE * 1048576)))"
 
 if ! gh release view "$OTA_TAG" -R "$REPO" > /dev/null 2>&1; then
     # Another build may be doing the same
-    gh release create "$OTA_TAG" -R "$REPO" --prerelease --title "UN1CA Updates (One UI 8.5, S10e)" \
+    gh release create "$OTA_TAG" -R "$REPO" --prerelease --title "UN1CA Updates (One UI 8.5, A54 base)" \
         --notes "Files read by the UN1CA Updates app. Do not delete this release." || true
 fi
 
