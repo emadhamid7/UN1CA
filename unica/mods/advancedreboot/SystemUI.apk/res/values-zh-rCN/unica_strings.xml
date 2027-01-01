@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unica_global_action_recovery_confirm">重启到Recovery</string>
+    <string name="unica_global_action_recovery_confirm">再次点击以进入 Recovery</string>
 </resources>

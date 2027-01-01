@@ -23,7 +23,7 @@
     <string name="unica_menu_item_reboot_title">Поново покрени</string>
     <string name="unica_menu_reboot_title">Опције за поновно покретање</string>
     <string name="unica_native_blur_title">Укључи ефекат замућења уживо</string>
-    <string name="unica_recovery_button_title">Recovery дугме у менију за напајање</string>
+    <string name="unica_recovery_button_title">Дугме за поновно покретање у Recovery</string>
     <string name="unica_rom_version_title">ROM верзија</string>
     <string name="unica_secure_ss_title">Дозволи сигуран снимак екрана</string>
     <string name="unica_settings_title">UN1CA подешавања</string>

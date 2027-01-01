@@ -23,7 +23,7 @@
     <string name="unica_menu_item_reboot_title">Перазагрузка</string>
     <string name="unica_menu_reboot_title">Опцыі перазагрузкі</string>
     <string name="unica_native_blur_title">Уключыць эфект жывога блюру</string>
-    <string name="unica_recovery_button_title">Кнопка Recovery у меню сілкавання</string>
+    <string name="unica_recovery_button_title">Кнопка перазагрузкі ў Recovery</string>
     <string name="unica_rom_version_title">Версія прашыўкі</string>
     <string name="unica_secure_ss_title">Дазволіць рабіць здымак экрана, калі забаронена бяспекай</string>
     <string name="unica_settings_title">Налады UN1CA</string>

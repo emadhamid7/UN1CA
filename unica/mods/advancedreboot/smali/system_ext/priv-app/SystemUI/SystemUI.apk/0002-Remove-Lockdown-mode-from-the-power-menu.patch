@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 00:00:00 +0000
+Subject: [PATCH] Remove Lockdown mode from the power menu
+
+---
+diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory.smali b/smali_classes2/com/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory.smali
+index fa0a3ae..efae1c5 100644
+--- a/smali_classes2/com/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory.smali
++++ b/smali_classes2/com/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory.smali
+@@ -361,26 +361,6 @@
+     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 
+     :cond_1
+-    iget-object v1, p0, Lcom/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory;->mFeatures:Lcom/samsung/android/globalactions/presentation/features/Features;
+-
+-    const-string v2, "LOCK_DOWN_MODE"
+-
+-    invoke-interface {v1, v2}, Lcom/samsung/android/globalactions/presentation/features/Features;->isEnabled(Ljava/lang/String;)Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_2
+-
+-    new-instance v1, Lcom/samsung/android/globalactions/features/LockdownModeStrategy;
+-
+-    iget-object v2, p0, Lcom/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory;->mViewModelFactory:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;
+-
+-    iget-object v3, p0, Lcom/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory;->mConditionChecker:Lcom/samsung/android/globalactions/util/ConditionChecker;
+-
+-    invoke-direct {v1, v2, v3}, Lcom/samsung/android/globalactions/features/LockdownModeStrategy;-><init>(Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;Lcom/samsung/android/globalactions/util/ConditionChecker;)V
+-
+-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+     :cond_2
+     iget-object v1, p0, Lcom/android/systemui/globalactions/presentation/features/GlobalActionsFeatureFactory;->mFeatures:Lcom/samsung/android/globalactions/presentation/features/Features;
+ 
+-- 
+2.43.0

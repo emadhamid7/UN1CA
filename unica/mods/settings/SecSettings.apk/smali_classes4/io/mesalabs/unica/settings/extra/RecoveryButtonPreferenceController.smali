@@ -1,4 +1,4 @@
-.class public Lio/mesalabs/unica/settings/ui/RecoveryButtonPreferenceController;
+.class public Lio/mesalabs/unica/settings/extra/RecoveryButtonPreferenceController;
 .super Lcom/android/settings/core/TogglePreferenceController;
 .source "RecoveryButtonPreferenceController.java"
 

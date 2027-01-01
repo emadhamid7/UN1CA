@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unica_global_action_recovery_confirm">Reporniți în modul Recovery</string>
+    <string name="unica_global_action_recovery_confirm">Atingeți din nou pentru a porni în Recovery</string>
 </resources>

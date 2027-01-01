@@ -23,7 +23,7 @@
     <string name="unica_menu_item_reboot_title">Reiniciar</string>
     <string name="unica_menu_reboot_title">Opciones de reinicio</string>
     <string name="unica_native_blur_title">Activar efecto de desenfoque en tiempo real</string>
-    <string name="unica_recovery_button_title">Botón Recovery en el menú de apagado</string>
+    <string name="unica_recovery_button_title">Botón de reinicio en Recovery</string>
     <string name="unica_rom_version_title">Versión de ROM</string>
     <string name="unica_secure_ss_title">Permitir capturas de pantalla en cualquier aplicación</string>
     <string name="unica_settings_title">Ajustes de UN1CA</string>

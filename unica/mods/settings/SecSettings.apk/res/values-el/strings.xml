@@ -23,7 +23,7 @@
     <string name="unica_menu_item_reboot_title">Επανεκκίνηση</string>
     <string name="unica_menu_reboot_title">Επιλογές επανεκκίνησης</string>
     <string name="unica_native_blur_title">Ενεργοποίηση ζωντανού εφέ θόλωσης</string>
-    <string name="unica_recovery_button_title">Κουμπί Recovery στο μενού τερματισμού</string>
+    <string name="unica_recovery_button_title">Κουμπί επανεκκίνησης σε Recovery</string>
     <string name="unica_rom_version_title">Έκδοση ROM</string>
     <string name="unica_secure_ss_title">Να επιτρέπονται τα στιγμιότυπα σε ασφαλείς εφαρμογές</string>
     <string name="unica_settings_title">Ρυθμίσεις UN1CA</string>

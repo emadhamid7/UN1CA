@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unica_global_action_recovery_confirm">Uruchom ponownie do trybu Recovery</string>
+    <string name="unica_global_action_recovery_confirm">Dotknij jeszcze raz, aby uruchomić tryb Recovery</string>
 </resources>

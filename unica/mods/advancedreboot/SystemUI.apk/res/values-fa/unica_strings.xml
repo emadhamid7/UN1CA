@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="unica_global_action_recovery_confirm">راه‌اندازی مجدد به حالت Recovery</string>
+    <string name="unica_global_action_recovery_confirm">ضربه دوباره برای راه‌اندازی در Recovery</string>
 </resources>

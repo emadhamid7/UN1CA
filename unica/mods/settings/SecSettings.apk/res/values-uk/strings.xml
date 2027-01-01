@@ -23,7 +23,7 @@
     <string name="unica_menu_item_reboot_title">Перезавантажити</string>
     <string name="unica_menu_reboot_title">Опції перезавантаження</string>
     <string name="unica_native_blur_title">Увімкнути ефект живого розмиття</string>
-    <string name="unica_recovery_button_title">Кнопка Recovery у меню живлення</string>
+    <string name="unica_recovery_button_title">Кнопка перезавантаження в Recovery</string>
     <string name="unica_rom_version_title">Версія ROM</string>
     <string name="unica_secure_ss_title">Вимкнути заборону знімку екрана в додатках</string>
     <string name="unica_settings_title">Налаштування UN1CA</string>
