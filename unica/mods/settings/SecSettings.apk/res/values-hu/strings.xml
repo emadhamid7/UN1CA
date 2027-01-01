@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">Akadályozza meg, hogy az alkalmazások más telepített alkalmazásokat észleljenek.</string>
     <string name="unica_hma_title">Telepített alkalmazások elrejtése</string>
     <string name="unica_hide_dev_title">Fejlesztői állapot elrejtése</string>
-    <string name="unica_keybox_clear_title">Keybox adat törlése</string>
-    <string name="unica_keybox_load_title">Keybox XML fájl importálása</string>
-    <string name="unica_keybox_status_checking">Érvényesség ellenőrzése…</string>
-    <string name="unica_keybox_status_loaded">A keybox betöltve</string>
-    <string name="unica_keybox_status_no_data">Nincs keybox adat</string>
-    <string name="unica_keybox_status_revoked">Visszavont keybox</string>
-    <string name="unica_keybox_status_valid">Érvényes keybox</string>
-    <string name="unica_keybox_title">Hardvertanúsítvány hamisítása</string>
-    <string name="unica_keybox_toast_cleared">Keybox adat törölve.</string>
-    <string name="unica_keybox_toast_error">Hiba történt.</string>
-    <string name="unica_keybox_toast_error_xml">Az XML fájl elemzése sikertelen.</string>
-    <string name="unica_keybox_toast_loaded">A keybox fájl betöltve.</string>
-    <string name="unica_keybox_toast_not_gak">A keybox nincs aláírva a Google által.</string>
-    <string name="unica_keybox_toast_not_valid">A keybox fájl nem érvényes.</string>
     <string name="unica_launcher_anim_type_title">Launcher animáció stílusa</string>
     <string name="unica_max_refresh_rate_title">Maximális képfrissítés kényszerítése</string>
     <string name="unica_menu_item_reboot_download_title">Újraindítás Download-ba</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Újraindítás</string>
     <string name="unica_menu_reboot_title">Újraindítási opciók</string>
     <string name="unica_native_blur_title">Élő elmosódás effekt engedélyezése</string>
-    <string name="unica_pif_custom_title">Egyedi PIF props importálása fájlból</string>
-    <string name="unica_pif_summary">Az eszköz hamisítása a Google Play hitelesítés eléréséhez.</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Frissítések keresése…</string>
-    <string name="unica_pif_toast_custom">Egyéni props betöltve.</string>
-    <string name="unica_pif_toast_error">Hiba történt.</string>
-    <string name="unica_pif_toast_error_custom">Érvénytelen fájl.</string>
-    <string name="unica_pif_toast_up_to_date">"Ön a legfrissebb verziót futtatja."</string>
-    <string name="unica_pif_toast_updated">A frissítés sikeresen befejeződött.</string>
-    <string name="unica_pif_update_title">Play Integrity Fix frissítése</string>
     <string name="unica_rom_version_title">ROM verziója</string>
     <string name="unica_secure_ss_title">Biztonságos képernyőfotó engedélyezése</string>
     <string name="unica_settings_title">UN1CA Beállítások</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Spoof beállítások</string>
     <string name="unica_ui_settings_title">UI beállítások</string>
     <string name="unica_updates_title">UN1CA Frissítések</string>
-    <string name="unica_vulkan_summary">Ez instabil és problémákat okozhat!</string>
-    <string name="unica_vulkan_title">Vulkan renderer engedélyezése</string>
 </resources>

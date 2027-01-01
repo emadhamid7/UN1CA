@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">Verhindern, dass Apps andere installierte Apps erkennen.</string>
     <string name="unica_hma_title">Installierte Apps verstecken</string>
     <string name="unica_hide_dev_title">Entwicklerstatus verstecken</string>
-    <string name="unica_keybox_clear_title">Keybox-Daten löschen</string>
-    <string name="unica_keybox_load_title">Keybox-XML-Datei importieren</string>
-    <string name="unica_keybox_status_checking">Gültigkeit wird überprüft…</string>
-    <string name="unica_keybox_status_loaded">Keybox wurde geladen</string>
-    <string name="unica_keybox_status_no_data">Keine Keybox-Daten</string>
-    <string name="unica_keybox_status_revoked">Widerrufene Keybox</string>
-    <string name="unica_keybox_status_valid">Gültige Keybox</string>
-    <string name="unica_keybox_title">Spoof Hardware-Attestierung</string>
-    <string name="unica_keybox_toast_cleared">Keybox-Daten gelöscht.</string>
-    <string name="unica_keybox_toast_error">Ein Fehler ist aufgetreten.</string>
-    <string name="unica_keybox_toast_error_xml">XML-Datei konnte nicht analysiert werden.</string>
-    <string name="unica_keybox_toast_loaded">Keybox-Datei geladen.</string>
-    <string name="unica_keybox_toast_not_gak">Keybox ist nicht von Google signiert.</string>
-    <string name="unica_keybox_toast_not_valid">Keybox-Datei ist nicht gültig.</string>
     <string name="unica_launcher_anim_type_title">Launcher-Animationstyp</string>
     <string name="unica_max_refresh_rate_title">Maximale Bildwiederholfrequenz erzwingen</string>
     <string name="unica_menu_item_reboot_download_title">Neustart zum Download-Modus</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Neustart</string>
     <string name="unica_menu_reboot_title">Neustart-Optionen</string>
     <string name="unica_native_blur_title">Live-Blur-Effekt aktivieren</string>
-    <string name="unica_pif_custom_title">PIF-Props aus Datei importieren</string>
-    <string name="unica_pif_summary">Das Gerät spoofen, um die Google-Play-Attestierung zu bestehen.</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Suche nach Updates…</string>
-    <string name="unica_pif_toast_custom">Benutzerdefinierte Props geladen.</string>
-    <string name="unica_pif_toast_error">Ein Fehler ist aufgetreten.</string>
-    <string name="unica_pif_toast_error_custom">Datei nicht gültig.</string>
-    <string name="unica_pif_toast_up_to_date">"Du hast die aktuellste Version installiert."</string>
-    <string name="unica_pif_toast_updated">Update erfolgreich durchgeführt.</string>
-    <string name="unica_pif_update_title">Play Integrity Fix aktualisieren</string>
     <string name="unica_rom_version_title">ROM-Version</string>
     <string name="unica_secure_ss_title">Sicheren Screenshot erlauben</string>
     <string name="unica_settings_title">Unica-Einstellungen</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Spoofing-Einstellungen</string>
     <string name="unica_ui_settings_title">UI-Einstellungen</string>
     <string name="unica_updates_title">UN1CA Updates</string>
-    <string name="unica_vulkan_summary">Das ist instabil und könnte Probleme verursachen!</string>
-    <string name="unica_vulkan_title">Vulkan-Renderer aktivieren</string>
 </resources>

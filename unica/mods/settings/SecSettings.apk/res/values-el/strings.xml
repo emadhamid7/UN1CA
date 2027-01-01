@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">Αποτρέπει τις εφαρμογές από το να ανιχνεύουν άλλες εγκατεστημένες εφαρμογές.</string>
     <string name="unica_hma_title">Απόκρυψη εγκατεστημένων εφαρμογών</string>
     <string name="unica_hide_dev_title">Απόκρυψη κατάστασης προγραμματιστή</string>
-    <string name="unica_keybox_clear_title">Διαγραφή δεδομένων Keybox</string>
-    <string name="unica_keybox_load_title">Εισαγωγή αρχείου Keybox XML</string>
-    <string name="unica_keybox_status_checking">Έλεγχος εγκυρότητας…</string>
-    <string name="unica_keybox_status_loaded">Το Keybox φορτώθηκε</string>
-    <string name="unica_keybox_status_no_data">Δεν υπάρχουν δεδομένα Keybox</string>
-    <string name="unica_keybox_status_revoked">Ανακληθέν Keybox</string>
-    <string name="unica_keybox_status_valid">Έγκυρο Keybox</string>
-    <string name="unica_keybox_title">Πλαστογράφηση hardware attestation</string>
-    <string name="unica_keybox_toast_cleared">Τα δεδομένα του Keybox διαγράφηκαν.</string>
-    <string name="unica_keybox_toast_error">Παρουσιάστηκε σφάλμα.</string>
-    <string name="unica_keybox_toast_error_xml">Δεν ήταν δυνατή η ανάλυση του αρχείου XML.</string>
-    <string name="unica_keybox_toast_loaded">Το αρχείο Keybox φορτώθηκε.</string>
-    <string name="unica_keybox_toast_not_gak">Το Keybox δεν είναι υπογεγραμμένο από την Google.</string>
-    <string name="unica_keybox_toast_not_valid">Το αρχείο Keybox δεν είναι έγκυρο.</string>
     <string name="unica_launcher_anim_type_title">Τύπος animation του Launcher</string>
     <string name="unica_max_refresh_rate_title">Εξαναγκασμός μέγιστου ρυθμού ανανέωσης</string>
     <string name="unica_menu_item_reboot_download_title">Επανεκκίνηση σε Download</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Επανεκκίνηση</string>
     <string name="unica_menu_reboot_title">Επιλογές επανεκκίνησης</string>
     <string name="unica_native_blur_title">Ενεργοποίηση ζωντανού εφέ θόλωσης</string>
-    <string name="unica_pif_custom_title">Εισαγωγή προσαρμοσμένων PIF props από αρχείο</string>
-    <string name="unica_pif_summary">Πλαστογράφηση της συσκευής για επιτυχή έλεγχο Google Play Integrity.</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Έλεγχος για ενημερώσεις…</string>
-    <string name="unica_pif_toast_custom">Τα προσαρμοσμένα props φορτώθηκαν.</string>
-    <string name="unica_pif_toast_error">Παρουσιάστηκε σφάλμα.</string>
-    <string name="unica_pif_toast_error_custom">Μη έγκυρο αρχείο.</string>
-    <string name="unica_pif_toast_up_to_date">"Εκτελείτε την πιο πρόσφατη έκδοση."</string>
-    <string name="unica_pif_toast_updated">Η ενημέρωση ολοκληρώθηκε με επιτυχία.</string>
-    <string name="unica_pif_update_title">Ενημέρωση Play Integrity Fix</string>
     <string name="unica_rom_version_title">Έκδοση ROM</string>
     <string name="unica_secure_ss_title">Να επιτρέπονται τα στιγμιότυπα σε ασφαλείς εφαρμογές</string>
     <string name="unica_settings_title">Ρυθμίσεις UN1CA</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Ρυθμίσεις πλαστογράφησης</string>
     <string name="unica_ui_settings_title">Ρυθμίσεις διεπαφής</string>
     <string name="unica_updates_title">Ενημερώσεις UN1CA</string>
-    <string name="unica_vulkan_summary">Αυτή η επιλογή είναι ασταθής και μπορεί να προκαλέσει προβλήματα!</string>
-    <string name="unica_vulkan_title">Ενεργοποίηση Vulkan renderer</string>
 </resources>

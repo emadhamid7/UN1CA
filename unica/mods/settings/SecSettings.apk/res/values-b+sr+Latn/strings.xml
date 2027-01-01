@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">Spreči aplikacije da otkrivaju druge instalirane aplikacije.</string>
     <string name="unica_hma_title">Sakrij instalirane aplikacije</string>
     <string name="unica_hide_dev_title">Sakrij status programera</string>
-    <string name="unica_keybox_clear_title">Obriši podatke za keybox</string>
-    <string name="unica_keybox_load_title">Uvezi keybox XML datoteku</string>
-    <string name="unica_keybox_status_checking">Proveravanje validnosti…</string>
-    <string name="unica_keybox_status_loaded">Keybox učitan</string>
-    <string name="unica_keybox_status_no_data">Nema podataka za keybox</string>
-    <string name="unica_keybox_status_revoked">Keybox je opozvan</string>
-    <string name="unica_keybox_status_valid">Validan keybox</string>
-    <string name="unica_keybox_title">Lažiranje hardverske atestacije</string>
-    <string name="unica_keybox_toast_cleared">Podaci za keybox očišćeni.</string>
-    <string name="unica_keybox_toast_error">Došlo je do greške.</string>
-    <string name="unica_keybox_toast_error_xml">Raščlanivanje XML dokumenta nije uspešno.</string>
-    <string name="unica_keybox_toast_loaded">Keybox datoteka učitana.</string>
-    <string name="unica_keybox_toast_not_gak">Keybox nije potpisan od strane Google-a.</string>
-    <string name="unica_keybox_toast_not_valid">Keybox datoteka nije validna.</string>
     <string name="unica_launcher_anim_type_title">Tip animacije pokretača</string>
     <string name="unica_max_refresh_rate_title">Forsiraj najvišu brzinu osvežavanja</string>
     <string name="unica_menu_item_reboot_download_title">Ponovo pokreni u Download</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Ponovo pokreni</string>
     <string name="unica_menu_reboot_title">Opcije za ponovno pokretanje</string>
     <string name="unica_native_blur_title">Omogućite efekat zamućenja uživo</string>
-    <string name="unica_pif_custom_title">Uvezi prilagođena PIF svojstva iz datoteke</string>
-    <string name="unica_pif_summary">Lažirajte svoj uređaj da biste prošli Google Play atestaciju.</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Provera ažuriranja…</string>
-    <string name="unica_pif_toast_custom">Prilagođena svojstva učitana.</string>
-    <string name="unica_pif_toast_error">Došlo je do greške.</string>
-    <string name="unica_pif_toast_error_custom">Nevažeća datoteka.</string>
-    <string name="unica_pif_toast_up_to_date">"Koristite najnoviju verziju."</string>
-    <string name="unica_pif_toast_updated">Ažuriranje je uspešno završeno.</string>
-    <string name="unica_pif_update_title">Ažuriraj Play Integrity Fix</string>
     <string name="unica_rom_version_title">ROM verzija</string>
     <string name="unica_secure_ss_title">Dozvoli siguran snimak ekrana</string>
     <string name="unica_settings_title">UN1CA Podešavanja</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Podešavanja lažiranja</string>
     <string name="unica_ui_settings_title">UI podešavanja</string>
     <string name="unica_updates_title">UN1CA Ažuriranje</string>
-    <string name="unica_vulkan_summary">Ovo je nestabilno i može da izazove probleme!</string>
-    <string name="unica_vulkan_title">Omogući Vulkan renderer</string>
 </resources>

@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">"Ilovalar boshqa o'rnatilgan ilovalarni aniqlay olmasin."</string>
     <string name="unica_hma_title">"O'rnatilgan ilovalarni yashirish"</string>
     <string name="unica_hide_dev_title">Dasturchi rejimini yashirish</string>
-    <string name="unica_keybox_clear_title">"Keybox ma'lumotlarini o'chirish"</string>
-    <string name="unica_keybox_load_title">Keybox XML faylini import qilish</string>
-    <string name="unica_keybox_status_checking">Haqiqiyligi tekshirilmoqda…</string>
-    <string name="unica_keybox_status_loaded">Keybox yuklangan</string>
-    <string name="unica_keybox_status_no_data">"Keybox ma'lumoti topilmadi"</string>
-    <string name="unica_keybox_status_revoked">Bekor qilingan keybox</string>
-    <string name="unica_keybox_status_valid">Haqiqiy keybox</string>
-    <string name="unica_keybox_title">Apparat attestatsiyasini soxtalashtirish</string>
-    <string name="unica_keybox_toast_cleared">"Keybox ma'lumotlari tozalandi."</string>
-    <string name="unica_keybox_toast_error">Xatolik yuz berdi.</string>
-    <string name="unica_keybox_toast_error_xml">XML fayl tahlil qilina olinmadi.</string>
-    <string name="unica_keybox_toast_loaded">Keybox fayl yuklandi.</string>
-    <string name="unica_keybox_toast_not_gak">Keybox Google tomonidan imzolanmagan.</string>
-    <string name="unica_keybox_toast_not_valid">Keybox fayli yaroqsiz.</string>
     <string name="unica_launcher_anim_type_title">Launcherning animatsiya turi</string>
     <string name="unica_max_refresh_rate_title">Maksimal yangilanish chastotasini majburlash</string>
     <string name="unica_menu_item_reboot_download_title">Download rejimiga qayta yuklash</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Qayta yoqish</string>
     <string name="unica_menu_reboot_title">Qayta yoqish sozlamalari</string>
     <string name="unica_native_blur_title">Live blur effektini yoqish</string>
-    <string name="unica_pif_custom_title">Fayldan maxsus PIF xossalarini import qilish</string>
-    <string name="unica_pif_summary">"Google Play attestatsiyasidan o'tish uchun qurilmani soxtalashtirish."</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Yangilanishlar tekshirilmoqda…</string>
-    <string name="unica_pif_toast_custom">Maxsus xossalar yuklandi.</string>
-    <string name="unica_pif_toast_error">Xatolik yuz berdi.</string>
-    <string name="unica_pif_toast_error_custom">"Noto'g'ri fayl."</string>
-    <string name="unica_pif_toast_up_to_date">"Siz eng yangi versiyani ishlatayapsiz."</string>
-    <string name="unica_pif_toast_updated">Yangilanish muvaffaqiyatli yakunlandi.</string>
-    <string name="unica_pif_update_title">Play Integrity Fix yangilash</string>
     <string name="unica_rom_version_title">ROM versiyasi</string>
     <string name="unica_secure_ss_title">Himoyalangan oynalarda skrinshotga ruxsat</string>
     <string name="unica_settings_title">UN1CA Sozlamalari</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Soxtalashtirish sozlamalari</string>
     <string name="unica_ui_settings_title">UI sozlamalari</string>
     <string name="unica_updates_title">UN1CA Yangilanishlari</string>
-    <string name="unica_vulkan_summary">Bu stabil emas va buzilishlarga olib kelishi mumkin!</string>
-    <string name="unica_vulkan_title">Vulkan renderini yoqish</string>
 </resources>

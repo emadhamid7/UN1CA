@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">Tətbiqlərin digər tətbiqləri görməsinin qarşısını al.</string>
     <string name="unica_hma_title">Quraşdırılmış tətbiqləri gizlət</string>
     <string name="unica_hide_dev_title">Developer seçimlərini gizlət</string>
-    <string name="unica_keybox_clear_title">Keybox məlumatlarını sil</string>
-    <string name="unica_keybox_load_title">Keybox XML faylını idxal et</string>
-    <string name="unica_keybox_status_checking">Doğruluğu yoxlanılır…</string>
-    <string name="unica_keybox_status_loaded">Keybox yükləndi</string>
-    <string name="unica_keybox_status_no_data">Keybox məlumatı yoxdur</string>
-    <string name="unica_keybox_status_revoked">Ləğv edilmiş keybox</string>
-    <string name="unica_keybox_status_valid">Etibarlı keybox</string>
-    <string name="unica_keybox_title">Aparat attestasiyasını saxtalaşdır</string>
-    <string name="unica_keybox_toast_cleared">Keybox məlumatları silindi.</string>
-    <string name="unica_keybox_toast_error">Xəta baş verdi.</string>
-    <string name="unica_keybox_toast_error_xml">XML faylı oxuna bilmədi.</string>
-    <string name="unica_keybox_toast_loaded">Keybox faylı yükləndi.</string>
-    <string name="unica_keybox_toast_not_gak">Keybox Google tərəfindən imzalanmayıb.</string>
-    <string name="unica_keybox_toast_not_valid">Keybox faylı etibarlı deyil.</string>
     <string name="unica_launcher_anim_type_title">Launcher animasiyasının tipi</string>
     <string name="unica_max_refresh_rate_title">Ən yüksək yeniləmə tezliyinə məcbur et</string>
     <string name="unica_menu_item_reboot_download_title">Download rejimində yenidən başladın</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Yenidən başlat</string>
     <string name="unica_menu_reboot_title">Yenidən başlatma seçimləri</string>
     <string name="unica_native_blur_title">Canlı blur effektini aktivləşdir</string>
-    <string name="unica_pif_custom_title">Fayldan xüsusi PIF xassələrini idxal et</string>
-    <string name="unica_pif_summary">Cihazınızı Google Play attestasiyasından keçmək üçün saxtalaşdırın.</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Yeniləmələr yoxlanılır…</string>
-    <string name="unica_pif_toast_custom">Xüsusi konfiqurasiya yükləndi.</string>
-    <string name="unica_pif_toast_error">Xəta baş verdi.</string>
-    <string name="unica_pif_toast_error_custom">Etibarsız fayl.</string>
-    <string name="unica_pif_toast_up_to_date">"Ən son versiyanı işlədirsiniz."</string>
-    <string name="unica_pif_toast_updated">Yeniləmə uğurla tamamlandı.</string>
-    <string name="unica_pif_update_title">Play Integrity Fix’i yenilə</string>
     <string name="unica_rom_version_title">ROM versiyası</string>
     <string name="unica_secure_ss_title">Təhlükəsiz ekran görüntüsünə icazə ver</string>
     <string name="unica_settings_title">UN1CA Parametrləri</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Saxtalaşdırma parametrləri</string>
     <string name="unica_ui_settings_title">İstifadəçi interfeysi parametrləri</string>
     <string name="unica_updates_title">UN1CA Yeniləmələri</string>
-    <string name="unica_vulkan_summary">Bu stabil deyil və problemlərə səbəb ola bilər!</string>
-    <string name="unica_vulkan_title">Vulkan renderini aktiv et</string>
 </resources>

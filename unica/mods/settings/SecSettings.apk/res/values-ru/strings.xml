@@ -15,20 +15,6 @@
     <string name="unica_hma_summary">Запретить приложениям обнаруживать другие установленные приложения.</string>
     <string name="unica_hma_title">Скрыть установленные приложения</string>
     <string name="unica_hide_dev_title">Скрыть статус разработчика</string>
-    <string name="unica_keybox_clear_title">Удалить данные кейбокса</string>
-    <string name="unica_keybox_load_title">Импортировать XML-файл кейбокса</string>
-    <string name="unica_keybox_status_checking">Проверка действительности…</string>
-    <string name="unica_keybox_status_loaded">Кейбокс загружен</string>
-    <string name="unica_keybox_status_no_data">Нет данных кейбокса</string>
-    <string name="unica_keybox_status_revoked">Аннулированный кейбокс</string>
-    <string name="unica_keybox_status_valid">Действительный кейбокс</string>
-    <string name="unica_keybox_title">Подменить аппаратную аттестацию</string>
-    <string name="unica_keybox_toast_cleared">Данные кейбокса очищены.</string>
-    <string name="unica_keybox_toast_error">Произошла ошибка.</string>
-    <string name="unica_keybox_toast_error_xml">Не удалось проанализировать XML-файл.</string>
-    <string name="unica_keybox_toast_loaded">Файл кейбокса загружен.</string>
-    <string name="unica_keybox_toast_not_gak">Кейбокс не подписан Google.</string>
-    <string name="unica_keybox_toast_not_valid">Файл кейбокса недействителен.</string>
     <string name="unica_launcher_anim_type_title">Тип анимации лаунчера</string>
     <string name="unica_max_refresh_rate_title">Принудительно использовать пиковую частоту обновления</string>
     <string name="unica_menu_item_reboot_download_title">Перезагрузка в режим загрузки</string>
@@ -37,16 +23,6 @@
     <string name="unica_menu_item_reboot_title">Перезагрузка</string>
     <string name="unica_menu_reboot_title">Опции перезагрузки</string>
     <string name="unica_native_blur_title">Включить эффект живого размытия</string>
-    <string name="unica_pif_custom_title">Импортировать пользовательские свойства PIF из файла</string>
-    <string name="unica_pif_summary">Подменить ваше устройство для прохождения аттестации Google Play.</string>
-    <string name="unica_pif_title">Play Integrity Fix</string>
-    <string name="unica_pif_toast_checking">Проверка обновлений…</string>
-    <string name="unica_pif_toast_custom">Пользовательские свойства загружены.</string>
-    <string name="unica_pif_toast_error">Произошла ошибка.</string>
-    <string name="unica_pif_toast_error_custom">Неверный файл.</string>
-    <string name="unica_pif_toast_up_to_date">"Вы используете последнюю версию."</string>
-    <string name="unica_pif_toast_updated">Обновление успешно завершено.</string>
-    <string name="unica_pif_update_title">Обновить Play Integrity Fix</string>
     <string name="unica_rom_version_title">Версия прошивки</string>
     <string name="unica_secure_ss_title">Разрешить снимки экрана в защищённых окнах</string>
     <string name="unica_settings_title">Настройки UN1CA</string>
@@ -54,6 +30,4 @@
     <string name="unica_spoof_settings_title">Настройки подмены</string>
     <string name="unica_ui_settings_title">Настройки пользовательского интерфейса</string>
     <string name="unica_updates_title">Обновления UN1CA</string>
-    <string name="unica_vulkan_summary">Это нестабильно и может вызвать проблемы!</string>
-    <string name="unica_vulkan_title">Включить рендерер Vulkan</string>
 </resources>
