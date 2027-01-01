@@ -1,0 +1,117 @@
+name: Get reference files
+
+# Takes the files which are needed to compare the 8.5 port from the stock firmwares in Google Drive,
+# and puts them in the "compare" release. Starts when this branch is pushed
+
+on:
+  push:
+    branches: ['compare']
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    name: Find the firmwares
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.find.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find
+        id: find
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          bash find.sh
+
+      - name: Upload the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload compare found.txt --clobber
+
+  files:
+    name: ${{ matrix.name }}
+    needs: find
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.jobs) }}
+
+    env:
+      NAME: ${{ matrix.name }}
+      WHERE: ${{ matrix.where }}
+      DPATH: ${{ matrix.path }}
+      KIND: ${{ matrix.kind }}
+      TYPE: fw
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache /usr/share/swift /usr/local/share/boost
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lz4 attr brotli zstd zip p7zip-full erofs-utils f2fs-tools android-sdk-libsparse-utils
+          sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe erofs || true
+          sudo modprobe f2fs || true
+          curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
+
+      - name: Download
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          mkdir -p ~/.config/rclone fw img
+          printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          R="mydrive:"
+          [ "$WHERE" = "my" ] || R="mydrive,root_folder_id=1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR:"
+          for i in 1 2 3; do
+            if [ "$KIND" = "folder" ]; then
+              rclone copy "$R$DPATH" img --max-depth 1 --include "{system,system_ext,product,vendor,odm,super,boot,dtbo}*" && break
+            else
+              rclone copyto "$R$DPATH" "fw/$(basename "$DPATH")" && break
+            fi
+            [ "$i" != 3 ] || exit 1
+            sleep 20
+          done
+          Z="$(find fw -type f \( -iname "*.zip" -o -iname "*.7z" \) | head -n 1)"
+          if [ "$Z" ]; then
+            7z x -y -ofw/ap "$Z" -r '*AP_*' > /dev/null || true
+            if [ -z "$(find fw/ap -type f -name "AP_*" 2> /dev/null)" ]; then
+              7z e -y -oimg "$Z" -r 'system*.img*' 'product*.img*' 'vendor*.img*' 'odm*.img*' 'super.img*' 'boot.img*' 'dtbo.img*' > /dev/null || true
+            fi
+            rm -f "$Z"
+          fi
+          for i in img/*; do
+            case "$i" in
+              *.lz4) lz4 -q -d --rm "$i" "${i%.lz4}" ;;
+              *.br) brotli -d --rm "$i" ;;
+              *.img.ext4|*.img.raw) mv "$i" "${i%.*}" ;;
+            esac
+          done
+          ls -laR fw img
+          df -h /
+
+      - name: Extract
+        run: bash extract.sh
+
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload compare out/* --clobber || { sleep 20; gh release upload compare out/* --clobber; }
+          ls -la out >> "$GITHUB_STEP_SUMMARY"
