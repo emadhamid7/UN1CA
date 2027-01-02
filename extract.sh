@@ -58,7 +58,8 @@ done
 
 # No compiled code, it is not used
 pack() { (cd mnt && sudo zip -q -1 -y "$O/$1" -@) || true; }
-(cd mnt && sudo find system system_ext product \( -type f -o -type l \) 2> /dev/null) | grep -vE '/oat/|\.(odex|vdex|art|prof|bprof)$' > all
+# Not every firmware has a system_ext image, find would fail without it
+(cd mnt && sudo find . -mindepth 2 \( -type f -o -type l \) -printf "%P\n") | grep -E '^(system|system_ext|product)/' | grep -vE '/oat/|\.(odex|vdex|art|prof|bprof)$' > all
 grep -E '^(system|system_ext)/' all | grep -E '/(app|priv-app)/' > apps || true
 grep -E '^(system|system_ext)/' all | grep -vE '/(app|priv-app)/' | grep -E '/lib(64)?/' > libs || true
 grep -E '^(system|system_ext)/' all | grep -vE '/(app|priv-app)/|/lib(64)?/' > core || true
