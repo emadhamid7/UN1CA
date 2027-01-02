@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_global_action_recovery_confirm">Коснитесь ещё раз, чтобы загрузиться в Recovery</string>
+</resources>

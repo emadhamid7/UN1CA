@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">रीस्टार्ट</string>
     <string name="unica_menu_reboot_title">रीस्टार्ट करने के विकल्प</string>
     <string name="unica_native_blur_title">लाइव ब्लर प्रभाव सक्षम करें</string>
+    <string name="unica_recovery_button_title">रिकवरी में रीस्टार्ट बटन</string>
     <string name="unica_rom_version_title">ROM संस्करण</string>
     <string name="unica_secure_ss_title">सुरक्षित स्क्रीनशॉट की अनुमति दें</string>
     <string name="unica_settings_title">UN1CA सेटिंग</string>

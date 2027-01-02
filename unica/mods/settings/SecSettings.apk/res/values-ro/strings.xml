@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Reporniți</string>
     <string name="unica_menu_reboot_title">Opțiuni de repornire</string>
     <string name="unica_native_blur_title">Activare efect de estompare în timp real</string>
+    <string name="unica_recovery_button_title">Buton de repornire în Recovery</string>
     <string name="unica_rom_version_title">Versiune ROM</string>
     <string name="unica_secure_ss_title">Permiteți captură de ecran securizată</string>
     <string name="unica_settings_title">Setări UN1CA</string>

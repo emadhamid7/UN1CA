@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Qayta yoqish</string>
     <string name="unica_menu_reboot_title">Qayta yoqish sozlamalari</string>
     <string name="unica_native_blur_title">Live blur effektini yoqish</string>
+    <string name="unica_recovery_button_title">Recovery rejimiga qayta yuklash tugmasi</string>
     <string name="unica_rom_version_title">ROM versiyasi</string>
     <string name="unica_secure_ss_title">Himoyalangan oynalarda skrinshotga ruxsat</string>
     <string name="unica_settings_title">UN1CA Sozlamalari</string>

@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">重启</string>
     <string name="unica_menu_reboot_title">重启选项</string>
     <string name="unica_native_blur_title">启用实时模糊</string>
+    <string name="unica_recovery_button_title">重启到 Recovery 按钮</string>
     <string name="unica_rom_version_title">ROM版本</string>
     <string name="unica_secure_ss_title">强制截屏</string>
     <string name="unica_settings_title">UN1CA设置</string>

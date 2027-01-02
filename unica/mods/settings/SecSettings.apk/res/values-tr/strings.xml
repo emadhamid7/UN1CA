@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Yeniden başlat</string>
     <string name="unica_menu_reboot_title">Yeniden başlatma seçenekleri</string>
     <string name="unica_native_blur_title">Gerçek zamanlı bulanıklık efektini etkinleştir</string>
+    <string name="unica_recovery_button_title">Kurtarma modunda yeniden başlatma düğmesi</string>
     <string name="unica_rom_version_title">ROM sürümü</string>
     <string name="unica_secure_ss_title">Güvenli uygulamalarda ekran görüntülerine izin ver</string>
     <string name="unica_settings_title">UN1CA Ayarları</string>

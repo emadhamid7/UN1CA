@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_global_action_recovery">Recovery</string>
+    <string name="unica_global_action_recovery_confirm">Tap again to boot into recovery</string>
+</resources>

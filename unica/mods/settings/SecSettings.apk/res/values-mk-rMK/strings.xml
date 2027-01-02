@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">Рестартирај</string>
     <string name="unica_menu_reboot_title">Опции за рестартирање</string>
     <string name="unica_native_blur_title">Овозможи ефект на замаглување во живо</string>
+    <string name="unica_recovery_button_title">Копче за рестартирање во Recovery</string>
     <string name="unica_rom_version_title">Верзија на ROM</string>
     <string name="unica_secure_ss_title">Дозволи безбедна слика од екранот</string>
     <string name="unica_settings_title">UN1CA Поставки</string>

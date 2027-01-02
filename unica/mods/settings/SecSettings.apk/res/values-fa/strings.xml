@@ -23,6 +23,7 @@
     <string name="unica_menu_item_reboot_title">راه‌اندازی مجدد</string>
     <string name="unica_menu_reboot_title">گزینه‌های راه‌اندازی مجدد</string>
     <string name="unica_native_blur_title">فعال کردن افکت بلوری زنده</string>
+    <string name="unica_recovery_button_title">دکمه راه‌اندازی مجدد به Recovery</string>
     <string name="unica_rom_version_title">نسخه رام</string>
     <string name="unica_secure_ss_title">اجازه عکس گرفتن از صفحه بدون محدودیت</string>
     <string name="unica_settings_title">تنظیمات‌ UN1CA</string>
