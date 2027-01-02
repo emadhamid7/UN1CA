@@ -52,7 +52,10 @@ system/etc/permissions/privapp-permissions-com.samsung.euicc.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.android.app.esimkeystring.xml
 system/etc/sysconfig/preinstalled-packages-com.samsung.euicc.xml
 system/priv-app/EsimKeyString
+system/etc/default-permissions/default-permissions-com.google.android.euicc.xml
+system/etc/permissions/privapp-permissions-google-euicc.xml
 system/priv-app/EsimClient
+system/priv-app/EuiccGoogle
 system/priv-app/EuiccService
 "
 
@@ -147,9 +150,9 @@ system/priv-app/LedCoverService
 "
 
 # Link to Windows
-# Replace full apk with stub apk to save space
 SYSTEM_DEBLOAT+="
 system/priv-app/YourPhone_P1_5
+system/priv-app/YourPhone_Stub
 "
 
 # Live Transcribe
@@ -284,6 +287,18 @@ SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.settingshelper.xml
 system/etc/sysconfig/settingshelper.xml
 system/priv-app/SHClient
+"
+
+# Smart Tethering, Auto Hotspot, Secure Wi-Fi and Wi-Fi tips
+SYSTEM_DEBLOAT+="
+system/app/Fast
+system/app/SmartTethering
+system/app/WifiAiService
+system/app/WifiGuider
+system/etc/default-permissions/default-permissions-com.samsung.android.mcf.autohotspot.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.fast.xml
+system/etc/permissions/privapp-permissions-com.samsung.android.mcf.autohotspot.xml
+system/priv-app/AutoHotspotMDE
 "
 
 # Smart Touch Call

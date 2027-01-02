@@ -23,6 +23,44 @@ if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge "36" ]; then
             "SERVICE_SAMSUNG_BLOCKCHAIN:Z = false"
     fi
     unset PRODUCT_PACKAGES_RUNE
+
+    # Same apps as below and the other Knox/company management ones, the framework only
+    # calls them if they are installed. Do NOT add KnoxCore, KPECore, KLMSAgent and
+    # ContainerService here, Secure Folder needs them.
+    for f in \
+        "app/BBCAgent" \
+        "app/BlockchainBasicKit" \
+        "app/MDMApp" \
+        "app/UniversalMDMClient" \
+        "etc/default-permissions/default-permissions-com.sec.enterprise.knox.cloudmdm.smdms.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.hdmapp.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.kgclient.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.analytics.uploader.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.er.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.kfbp.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.knnr.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.mpos.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.pushmanager.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.sandbox.xml" \
+        "etc/permissions/privapp-permissions-com.samsung.android.knox.zt.framework.xml" \
+        "etc/permissions/signature-permissions-com.samsung.android.kgclient.xml" \
+        "etc/permissions/signature-permissions-com.sec.enterprise.knox.cloudmdm.smdms.xml" \
+        "etc/sysconfig/preinstalled-packages-com.samsung.android.coldwalletservice.xml" \
+        "priv-app/HdmApk" \
+        "priv-app/KnoxERAgent" \
+        "priv-app/KnoxFrameBufferProvider" \
+        "priv-app/KnoxGuard" \
+        "priv-app/KnoxMposAgent" \
+        "priv-app/KnoxNeuralNetworkRuntime" \
+        "priv-app/KnoxPushManager" \
+        "priv-app/KnoxSandbox" \
+        "priv-app/KnoxZtFramework" \
+        "priv-app/knoxanalyticsagent"; do
+        if [ -e "$WORK_DIR/system/system/$f" ]; then
+            DELETE_FROM_WORK_DIR "system" "system/$f"
+        fi
+    done
+    unset f
     return 0
 fi
 
