@@ -1,6 +1,6 @@
-name: Get the One UI 6 files
+name: Get the S21 Ultra files
 
-# Takes the files of the source firmware out of Google Drive and puts them in a release,
+# Takes the files of the firmware out of Google Drive and puts them in a release,
 # to make the patches for it. Starts when this branch is pushed, or by hand
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: files-ui6-a14, model: S901B, pda: '', file: '1INEJa3VuDqFT6FPdIHJUbFFMZDwm9mTK', sdk: '34' }
+          - { tag: files-g998b, model: G998B, pda: '', file: '', sdk: '35' }
     env:
       MODEL: ${{ matrix.model }}
       PDA: ${{ matrix.pda }}
