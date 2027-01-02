@@ -1,0 +1,198 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad <198732144+emadhamid7@users.noreply.github.com>
+Date: Fri, 01 Jan 2027 23:40:00 +0530
+Subject: [PATCH] Scan text and documents without the camera driver
+
+The S10/Note10 camera driver never tells if there is text, so the page scan is never started.
+Look for pages all the time instead, and keep the scene detection on for the text scan.
+---
+diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager.smali
+index 883bdfa..53ad216 100644
+--- a/smali_classes4/com/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager.smali
++++ b/smali_classes4/com/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager.smali
+@@ -53,6 +53,8 @@
+ 
+ .field private mIsPhotoNightCapturing:Z
+ 
++.field private mIsPageDetected:Z
++
+ .field private mIsTextDetected:Z
+ 
+ .field private final mNightSceneInfoCallbackManager:Lcom/sec/android/app/camera/shootingmode/common/manager/NightSceneInfoCallbackManager;
+@@ -65,6 +67,8 @@
+ 
+ .field private mSmartScanResult:[F
+ 
++.field private mPageLostCount:I
++
+ .field private mSnapshotView:Landroid/widget/ImageView;
+ 
+ 
+@@ -785,6 +789,8 @@
+ 
+     iput-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsTextDetected:Z
+ 
++    iput-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsPageDetected:Z
++
+     invoke-virtual {p0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->isPhotoNightModeSupported()Z
+ 
+     move-result v1
+@@ -2944,6 +2950,65 @@
+     return-void
+ .end method
+ 
++.method private updatePageDetected(Z)V
++    .locals 2
++
++    invoke-virtual {p0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->isSmartScanCapturing()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    return-void
++
++    :cond_0
++    const/4 v0, 0x0
++
++    if-eqz p1, :cond_1
++
++    iput v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mPageLostCount:I
++
++    goto :goto_0
++
++    # Do not hide the buttons when a single frame is missed
++    :cond_1
++    iget-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsPageDetected:Z
++
++    if-eqz v0, :cond_3
++
++    iget v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mPageLostCount:I
++
++    add-int/lit8 v0, v0, 0x1
++
++    iput v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mPageLostCount:I
++
++    const/4 v1, 0x3
++
++    if-ge v0, v1, :goto_0
++
++    return-void
++
++    :goto_0
++    iget-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsPageDetected:Z
++
++    if-eq v0, p1, :cond_3
++
++    iput-boolean p1, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsPageDetected:Z
++
++    iget-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsTextDetected:Z
++
++    if-nez v0, :cond_3
++
++    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIntelligentEventListener:Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager$IntelligentEventListener;
++
++    if-eqz v0, :cond_3
++
++    invoke-interface {v0, p1}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager$IntelligentEventListener;->onTextDetected(Z)V
++
++    :cond_3
++    return-void
++.end method
++
+ 
+ # virtual methods
+ .method public enableSceneDetection(Z)V
+@@ -4559,17 +4624,26 @@
+     return v1
+ 
+     :cond_2
+-    iget-object p0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
++    iget-object v2, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
+ 
+     sget-object v0, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->SCENE_OPTIMIZER:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
+ 
+-    invoke-interface {p0, v0}, Lcom/sec/android/app/camera/interfaces/CameraSettings;->get(Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;)I
++    invoke-interface {v2, v0}, Lcom/sec/android/app/camera/interfaces/CameraSettings;->get(Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;)I
+ 
+-    move-result p0
++    move-result v2
+ 
+     const/4 v0, 0x1
+ 
+-    if-ne p0, v0, :cond_3
++    if-eq v2, v0, :cond_scan
++
++    # Text and document scan need the scene detection too
++    invoke-direct {p0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->isScanEnabledInSettings()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_3
++
++    :cond_scan
+ 
+     return v0
+ 
+@@ -4744,7 +4818,11 @@
+     return p0
+ 
+     :cond_0
+-    iget-boolean p0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsTextDetected:Z
++    iget-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsTextDetected:Z
++
++    iget-boolean p0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsPageDetected:Z
++
++    or-int/2addr p0, v0
+ 
+     return p0
+ .end method
+@@ -5107,6 +5185,8 @@
+     return-void
+ 
+     :cond_5
++    invoke-direct {p0, p1}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->updatePageDetected(Z)V
++
+     invoke-virtual {p0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->isSmartScanCapturing()Z
+ 
+     move-result v0
+@@ -5215,6 +5295,24 @@
+ 
+     invoke-virtual {p0, v0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->enableSceneDetection(Z)V
+ 
++    # The driver does not tell if there is text, look for pages all the time
++    invoke-virtual {p0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->isSmartScanSupported()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_scan
++
++    invoke-direct {p0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->isScanEnabledInSettings()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_scan
++
++    const/4 v0, 0x1
++
++    invoke-virtual {p0, v0}, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->enableSmartScan(Z)V
++
++    :cond_scan
+     return-void
+ .end method
+ 
+@@ -5229,6 +5327,14 @@
+ 
+     iput-boolean p1, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsTextDetected:Z
+ 
++    iget-boolean v0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIsPageDetected:Z
++
++    if-eqz v0, :cond_page
++
++    return-void
++
++    :cond_page
++
+     iget-object p0, p0, Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager;->mIntelligentEventListener:Lcom/sec/android/app/camera/shootingmode/common/intelligentui/IntelligentManager$IntelligentEventListener;
+ 
+     invoke-static {p0}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;

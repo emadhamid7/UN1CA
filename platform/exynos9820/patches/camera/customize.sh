@@ -34,18 +34,26 @@ LOG_STEP_OUT
 # - libeden_wrapper_system/libsnap_aidl: S21 (p3sxxx) AI runtime, it still supports the older Exynos NPU (EDEN)
 LOG_STEP_IN "- Fixing document scan"
 DELETE_FROM_WORK_DIR "system" "system/lib64/libenn_wrapper_system.so"
-if grep -q "MLSCDetection" "$WORK_DIR/system/system/lib64/libDeepDocRectify.camera.samsung.so" 2> /dev/null; then
-    # The crop library needs a function the stock detector has under another name, see smartscan/libSmartScan.c
-    LOG "- Adding MLSCDetection to /system/system/lib64/libSmartScan.camera.samsung.so"
-    LC_ALL=C sed "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
-        "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
-    SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
+# The AI crop needs a model in the vendor which these devices do not have, it crashes the camera and the scanner.
+# Without this library they use the normal crop
+if [ -f "$WORK_DIR/system/system/lib64/libDeepDocRectify.camera.samsung.so" ]; then
+    DELETE_FROM_WORK_DIR "system" "system/lib64/libDeepDocRectify.camera.samsung.so"
 fi
+# The document scanner and the camera need functions the stock detector does not have, see smartscan/libSmartScan.c
+LOG "- Adding the new page detection functions to /system/system/lib64/libSmartScan.camera.samsung.so"
+# - It also has an AI check of the found page, turn it off as it crashes the camera: the library it needs
+#   (libDLInterface_hidl) is gone, and its error handling does not work with the newer libc++
+LC_ALL=C sed -e "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
+    -e "s/document_verifier_cnn\.tflite/document_verifier_off.tflite/g" \
+    "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
+SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
 if [ ! -f "$WORK_DIR/system/system/lib64/libSceneDetector_v1.camera.samsung.so" ]; then
     ADD_TO_WORK_DIR "r9qxxx" "system" "system/lib64/libSceneDetector_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
 fi
-for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1"; do
+# The apps can only open the libraries of this list
+for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1" "libAIQSolution_MPI" \
+        "libLocalTM_pcc" "libObjectDetector_v1" "libMultiFrameProcessing30" "libSwIsp_wrapper_v1"; do
     if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
         LOGW "File not found: /system/system/lib64/$f.camera.samsung.so"
     elif ! grep -q "^$f.camera.samsung.so" "$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt"; then
@@ -83,3 +91,11 @@ APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
 # The 8.5 camera also looks for 21:9 photo sizes, which are not in the feature files
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0004-Skip-missing-21-9-photo-sizes.patch"
+
+# Text and document scan, the camera driver does not tell if there is text
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0005-Scan-text-and-documents-without-the-camera-driver.patch"
+
+# The full screen size of the cropped front camera is not in the camera app
+APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+    "$MODPATH/SamsungCamera.apk/0006-Add-the-full-screen-size-of-the-front-camera.patch"

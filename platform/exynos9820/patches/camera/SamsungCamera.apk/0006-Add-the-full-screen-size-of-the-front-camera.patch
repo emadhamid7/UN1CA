@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Emad <198732144+emadhamid7@users.noreply.github.com>
+Date: Fri, 01 Jan 2027 23:40:00 +0530
+Subject: [PATCH] Add the full screen size of the front camera
+
+The camera crashes as it does not know the 3216x1528 photos of the S10/Note10 front camera.
+Use the place of 3216x1500, which no Exynos 9820/9825 device has.
+---
+diff --git a/smali_classes4/com/sec/android/app/camera/interfaces/Resolution.smali b/smali_classes4/com/sec/android/app/camera/interfaces/Resolution.smali
+index dce2e64..dc03d15 100644
+--- a/smali_classes4/com/sec/android/app/camera/interfaces/Resolution.smali
++++ b/smali_classes4/com/sec/android/app/camera/interfaces/Resolution.smali
+@@ -437,7 +437,7 @@
+ 
+ .field public static final enum RESOLUTION_3216X1488:Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
+-.field public static final enum RESOLUTION_3216X1500:Lcom/sec/android/app/camera/interfaces/Resolution;
++.field public static final enum RESOLUTION_3216X1528:Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
+ .field public static final enum RESOLUTION_3216X1808:Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
+@@ -2187,7 +2187,7 @@
+ 
+     aput-object v1, v0, v2
+ 
+-    sget-object v1, Lcom/sec/android/app/camera/interfaces/Resolution;->RESOLUTION_3216X1500:Lcom/sec/android/app/camera/interfaces/Resolution;
++    sget-object v1, Lcom/sec/android/app/camera/interfaces/Resolution;->RESOLUTION_3216X1528:Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
+     const/16 v2, 0xd3
+ 
+@@ -7029,11 +7029,13 @@
+ 
+     sput-object v73, Lcom/sec/android/app/camera/interfaces/Resolution;->RESOLUTION_3968X1852:Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
++    sget-object v79, Lcom/sec/android/app/camera/interfaces/AspectRatio;->RATIO_19x9:Lcom/sec/android/app/camera/interfaces/AspectRatio;
++
+     new-instance v73, Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
+-    const/16 v78, 0x5dc
++    const/16 v78, 0x5f8
+ 
+-    const-string v74, "RESOLUTION_3216X1500"
++    const-string v74, "RESOLUTION_3216X1528"
+ 
+     const/16 v75, 0xd3
+ 
+@@ -7043,7 +7045,9 @@
+ 
+     invoke-direct/range {v73 .. v80}, Lcom/sec/android/app/camera/interfaces/Resolution;-><init>(Ljava/lang/String;IIIILcom/sec/android/app/camera/interfaces/AspectRatio;I)V
+ 
+-    sput-object v73, Lcom/sec/android/app/camera/interfaces/Resolution;->RESOLUTION_3216X1500:Lcom/sec/android/app/camera/interfaces/Resolution;
++    sget-object v79, Lcom/sec/android/app/camera/interfaces/AspectRatio;->RATIO_19DOT3x9:Lcom/sec/android/app/camera/interfaces/AspectRatio;
++
++    sput-object v73, Lcom/sec/android/app/camera/interfaces/Resolution;->RESOLUTION_3216X1528:Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
+     new-instance v73, Lcom/sec/android/app/camera/interfaces/Resolution;
+ 
