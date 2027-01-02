@@ -1,4 +1,4 @@
-name: Get the S21 Ultra files
+name: Get the S22 Ultra files
 
 # Takes the files of the firmware out of Google Drive and puts them in a release,
 # to make the patches for it. Starts when this branch is pushed, or by hand
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { tag: files-g998b, model: G998B, pda: '', file: '', sdk: '35' }
+          - { tag: files-s908b-a14, model: S908B, pda: 'S908BXXSDEYB1', file: '', sdk: '34' }
     env:
       MODEL: ${{ matrix.model }}
       PDA: ${{ matrix.pda }}
