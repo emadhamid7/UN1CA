@@ -32,7 +32,16 @@ BUILD()
     cp -a "$OUTPUT_PATH/original/META-INF" "$OUTPUT_PATH/build/apk/META-INF"
 
     # Build APK with --shorten-resource-paths (https://developer.android.com/tools/aapt2#optimize_options)
-    EVAL "apktool -JXmx${HEAP_SIZE}m b -j \"$THREAD_COUNT\" -p \"$FRAMEWORK_DIR\" -srp \"$OUTPUT_PATH\"" || exit 1
+    local CMD="apktool -JXmx${HEAP_SIZE}m b -j \"$THREAD_COUNT\" -p \"$FRAMEWORK_DIR\" -srp \"$OUTPUT_PATH\""
+    local BUILD_LOG
+    if ! BUILD_LOG="$(eval "$CMD" 2>&1)"; then
+        # The patches can push a dex file over the limit of 65536 methods, move some classes to another one then
+        if [[ "$BUILD_LOG" == *"short value out of range"* ]]; then
+            LOG "- Too many methods in a dex file, splitting it"
+            EVAL "python3 \"$SRC_DIR/scripts/internal/split_dex.py\" \"$OUTPUT_PATH\"" || exit 1
+        fi
+        EVAL "$CMD" || exit 1
+    fi
 
     local FILE_NAME
     FILE_NAME="$(basename "$INPUT_FILE")"

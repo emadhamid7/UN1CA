@@ -269,9 +269,32 @@ def write_methods(flags, bits, hot, count):
 
 
 def dex_files(path):
+    """name -> (checksum in a profile, function which returns the dex)"""
+    r = {}
     with zipfile.ZipFile(path) as z:
-        return {i.filename: i.CRC for i in z.infolist() if i.filename.startswith("classes") and
-                i.filename.endswith(".dex")}
+        for i in z.infolist():
+            if not i.filename.startswith("classes") or not i.filename.endswith(".dex"):
+                continue
+            with z.open(i) as f:
+                container = f.read(8) == b"dex\n041\0"
+            if not container:
+                r[i.filename] = (i.CRC, lambda n=i.filename: read_dex(path, n))
+                continue
+            # A single file can hold all of the dex files since version 041, one after another. All of the offsets
+            # are from the start of the file
+            d, o, n = z.read(i), 0, 0
+            while o < len(d):
+                size, header = struct.unpack_from("<II", d, o + 0x20)
+                r["classes%s.dex" % (n + 1 if n else "")] = (
+                    (i.CRC + n) & 0xffffffff, lambda o=o, h=header, d=d: d[o:o + h] + d[h:])
+                o += size
+                n += 1
+    return r
+
+
+def read_dex(path, name):
+    with zipfile.ZipFile(path) as z:
+        return z.read(name)
 
 
 def update(profile, archives):
@@ -290,13 +313,12 @@ def update(profile, archives):
         stock, new = archives[name]
         if not os.path.isfile(stock) or not os.path.isfile(new):
             continue
-        ncrc = dex_files(new).get(dex)
-        if ncrc is None or ncrc == crc:
+        olds, news = dex_files(stock), dex_files(new)
+        if dex not in news or news[dex][0] == crc:
             continue
-        with zipfile.ZipFile(stock) as a, zipfile.ZipFile(new) as b:
-            if a.getinfo(dex).CRC != crc:
-                raise ValueError("%s is not the stock file of this profile" % name)
-            pairs[key] = (Dex(a.read(dex)), Dex(b.read(dex)), ncrc)
+        if dex not in olds or olds[dex][0] != crc:
+            raise ValueError("%s is not the stock file of this profile" % name)
+        pairs[key] = (Dex(olds[dex][1]()), Dex(news[dex][1]()), news[dex][0])
     if not pairs:
         return None
     sections, kept, lost = convert(sections, pairs)
