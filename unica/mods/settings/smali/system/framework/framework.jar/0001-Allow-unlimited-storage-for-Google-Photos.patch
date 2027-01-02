@@ -6,7 +6,7 @@ Subject: [PATCH] Allow unlimited storage for Google Photos
 ---
 
 diff --git a/smali/android/app/ApplicationPackageManager.smali b/smali/android/app/ApplicationPackageManager.smali
-index 0741f09..82d8132 100644
+index 2ed27c5..be16c5a 100644
 --- a/smali/android/app/ApplicationPackageManager.smali
 +++ b/smali/android/app/ApplicationPackageManager.smali
 @@ -30,6 +30,8 @@
@@ -18,14 +18,13 @@ index 0741f09..82d8132 100644
  .field public static final blacklist PERMISSION_CONTROLLER_RESOURCE_PACKAGE:Ljava/lang/String; = "com.android.permissioncontroller"
  
  .field private static final greylist-max-o TAG:Ljava/lang/String; = "ApplicationPackageManager"
-@@ -193,9 +195,25 @@
+@@ -193,7 +195,23 @@
  .end method
  
  .method static constructor blacklist <clinit>()V
 -    .locals 3
 +    .locals 5
- 
-     .line 216
++
 +    const-string v0, "com.google.android.apps.photos.NEXUS_PRELOAD"
 +
 +    const-string v1, "com.google.android.apps.photos.nexus_preload"
@@ -41,14 +40,13 @@ index 0741f09..82d8132 100644
 +    move-result-object v0
 +
 +    sput-object v0, Landroid/app/ApplicationPackageManager;->FEATURES_NEXUS:[Ljava/lang/String;
-+
+ 
      new-instance v0, Landroid/util/ArrayMap;
  
-     invoke-direct {v0}, Landroid/util/ArrayMap;-><init>()V
-@@ -12038,6 +12056,45 @@
-     .param p2, "version"    # I
+@@ -9981,6 +9999,45 @@
+ .method public whitelist hasSystemFeature(Ljava/lang/String;I)Z
+     .locals 2
  
-     .line 859
 +    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;
 +
 +    move-result-object v0
@@ -93,3 +91,4 @@ index 0741f09..82d8132 100644
      move-result v0
 -- 
 2.43.0
+

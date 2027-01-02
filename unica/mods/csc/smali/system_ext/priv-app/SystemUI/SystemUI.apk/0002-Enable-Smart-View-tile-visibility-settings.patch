@@ -8,18 +8,18 @@ Subject: [PATCH] Enable Smart View tile visibility settings
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/smali/com/android/systemui/QpRune.smali b/smali/com/android/systemui/QpRune.smali
-index 3de97a8..cf99ac3 100644
+index 2ef46db..8d1b5dd 100644
 --- a/smali/com/android/systemui/QpRune.smali
 +++ b/smali/com/android/systemui/QpRune.smali
-@@ -405,7 +405,7 @@
-     .line 159
-     .line 160
-     .line 161
+@@ -244,7 +244,7 @@
+ 
+     invoke-virtual {v0, v3, v2}, Lcom/samsung/android/feature/SemCscFeature;->getBoolean(Ljava/lang/String;Z)Z
+ 
 -    move-result v0
 +    const/4 v0, 0x1
  
-     .line 162
      sput-boolean v0, Lcom/android/systemui/QpRune;->QUICK_HIDE_TILE_FROM_BAR:Z
+ 
 -- 
 2.43.0
 

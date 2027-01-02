@@ -51,31 +51,31 @@ index cfa4560..87df210 100644
      <include android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/qs_carrier_margin_width" layout="@layout/mobile_signal_group" />
  </com.android.systemui.shade.carrier.ShadeCarrier>
 diff --git a/smali/com/android/keyguard/CarrierText.smali b/smali/com/android/keyguard/CarrierText.smali
-index 8e5ecad..7e85ad5 100644
+index c8e4827..3938c5a 100644
 --- a/smali/com/android/keyguard/CarrierText.smali
 +++ b/smali/com/android/keyguard/CarrierText.smali
-@@ -122,7 +122,7 @@
+@@ -105,7 +105,7 @@
  
-     .line 5
-     .line 6
+     if-nez p2, :cond_0
+ 
 -    sget-object p1, Landroid/text/TextUtils$TruncateAt;->MARQUEE:Landroid/text/TextUtils$TruncateAt;
 +    sget-object p1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
  
-     .line 7
-     .line 8
+     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+ 
 diff --git a/smali_classes2/com/android/systemui/statusbar/phone/SwitchableDoubleShadowTextView.smali b/smali_classes2/com/android/systemui/statusbar/phone/SwitchableDoubleShadowTextView.smali
-index 6de50cc..f46fc8d 100644
+index a732d44..a57ffc7 100644
 --- a/smali_classes2/com/android/systemui/statusbar/phone/SwitchableDoubleShadowTextView.smali
 +++ b/smali_classes2/com/android/systemui/statusbar/phone/SwitchableDoubleShadowTextView.smali
-@@ -410,7 +410,7 @@
+@@ -337,7 +337,7 @@
  
-     .line 12
-     .line 13
+     if-eqz p1, :cond_1
+ 
 -    sget-object p1, Landroid/text/TextUtils$TruncateAt;->MARQUEE:Landroid/text/TextUtils$TruncateAt;
 +    sget-object p1, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
  
-     .line 14
-     .line 15
+     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+ 
 -- 
 2.43.0
 

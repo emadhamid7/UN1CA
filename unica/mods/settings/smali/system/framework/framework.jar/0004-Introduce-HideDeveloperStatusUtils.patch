@@ -6,13 +6,13 @@ Subject: [PATCH] Introduce HideDeveloperStatusUtils
 ---
 
 diff --git a/smali_classes3/android/provider/Settings$Global.smali b/smali_classes3/android/provider/Settings$Global.smali
-index 30b5f70..266aae3 100644
+index e5f1ff8..8d0e6af 100644
 --- a/smali_classes3/android/provider/Settings$Global.smali
 +++ b/smali_classes3/android/provider/Settings$Global.smali
-@@ -4329,6 +4329,23 @@
-     .param p2, "userHandle"    # I
+@@ -4231,6 +4231,23 @@
+ .method public static greylist-max-r getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;
+     .locals 3
  
-     .line 23411
 +    if-eqz p0, :unica_0
 +
 +    invoke-virtual {p0}, Landroid/content/ContentResolver;->getPackageName()Ljava/lang/String;
@@ -570,3 +570,4 @@ index 0000000..7126a14
 +.end method
 -- 
 2.43.0
+

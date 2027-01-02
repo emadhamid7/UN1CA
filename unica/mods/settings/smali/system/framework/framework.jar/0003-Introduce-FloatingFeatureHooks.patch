@@ -6,13 +6,13 @@ Subject: [PATCH] Introduce FloatingFeatureHooks
 ---
 
 diff --git a/smali_classes5/com/samsung/android/feature/SemFloatingFeature.smali b/smali_classes5/com/samsung/android/feature/SemFloatingFeature.smali
-index 6d5dd93..5c80ac0 100644
+index 8a5dc15..a2daf33 100644
 --- a/smali_classes5/com/samsung/android/feature/SemFloatingFeature.smali
 +++ b/smali_classes5/com/samsung/android/feature/SemFloatingFeature.smali
-@@ -695,6 +695,21 @@
-     .param p1, "tag"    # Ljava/lang/String;
+@@ -559,6 +559,21 @@
+ .method public whitelist getBoolean(Ljava/lang/String;)Z
+     .locals 2
  
-     .line 106
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;
@@ -31,10 +31,10 @@ index 6d5dd93..5c80ac0 100644
      const/4 v0, 0x0
  
      if-nez p1, :cond_0
-@@ -740,6 +755,21 @@
+@@ -596,6 +611,21 @@
+     .annotation runtime Ljava/lang/Deprecated;
      .end annotation
  
-     .line 126
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;
@@ -53,10 +53,10 @@ index 6d5dd93..5c80ac0 100644
      new-instance v0, Ljava/lang/StringBuilder;
  
      invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-@@ -811,6 +841,21 @@
-     .param p1, "tag"    # Ljava/lang/String;
+@@ -659,6 +689,21 @@
+ .method public whitelist getInt(Ljava/lang/String;)I
+     .locals 5
  
-     .line 203
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
@@ -75,10 +75,10 @@ index 6d5dd93..5c80ac0 100644
      const/4 v0, -0x1
  
      if-nez p1, :cond_0
-@@ -881,6 +926,21 @@
+@@ -715,6 +760,21 @@
+     .annotation runtime Ljava/lang/Deprecated;
      .end annotation
  
-     .line 252
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
@@ -97,10 +97,10 @@ index 6d5dd93..5c80ac0 100644
      new-instance v0, Ljava/lang/StringBuilder;
  
      invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-@@ -1000,6 +1060,17 @@
-     .param p1, "tag"    # Ljava/lang/String;
+@@ -815,6 +875,17 @@
+ .method public whitelist getString(Ljava/lang/String;)Ljava/lang/String;
+     .locals 2
  
-     .line 147
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
@@ -115,10 +115,10 @@ index 6d5dd93..5c80ac0 100644
      const-string v0, ""
  
      if-nez p1, :cond_0
-@@ -1043,6 +1114,17 @@
+@@ -850,6 +921,17 @@
+     .annotation runtime Ljava/lang/Deprecated;
      .end annotation
  
-     .line 170
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
@@ -535,3 +535,4 @@ index 0000000..c8afba5
 +.end method
 -- 
 2.43.0
+

@@ -1102,24 +1102,24 @@ index 0000000..0f5a715
 +    return-void
 +.end method
 diff --git a/smali_classes3/com/android/server/policy/KeyCustomizationInfoManager.smali b/smali_classes3/com/android/server/policy/KeyCustomizationInfoManager.smali
-index 2f4f540..4afdad1 100644
+index 32ce79c..f2cd9bb 100644
 --- a/smali_classes3/com/android/server/policy/KeyCustomizationInfoManager.smali
 +++ b/smali_classes3/com/android/server/policy/KeyCustomizationInfoManager.smali
-@@ -2755,6 +2755,9 @@
+@@ -2505,6 +2505,9 @@
  
      move-result p0
  
 +    # Side key long press is no longer configurable: always the power menu
 +    const/4 p0, 0x1
 +
-     .line 924
      new-instance v0, Ljava/lang/StringBuilder;
  
+     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 diff --git a/smali_classes3/com/android/server/policy/PhoneWindowManager.smali b/smali_classes3/com/android/server/policy/PhoneWindowManager.smali
-index a4abca6..78397cb 100644
+index ee67b2d..f307d52 100644
 --- a/smali_classes3/com/android/server/policy/PhoneWindowManager.smali
 +++ b/smali_classes3/com/android/server/policy/PhoneWindowManager.smali
-@@ -10541,6 +10541,22 @@
+@@ -9506,6 +9506,22 @@
  .method public interceptKeyBeforeQueueing(Landroid/view/KeyEvent;I)I
      .locals 31
  

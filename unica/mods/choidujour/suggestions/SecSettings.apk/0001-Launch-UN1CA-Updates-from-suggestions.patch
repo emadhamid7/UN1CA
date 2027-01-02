@@ -8,20 +8,18 @@ Subject: [PATCH] Launch UN1CA Updates from suggestions
  1 file changed, 32 insertions(+), 2 deletions(-)
 
 diff --git a/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali b/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-index b290421..fe882b1 100644
+index 69a5d01..d43cfca 100644
 --- a/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
 +++ b/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-@@ -16,13 +16,43 @@
+@@ -15,11 +15,41 @@
  
  # virtual methods
  .method public onCreate(Landroid/os/Bundle;)V
 -    .locals 0
 +    .locals 4
  
-     .line 938
      invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
  
-     .line 939
 -    invoke-static {p0}, Lcom/samsung/android/settings/softwareupdate/SoftwareUpdateUtils;->sendBroadcast(Landroid/content/Context;)V
 +    const-string v0, "io.mesalabs.choidujour"
 +
@@ -55,8 +53,8 @@ index b290421..fe882b1 100644
 +
 +    :unica_0
  
-     .line 940
      invoke-virtual {p0}, Landroid/app/Activity;->finish()V
+ 
 -- 
 2.43.0
 

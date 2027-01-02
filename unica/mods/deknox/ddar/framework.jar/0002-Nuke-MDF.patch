@@ -6,10 +6,10 @@ Subject: [PATCH] Disable MDF
 ---
 
 diff --git a/smali_classes5/com/samsung/android/security/mdf/MdfUtils.smali b/smali_classes5/com/samsung/android/security/mdf/MdfUtils.smali
-index efebb69..856221b 100644
+index b07b3e4..a26db45 100644
 --- a/smali_classes5/com/samsung/android/security/mdf/MdfUtils.smali
 +++ b/smali_classes5/com/samsung/android/security/mdf/MdfUtils.smali
-@@ -1688,24 +1688,55 @@
+@@ -1387,22 +1387,52 @@
      return v2
  .end method
  
@@ -67,9 +67,7 @@ index efebb69..856221b 100644
 +    return v0
  .end method
  
-+
  .method public static blacklist logMdf(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/String;)V
-     .locals 6
-     .param p0, "logMessage"    # Ljava/lang/String;
 -- 
 2.43.0
+

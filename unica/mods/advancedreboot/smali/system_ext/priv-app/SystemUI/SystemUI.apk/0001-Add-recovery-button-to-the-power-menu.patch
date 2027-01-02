@@ -6,10 +6,10 @@ Subject: [PATCH] Add recovery button to the power menu
 ---
 
 diff --git a/smali/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali b/smali/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-index b46be7d..ff5009a 100644
+index 0393f55..a3be399 100644
 --- a/smali/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 +++ b/smali/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-@@ -55,6 +55,95 @@
+@@ -41,6 +41,95 @@
  
  
  # virtual methods
@@ -105,7 +105,7 @@ index b46be7d..ff5009a 100644
  .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
      .locals 14
  
-@@ -217,6 +306,21 @@
+@@ -134,6 +223,21 @@
      :goto_1
      packed-switch v2, :pswitch_data_0
  
@@ -124,9 +124,9 @@ index b46be7d..ff5009a 100644
 +    return-object v0
 +
 +    :unica_9
-     .line 70
-     .line 71
-     .line 72
+     iget-object v0, v0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mDecoratedFactory:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;
+ 
+     invoke-interface {v0, p1, v1}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;->createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
 new file mode 100644
 index 0000000..a5b4715
@@ -289,3 +289,4 @@ index 0000000..a5b4715
 +.end method
 -- 
 2.43.0
+

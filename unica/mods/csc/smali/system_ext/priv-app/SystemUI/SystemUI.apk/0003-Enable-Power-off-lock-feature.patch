@@ -1,0 +1,33 @@
+From c658393479b90e2f145ca9a05865f1018363c223 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 19:04:20 +0530
+Subject: [PATCH] Enable Power off lock feature
+
+---
+ .../presentation/features/GlobalActionFeatures.smali   | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/smali/com/android/systemui/globalactions/presentation/features/GlobalActionFeatures.smali b/smali/com/android/systemui/globalactions/presentation/features/GlobalActionFeatures.smali
+index 47fa1a3..d384a98 100644
+--- a/smali/com/android/systemui/globalactions/presentation/features/GlobalActionFeatures.smali
++++ b/smali/com/android/systemui/globalactions/presentation/features/GlobalActionFeatures.smali
+@@ -357,15 +357,7 @@
+ 
+     if-eqz v0, :cond_f
+ 
+-    invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
+-
+-    move-result-object v0
+-
+-    const-string v1, "CscFeature_SystemUI_SupportPowerOffLock"
+-
+-    invoke-virtual {v0, v1}, Lcom/samsung/android/feature/SemCscFeature;->getBoolean(Ljava/lang/String;)Z
+-
+-    move-result v0
++    const/4 v0, 0x1
+ 
+     goto/16 :goto_4
+ 
+-- 
+2.43.0
+

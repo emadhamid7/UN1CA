@@ -9,13 +9,13 @@ Subject: [PATCH] Disable ACH ringtone support
  2 files changed, 15 insertions(+), 13 deletions(-)
 
 diff --git a/smali_classes5/com/samsung/android/audio/Rune.smali b/smali_classes5/com/samsung/android/audio/Rune.smali
-index 7bd23de..37fe289 100644
+index ae1fc24..0f01036 100644
 --- a/smali_classes5/com/samsung/android/audio/Rune.smali
 +++ b/smali_classes5/com/samsung/android/audio/Rune.smali
-@@ -452,9 +452,11 @@
+@@ -443,9 +443,11 @@
+ 
      sput-boolean v2, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_SOUND_THEME:Z
  
-     .line 78
 -    const-string v0, "ACH"
 +    const-string v0, ""
  
@@ -27,11 +27,11 @@ index 7bd23de..37fe289 100644
      move-result v0
  
 diff --git a/smali_classes5/com/samsung/android/vibrator/VibRune.smali b/smali_classes5/com/samsung/android/vibrator/VibRune.smali
-index 2253e26..46bc62c 100644
+index 2db9c62..e828c77 100644
 --- a/smali_classes5/com/samsung/android/vibrator/VibRune.smali
 +++ b/smali_classes5/com/samsung/android/vibrator/VibRune.smali
-@@ -84,7 +84,9 @@
-     .line 44
+@@ -81,7 +81,9 @@
+ 
      const-string v1, "ACH"
  
 -    invoke-virtual {v1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -41,7 +41,7 @@ index 2253e26..46bc62c 100644
  
      move-result v1
  
-@@ -95,9 +97,9 @@
+@@ -91,9 +93,9 @@
  
      move-result-object v1
  
@@ -53,7 +53,7 @@ index 2253e26..46bc62c 100644
  
      move-result v1
  
-@@ -108,15 +110,15 @@
+@@ -103,15 +105,15 @@
  
      move-result-object v1
  
@@ -73,7 +73,7 @@ index 2253e26..46bc62c 100644
  
      move-result v1
  
-@@ -127,11 +129,9 @@
+@@ -121,11 +123,9 @@
  
      move-result-object v1
  
@@ -89,3 +89,4 @@ index 2253e26..46bc62c 100644
  
 -- 
 2.43.0
+

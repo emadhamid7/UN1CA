@@ -8,106 +8,58 @@ Subject: [PATCH] Allow custom booster thresholds values
  1 file changed, 12 insertions(+), 48 deletions(-)
 
 diff --git a/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali b/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali
-index bce9924..8f6c2ac 100644
+index 9c1b3d0..4113a75 100644
 --- a/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali
 +++ b/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali
-@@ -276,85 +276,49 @@
+@@ -181,11 +181,11 @@
  .end method
  
  .method public getBoosterThresholds()[I
 -    .locals 2
 +    .locals 3
  
-     .line 1
 -    const-string p0, "0"
 +    const-string v0, "CONFIG_DATA_ACTIVITY_AFFINITY_BOOSTER_THRESHOLD"
  
--    .line 2
--    .line 3
 -    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 +    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
--    .line 4
--    .line 5
--    .line 6
      move-result v0
  
--    .line 7
-     mul-int/lit16 v0, v0, 0x400
+@@ -195,7 +195,7 @@
  
--    .line 8
--    .line 9
-     mul-int/lit16 v0, v0, 0x400
- 
--    .line 10
--    .line 11
      div-int/lit8 v0, v0, 0x8
  
--    .line 12
--    .line 13
 -    const-string v1, "100"
 +    const-string v1, "CONFIG_CPU_CSTATE_DISABLE_THRESHOLD"
  
--    .line 14
--    .line 15
      invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
--    .line 16
--    .line 17
--    .line 18
-     move-result v1
+@@ -207,17 +207,19 @@
  
--    .line 19
-     mul-int/lit16 v1, v1, 0x400
- 
--    .line 20
--    .line 21
-     mul-int/lit16 v1, v1, 0x400
- 
--    .line 22
--    .line 23
      div-int/lit8 v1, v1, 0x8
  
--    .line 24
--    .line 25
 -    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 +    const-string v2, "CONFIG_L1SS_DISABLE_THRESHOLD"
  
--    .line 26
--    .line 27
--    .line 28
 -    move-result p0
 +    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
- 
--    .line 29
--    mul-int/lit16 p0, p0, 0x400
++
 +    move-result v2
  
--    .line 30
--    .line 31
 -    mul-int/lit16 p0, p0, 0x400
 +    mul-int/lit16 v2, v2, 0x400
  
--    .line 32
--    .line 33
--    div-int/lit8 p0, p0, 0x8
+-    mul-int/lit16 p0, p0, 0x400
 +    mul-int/lit16 v2, v2, 0x400
  
--    .line 34
--    .line 35
--    filled-new-array {v0, v1, p0}, [I
+-    div-int/lit8 p0, p0, 0x8
 +    div-int/lit8 v2, v2, 0x8
-+
+ 
+-    filled-new-array {v0, v1, p0}, [I
 +    filled-new-array {v0, v1, v2}, [I
  
--    .line 36
--    .line 37
--    .line 38
      move-result-object p0
- 
--    .line 39
-     return-object p0
- .end method
  
 -- 
 2.43.0

@@ -8,22 +8,22 @@ Subject: [PATCH] Enable dynamic resolution control
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/smali_classes5/com/samsung/android/rune/CoreRune.smali b/smali_classes5/com/samsung/android/rune/CoreRune.smali
-index f79e04b..4ff2b94 100644
+index d8c582f..4cb4d28 100644
 --- a/smali_classes5/com/samsung/android/rune/CoreRune.smali
 +++ b/smali_classes5/com/samsung/android/rune/CoreRune.smali
-@@ -3441,7 +3441,7 @@
+@@ -3317,7 +3317,7 @@
+ 
      if-eqz v9, :cond_1c
  
-     .line 1183
 -    invoke-virtual {v10, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +    invoke-virtual {v10, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  
      move-result v11
  
-@@ -4110,7 +4110,7 @@
+@@ -3904,7 +3904,7 @@
+ 
      nop
  
-     .line 1782
 -    invoke-virtual {v10, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +    invoke-virtual {v10, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  

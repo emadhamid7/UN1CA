@@ -8,34 +8,29 @@ Subject: [PATCH] Adjust stepX in MultiWaveAreaTrackRenderer
  1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/smali/com/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer.smali b/smali/com/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer.smali
-index bc900aa..bab4661 100644
+index f09dc42..6d35755 100644
 --- a/smali/com/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer.smali
 +++ b/smali/com/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer.smali
-@@ -65,19 +65,21 @@
+@@ -51,13 +51,15 @@
  
-     .line 6
-     .line 7
+     iput p1, p0, Lcom/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer;->numWaves:I
+ 
 -    const/4 p2, 0x3
 +    const/4 p1, 0x3
  
-     .line 8
 -    iput p2, p0, Lcom/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer;->cycleCount:I
 +    iput p1, p0, Lcom/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer;->cycleCount:I
  
-     .line 9
-     .line 10
 -    const p2, -0x43333333    # -0.025f
 +    const p1, -0x43333333    # -0.025f
  
-     .line 11
-     .line 12
-     .line 13
 -    iput p2, p0, Lcom/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer;->phaseShift:F
 +    iput p1, p0, Lcom/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer;->phaseShift:F
 +
 +    const/16 p1, 0xa
  
-     .line 14
-     .line 15
+     iput p1, p0, Lcom/android/systemui/media/audiovisseekbar/renderer/track/auto/MultiWaveAreaTrackRenderer;->stepX:I
+ 
 -- 
 2.43.0
+

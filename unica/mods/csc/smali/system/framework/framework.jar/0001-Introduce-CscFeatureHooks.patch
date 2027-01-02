@@ -1,15 +1,20 @@
-From 8f3aae194f364270111c25e178c30452d6f16cf4 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Fri, 17 Oct 2025 11:57:50 +0200
+From 5115bc3c36ab605a7e236789195d08e2c67c155a Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 18:51:46 +0530
 Subject: [PATCH] Introduce CscFeatureHooks
 
 ---
+ .../android/os/SemSystemProperties.smali      |   6 +
+ .../android/feature/SemCscFeature.smali       |  82 ++++
+ .../io/mesalabs/unica/CscFeatureHooks.smali   | 380 ++++++++++++++++++
+ 3 files changed, 468 insertions(+)
+ create mode 100644 smali_classes6/io/mesalabs/unica/CscFeatureHooks.smali
 
 diff --git a/smali_classes3/android/os/SemSystemProperties.smali b/smali_classes3/android/os/SemSystemProperties.smali
-index fcb23e2..5305764 100644
+index 3770714..44a39b4 100644
 --- a/smali_classes3/android/os/SemSystemProperties.smali
 +++ b/smali_classes3/android/os/SemSystemProperties.smali
-@@ -55,6 +55,15 @@
+@@ -45,6 +45,11 @@
  .method public static whitelist getCountryCode()Ljava/lang/String;
      .locals 2
  
@@ -17,15 +22,11 @@ index fcb23e2..5305764 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :unica_7
-+
-+    goto :goto_0
-+
-+    :unica_7
-     .line 146
++    if-nez v0, :unica_8
      const-string/jumbo v0, "ro.csc.country_code"
  
-@@ -64,6 +73,7 @@
+     const-string v1, ""
+@@ -53,6 +58,7 @@
  
      move-result-object v0
  
@@ -34,13 +35,13 @@ index fcb23e2..5305764 100644
  .end method
  
 diff --git a/smali_classes5/com/samsung/android/feature/SemCscFeature.smali b/smali_classes5/com/samsung/android/feature/SemCscFeature.smali
-index f64e9da..32fc274 100644
+index a6da092..76fd05b 100644
 --- a/smali_classes5/com/samsung/android/feature/SemCscFeature.smali
 +++ b/smali_classes5/com/samsung/android/feature/SemCscFeature.smali
-@@ -3368,6 +3368,21 @@
-     .param p1, "tag"    # Ljava/lang/String;
+@@ -2725,6 +2725,21 @@
+ .method public whitelist getBoolean(Ljava/lang/String;)Z
+     .locals 2
  
-     .line 231
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;
@@ -59,10 +60,10 @@ index f64e9da..32fc274 100644
      const/4 v0, 0x0
  
      :try_start_0
-@@ -3412,6 +3427,21 @@
-     .param p2, "defaultValue"    # Z
+@@ -2758,6 +2773,21 @@
+ .method public whitelist getBoolean(Ljava/lang/String;Z)Z
+     .locals 2
  
-     .line 253
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;
@@ -81,10 +82,10 @@ index f64e9da..32fc274 100644
      :try_start_0
      iget-object v0, p0, Lcom/samsung/android/feature/SemCscFeature;->mFeatureList:Ljava/util/Hashtable;
  
-@@ -3480,6 +3510,21 @@
-     .param p1, "tag"    # Ljava/lang/String;
+@@ -2809,6 +2839,21 @@
+ .method public whitelist getInt(Ljava/lang/String;)I
+     .locals 2
  
-     .line 332
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
@@ -103,10 +104,10 @@ index f64e9da..32fc274 100644
      const/4 v0, -0x1
  
      :try_start_0
-@@ -3524,6 +3569,21 @@
-     .param p2, "defaultValue"    # I
+@@ -2842,6 +2887,21 @@
+ .method public whitelist getInt(Ljava/lang/String;I)I
+     .locals 2
  
-     .line 368
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
@@ -125,10 +126,10 @@ index f64e9da..32fc274 100644
      :try_start_0
      iget-object v0, p0, Lcom/samsung/android/feature/SemCscFeature;->mFeatureList:Ljava/util/Hashtable;
  
-@@ -3644,6 +3704,17 @@
-     .param p1, "tag"    # Ljava/lang/String;
+@@ -2933,6 +2993,17 @@
+ .method public whitelist getString(Ljava/lang/String;)Ljava/lang/String;
+     .locals 2
  
-     .line 275
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
@@ -143,10 +144,10 @@ index f64e9da..32fc274 100644
      const-string v0, ""
  
      :try_start_0
-@@ -3684,6 +3755,17 @@
-     .param p2, "defaultValue"    # Ljava/lang/String;
+@@ -2962,6 +3033,17 @@
+ .method public whitelist getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     .locals 1
  
-     .line 298
 +    if-eqz p1, :unica_0
 +
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
@@ -549,3 +550,4 @@ index 0000000..37d44bd
 +.end method
 -- 
 2.43.0
+

@@ -11,11 +11,11 @@ Subject: [PATCH] Add back right cutout support
  create mode 100644 smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout.smali
 
 diff --git a/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali b/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali
-index 5207fab..0f40e2b 100644
+index edfdc5a..e64db1e 100644
 --- a/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali
 +++ b/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenAlgorithm.smali
-@@ -639,3 +639,50 @@
-     .line 1
+@@ -385,3 +385,50 @@
+ 
      return-void
  .end method
 +
@@ -318,31 +318,31 @@ index 0000000..1fd07f0
 +    return-object v0
 +.end method
 diff --git a/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenPresenter.smali b/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenPresenter.smali
-index 68a041b..36079b0 100644
+index e0c142f..f532926 100644
 --- a/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenPresenter.smali
 +++ b/smali_classes2/com/android/systemui/statusbar/phone/IndicatorGardenPresenter.smali
-@@ -105,7 +105,9 @@
+@@ -66,7 +66,9 @@
+     goto :goto_0
  
-     .line 39
      :cond_1
 -    iget-object p3, p3, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;->indicatorGardenAlgorithmNoCutout:Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;
 +    invoke-static {p3}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout;->get(Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;)Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;
 +
 +    move-result-object p3
  
-     .line 40
-     .line 41
-@@ -874,7 +876,9 @@
+     :goto_0
+     iput-object p3, p0, Lcom/android/systemui/statusbar/phone/IndicatorGardenPresenter;->gardenAlgorithm:Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;
+@@ -441,7 +443,9 @@
+     goto :goto_0
  
-     .line 49
      :cond_1
 -    iget-object p2, p2, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;->indicatorGardenAlgorithmNoCutout:Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmNoCutout;
 +    invoke-static {p2}, Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmRightCutout;->get(Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithmFactory;)Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;
 +
 +    move-result-object p2
  
-     .line 50
-     .line 51
+     :goto_0
+     iput-object p2, p0, Lcom/android/systemui/statusbar/phone/IndicatorGardenPresenter;->gardenAlgorithm:Lcom/android/systemui/statusbar/phone/IndicatorGardenAlgorithm;
 -- 
 2.43.0
 

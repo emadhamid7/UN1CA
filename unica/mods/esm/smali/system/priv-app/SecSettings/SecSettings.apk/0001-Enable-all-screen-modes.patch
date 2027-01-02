@@ -8,11 +8,11 @@ Subject: [PATCH] Expose all AMOLED screen mode options
  1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
-index d92a7bb..8b54eb7 100644
+index 96393d6..ac824d0 100644
 --- a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
 +++ b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
-@@ -2361,11 +2361,29 @@
-     .line 693
+@@ -2125,9 +2125,27 @@
+ 
      iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
  
 -    sget v1, Lcom/android/settings/R$string;->sec_screen_mode_wcg_vivid:I
@@ -20,8 +20,7 @@ index d92a7bb..8b54eb7 100644
  
 -    invoke-virtual {v0, v1, v5}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
 +    invoke-virtual {v0, v6, v5}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
- 
-     .line 694
++
 +    iget-object v0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
 +
 +    sget v6, Lcom/android/settings/R$string;->sec_screen_mode_premium_movie:I
@@ -39,10 +38,9 @@ index d92a7bb..8b54eb7 100644
 +    sget v6, Lcom/android/settings/R$string;->sec_screen_mode_basic:I
 +
 +    invoke-virtual {v0, v6, v4}, Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;->addItem(II)V
-+
+ 
      iget-object p0, p0, Lcom/samsung/android/settings/display/NewModePreview;->mScreenModeItems:Lcom/samsung/android/settings/display/NewModePreview$ScreenModeItems;
  
-     sget v0, Lcom/android/settings/R$string;->sec_screen_mode_wcg_natural:I
 -- 
 2.43.0
 

@@ -6,10 +6,10 @@ Subject: [PATCH] Introduce PlayIntegrityHooks
 ---
 
 diff --git a/smali_classes3/com/android/server/wm/ActivityTaskManagerService.smali b/smali_classes3/com/android/server/wm/ActivityTaskManagerService.smali
-index 9165429..cca0669 100644
+index 8db3367..7962561 100644
 --- a/smali_classes3/com/android/server/wm/ActivityTaskManagerService.smali
 +++ b/smali_classes3/com/android/server/wm/ActivityTaskManagerService.smali
-@@ -7774,11 +7774,20 @@
+@@ -7021,10 +7021,19 @@
  .method public getFocusedRootTaskInfo()Landroid/app/ActivityTaskManager$RootTaskInfo;
      .locals 4
  
@@ -23,14 +23,13 @@ index 9165429..cca0669 100644
 +
      const-string v0, "getFocusedRootTaskInfo()"
  
-     .line 2697
      invoke-static {v0}, Lcom/android/server/wm/ActivityTaskManagerService;->enforceTaskPermission(Ljava/lang/String;)V
  
 +    :unica_2
-     .line 2698
      invoke-static {}, Landroid/os/Binder;->clearCallingIdentity()J
  
-@@ -15122,11 +15131,20 @@
+     move-result-wide v0
+@@ -13704,10 +13713,19 @@
  .method public registerTaskStackListener(Landroid/app/ITaskStackListener;)V
      .locals 1
  
@@ -44,12 +43,12 @@ index 9165429..cca0669 100644
 +
      const-string/jumbo v0, "registerTaskStackListener()"
  
-     .line 4051
      invoke-static {v0}, Lcom/android/server/wm/ActivityTaskManagerService;->enforceTaskPermission(Ljava/lang/String;)V
  
 +    :unica_3
-     .line 4052
      iget-object p0, p0, Lcom/android/server/wm/ActivityTaskManagerService;->mTaskChangeNotificationController:Lcom/android/server/wm/TaskChangeNotificationController;
  
+     invoke-virtual {p0, p1}, Lcom/android/server/wm/TaskChangeNotificationController;->registerTaskStackListener(Landroid/app/ITaskStackListener;)V
 -- 
 2.43.0
+

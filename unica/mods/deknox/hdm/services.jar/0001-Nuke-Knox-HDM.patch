@@ -8,24 +8,24 @@ Subject: [PATCH] Nuke HDM
  1 file changed, 8 deletions(-)
 
 diff --git a/smali_classes2/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali b/smali_classes2/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali
-index ff4b32d..0df09c9 100644
+index e0b9172..03a6628 100644
 --- a/smali_classes2/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali
 +++ b/smali_classes2/com/android/server/enterprise/EnterpriseDeviceManagerServiceImpl.smali
-@@ -637,15 +637,7 @@
-     const-string v2, "edm_proxy"
+@@ -557,14 +557,6 @@
  
      invoke-virtual {p1, v2, v1}, Lcom/android/server/enterprise/EnterpriseDeviceManagerServiceImpl$Injector;->serviceManagerAddService(Ljava/lang/String;Landroid/os/IBinder;)V
--
+ 
 -    const-string v1, "hdm_service"
 -
-     .line 2397
 -    invoke-virtual {p1}, Lcom/android/server/enterprise/EnterpriseDeviceManagerServiceImpl$Injector;->getHdmService()Lcom/android/server/enterprise/hdm/HdmService;
 -
 -    move-result-object v2
 -
 -    invoke-virtual {p1, v1, v2}, Lcom/android/server/enterprise/EnterpriseDeviceManagerServiceImpl$Injector;->addLazySystemService(Ljava/lang/String;Lcom/android/server/enterprise/EnterpriseServiceCallback;)V
- 
-     .line 2400
+-
      invoke-static {v0}, Lcom/android/server/enterprise/appconfig/ApplicationRestrictionsService;->addService(Landroid/content/Context;)V
+ 
+     invoke-static {v0}, Lcom/android/server/enterprise/scpm/CloudConfigurationManagerService;->addService(Landroid/content/Context;)V
 -- 
 2.43.0
+

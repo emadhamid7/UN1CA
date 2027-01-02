@@ -27,7 +27,7 @@ index 9a0b7b1..649ebfd 100644
          <service android:exported="true" android:name="com.samsung.android.da.daagent.service.DARemoveService" android:permission="android.permission.BIND_JOB_SERVICE"/>
          <service android:exported="true" android:name="com.samsung.android.da.daagent.service.SendSaLogService" android:permission="android.permission.BIND_JOB_SERVICE"/>
 diff --git a/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali b/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali
-index 1788539..a9e8b81 100644
+index deffa7c..9e5b69c 100644
 --- a/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali
 +++ b/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali
 @@ -6,9 +6,9 @@
@@ -42,8 +42,8 @@ index 1788539..a9e8b81 100644
  
  
  # direct methods
-@@ -362,3 +362,109 @@
-     .line 13
+@@ -193,3 +193,109 @@
+ 
      return-object v0
  .end method
 +
@@ -153,10 +153,10 @@ index 1788539..a9e8b81 100644
 +    return-void
 +.end method
 diff --git a/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali b/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali
-index 36fe38c..fcf0fa9 100644
+index df1f9d6..403823b 100644
 --- a/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali
 +++ b/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali
-@@ -29,6 +29,41 @@
+@@ -25,6 +25,41 @@
  .method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
      .locals 23
  
@@ -195,22 +195,22 @@ index 36fe38c..fcf0fa9 100644
 +
 +    :cond_unica_1
 +
-     .line 1
      move-object/from16 v0, p0
  
+     move-object/from16 v1, p1
 diff --git a/smali/com/samsung/android/da/daagent/utils/DAUtility.smali b/smali/com/samsung/android/da/daagent/utils/DAUtility.smali
-index 5a28332..6f943d9 100644
+index dd286ff..40b09ee 100644
 --- a/smali/com/samsung/android/da/daagent/utils/DAUtility.smali
 +++ b/smali/com/samsung/android/da/daagent/utils/DAUtility.smali
-@@ -2775,6 +2775,8 @@
+@@ -1455,6 +1455,8 @@
  .method public static updateWhitelistAppsInSystemServer(Landroid/content/Context;)V
      .locals 10
  
 +    invoke-static {p0}, Lcom/samsung/android/da/daagent/provider/WhiteListApps;->refreshWhiteList(Landroid/content/Context;)V
 +
-     .line 1
      new-instance v0, Landroid/os/Bundle;
  
+     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 -- 
 2.43.0
 

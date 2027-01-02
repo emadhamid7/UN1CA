@@ -8,10 +8,10 @@ Subject: [PATCH] Allow disable screen capture detection
  1 file changed, 24 insertions(+)
 
 diff --git a/smali_classes3/com/android/server/wm/WindowManagerService.smali b/smali_classes3/com/android/server/wm/WindowManagerService.smali
-index 21136c7..f3e2e7b 100644
+index d31ce17..97bb30c 100644
 --- a/smali_classes3/com/android/server/wm/WindowManagerService.smali
 +++ b/smali_classes3/com/android/server/wm/WindowManagerService.smali
-@@ -21820,6 +21820,30 @@
+@@ -19812,6 +19812,30 @@
  
      if-eqz v0, :cond_1
  
@@ -39,9 +39,9 @@ index 21136c7..f3e2e7b 100644
 +
 +    :unica_0
 +
-     .line 10989
      iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mGlobalLock:Lcom/android/server/wm/WindowManagerGlobalLock;
  
+     invoke-static {}, Lcom/android/server/wm/WindowManagerService;->boostPriorityForLockedSection()V
 -- 
 2.43.0
 

@@ -8,22 +8,20 @@ Subject: [PATCH] Nuke MPOS Service
  1 file changed, 38 deletions(-)
 
 diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
-index 2f83f49..90c5a67 100644
+index 6c456ed..11472af 100644
 --- a/smali/com/android/server/SystemServer.smali
 +++ b/smali/com/android/server/SystemServer.smali
-@@ -7953,44 +7953,6 @@
+@@ -6893,39 +6893,6 @@
      :goto_27
      invoke-virtual/range {p1 .. p1}, Landroid/util/TimingsTraceLog;->traceEnd()V
  
 -    const-string v2, "MPOS Service"
 -
--    .line 2626
 -    invoke-virtual {v14, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
 -
 -    :try_start_36
 -    const-string/jumbo v2, "mpos_service"
 -
--    .line 2628
 -    new-instance v3, Lcom/android/server/SystemServer$5;
 -
 -    invoke-direct {v3, v15}, Lcom/android/server/SystemServer$5;-><init>(Lcom/android/server/SystemServer;)V
@@ -43,19 +41,16 @@ index 2f83f49..90c5a67 100644
 -
 -    const-string v4, "MPOS - failed to add MPOS Manager Service "
 -
--    .line 2635
 -    invoke-static {v3, v4}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
 -
--    .line 2636
 -    invoke-virtual {v2}, Ljava/lang/Exception;->printStackTrace()V
 -
--    .line 2638
 -    :goto_28
 -    invoke-virtual/range {p1 .. p1}, Landroid/util/TimingsTraceLog;->traceEnd()V
 -
      const-string v2, "SehCodecSolutionService"
  
-     .line 2643
+     invoke-virtual {v14, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
 -- 
 2.43.0
 

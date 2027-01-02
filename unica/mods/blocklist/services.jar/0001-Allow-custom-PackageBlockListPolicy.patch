@@ -14,10 +14,10 @@ Subject: [PATCH] Allow custom PackageBlockListPolicy
 
 diff --git a/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy$1.smali b/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy$1.smali
 deleted file mode 100644
-index bf0b000..0000000
+index 2a24bc9..0000000
 --- a/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy$1.smali
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,50 +0,0 @@
 -.class public Lcom/samsung/android/server/pm/install/PackageBlockListPolicy$1;
 -.super Landroid/database/ContentObserver;
 -.source "PackageBlockListPolicy.java"
@@ -31,7 +31,6 @@ index bf0b000..0000000
 -.method public constructor <init>(Landroid/os/Handler;Landroid/content/ContentResolver;)V
 -    .locals 0
 -
--    .line 43
 -    iput-object p2, p0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy$1;->val$cr:Landroid/content/ContentResolver;
 -
 -    invoke-direct {p0, p1}, Landroid/database/ContentObserver;-><init>(Landroid/os/Handler;)V
@@ -44,7 +43,6 @@ index bf0b000..0000000
 -.method public onChange(Z)V
 -    .locals 2
 -
--    .line 46
 -    invoke-static {}, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->-$$Nest$sfgetsIsRduDevice()Ljava/util/concurrent/atomic/AtomicBoolean;
 -
 -    move-result-object p1
@@ -71,10 +69,10 @@ index bf0b000..0000000
 -    return-void
 -.end method
 diff --git a/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy.smali b/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy.smali
-index c990904..3e2e908 100644
+index 4f5ee32..1ac6fae 100644
 --- a/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy.smali
 +++ b/smali_classes2/com/samsung/android/server/pm/install/PackageBlockListPolicy.smali
-@@ -4,41 +4,16 @@
+@@ -4,38 +4,14 @@
  
  
  # static fields
@@ -88,7 +86,6 @@ index c990904..3e2e908 100644
 -.method public static bridge synthetic -$$Nest$sfgetsIsRduDevice()Ljava/util/concurrent/atomic/AtomicBoolean;
 -    .locals 1
 -
--    .line 0
 -    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sIsRduDevice:Ljava/util/concurrent/atomic/AtomicBoolean;
 -
 -    return-object v0
@@ -97,7 +94,6 @@ index c990904..3e2e908 100644
 -.method public static constructor <clinit>()V
 -    .locals 2
 -
--    .line 24
 -    new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 -
 -    const/4 v1, 0x0
@@ -108,40 +104,38 @@ index c990904..3e2e908 100644
 -
 -    return-void
 -.end method
- 
+-
  .method public static isBlocked(Ljava/lang/String;)Z
      .locals 2
  
-     .line 28
 -    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sLduBlocklist:Ljava/util/HashSet;
 +    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sBlocklist:Ljava/util/HashSet;
  
      if-nez v0, :cond_0
  
-@@ -47,7 +22,7 @@
+@@ -43,7 +19,7 @@
  
      invoke-direct {v0}, Lcom/samsung/android/server/pm/install/PmConfigParser;-><init>()V
  
 -    const-string v1, "/system/etc/ldu_blocklist.xml"
 +    const-string v1, "/system/etc/unica_blocklist.xml"
  
-     .line 30
      invoke-virtual {v0, v1}, Lcom/samsung/android/server/pm/install/PmConfigParser;->parsePackages(Ljava/lang/String;)Ljava/util/List;
-@@ -59,11 +34,11 @@
+ 
+@@ -53,10 +29,10 @@
  
      invoke-direct {v1, v0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
  
 -    sput-object v1, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sLduBlocklist:Ljava/util/HashSet;
 +    sput-object v1, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sBlocklist:Ljava/util/HashSet;
  
-     .line 35
      :cond_0
 -    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sLduBlocklist:Ljava/util/HashSet;
 +    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sBlocklist:Ljava/util/HashSet;
  
      invoke-virtual {v0, p0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
  
-@@ -71,63 +46,3 @@
+@@ -64,59 +40,3 @@
  
      return p0
  .end method
@@ -149,7 +143,6 @@ index c990904..3e2e908 100644
 -.method public static isRdu()Z
 -    .locals 1
 -
--    .line 52
 -    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sIsRduDevice:Ljava/util/concurrent/atomic/AtomicBoolean;
 -
 -    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z
@@ -162,12 +155,10 @@ index c990904..3e2e908 100644
 -.method public static registerContentObserverForRdu(Landroid/content/Context;Landroid/os/Handler;)V
 -    .locals 5
 -
--    .line 39
 -    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 -
 -    move-result-object p0
 -
--    .line 40
 -    sget-object v0, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->sIsRduDevice:Ljava/util/concurrent/atomic/AtomicBoolean;
 -
 -    const-string/jumbo v1, "shopdemo"
@@ -190,7 +181,6 @@ index c990904..3e2e908 100644
 -    :goto_0
 -    invoke-virtual {v0, v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 -
--    .line 42
 -    invoke-static {v1}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;
 -
 -    move-result-object v0
@@ -206,10 +196,10 @@ index c990904..3e2e908 100644
 -    return-void
 -.end method
 diff --git a/smali_classes2/com/samsung/android/server/pm/lifecycle/PmLifecycleImpl.smali b/smali_classes2/com/samsung/android/server/pm/lifecycle/PmLifecycleImpl.smali
-index efa0da4..5aa033a 100644
+index e6d6490..1b7992d 100644
 --- a/smali_classes2/com/samsung/android/server/pm/lifecycle/PmLifecycleImpl.smali
 +++ b/smali_classes2/com/samsung/android/server/pm/lifecycle/PmLifecycleImpl.smali
-@@ -811,30 +811,16 @@
+@@ -722,27 +722,13 @@
  
      invoke-direct {v0}, Lcom/samsung/android/server/pm/role/RoleLogger;-><init>()V
  
@@ -221,7 +211,6 @@ index efa0da4..5aa033a 100644
 -
 -    invoke-virtual {v0, v1}, Lcom/samsung/android/server/pm/role/RoleLogger;->onSystemReady(Landroid/content/Context;)V
 -
-     .line 191
 -    iget-object v0, p0, Lcom/samsung/android/server/pm/lifecycle/PmLifecycleImpl;->mInjector:Lcom/android/server/pm/PackageManagerServiceInjector;
 -
 -    invoke-virtual {v0}, Lcom/android/server/pm/PackageManagerServiceInjector;->getContext()Landroid/content/Context;
@@ -230,25 +219,23 @@ index efa0da4..5aa033a 100644
 -
      iget-object p0, p0, Lcom/samsung/android/server/pm/lifecycle/PmLifecycleImpl;->mInjector:Lcom/android/server/pm/PackageManagerServiceInjector;
  
-     .line 192
 -    invoke-virtual {p0}, Lcom/android/server/pm/PackageManagerServiceInjector;->getHandler()Landroid/os/Handler;
 +    invoke-virtual {p0}, Lcom/android/server/pm/PackageManagerServiceInjector;->getContext()Landroid/content/Context;
  
      move-result-object p0
  
-     .line 191
 -    invoke-static {v0, p0}, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->registerContentObserverForRdu(Landroid/content/Context;Landroid/os/Handler;)V
 +    invoke-virtual {v0, p0}, Lcom/samsung/android/server/pm/role/RoleLogger;->onSystemReady(Landroid/content/Context;)V
  
      return-void
  
 diff --git a/smali_classes3/com/android/server/pm/InstallPackageHelper.smali b/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
-index a13d0a2..55ac274 100644
+index 1993980..410d5cd 100644
 --- a/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
-@@ -14017,9 +14017,7 @@
+@@ -12715,9 +12715,7 @@
+     const/4 v8, 0x0
  
-     .line 1257
      :try_start_8
 -    invoke-static {}, Lcom/samsung/android/server/pm/install/PackageBlockListPolicy;->isRdu()Z
 -
@@ -258,13 +245,13 @@ index a13d0a2..55ac274 100644
      if-eqz v1, :cond_b
  
 diff --git a/smali_classes3/com/android/server/pm/ScanPackageUtils.smali b/smali_classes3/com/android/server/pm/ScanPackageUtils.smali
-index a231ccb..3e89d65 100644
+index b794bd2..6c281f2 100644
 --- a/smali_classes3/com/android/server/pm/ScanPackageUtils.smali
 +++ b/smali_classes3/com/android/server/pm/ScanPackageUtils.smali
-@@ -2062,7 +2062,7 @@
+@@ -1879,7 +1879,7 @@
+ 
      iget-boolean v11, v1, Lcom/android/server/pm/ScanRequest;->mIsPlatformPackage:Z
  
-     .line 154
 -    sget-boolean v16, Lcom/samsung/android/rune/PMRune;->PM_LDU:Z
 +    const/16 v16, 0x1
  

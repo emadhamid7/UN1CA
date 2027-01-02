@@ -6,17 +6,18 @@ Subject: [PATCH] Enable real time network speed in status bar
 ---
 
 diff --git a/smali/com/android/systemui/BasicRune.smali b/smali/com/android/systemui/BasicRune.smali
-index 8602af9..918ef3d 100644
+index 98a762e..7da762b 100644
 --- a/smali/com/android/systemui/BasicRune.smali
 +++ b/smali/com/android/systemui/BasicRune.smali
-@@ -832,7 +832,7 @@
+@@ -539,7 +539,7 @@
  
-     .line 292
-     .line 293
+     sput-boolean v4, Lcom/android/systemui/BasicRune;->STATUS_NETWORK_WIFI_DISPLAY_AP_NAME:Z
+ 
 -    sget-boolean v4, Lcom/android/systemui/Rune;->SYSUI_CHINA_FEATURE:Z
 +    const/4 v4, 0x1
  
-     .line 294
-     .line 295
+     sput-boolean v4, Lcom/android/systemui/BasicRune;->STATUS_REAL_TIME_NETWORK_SPEED:Z
+ 
 -- 
 2.43.0
+

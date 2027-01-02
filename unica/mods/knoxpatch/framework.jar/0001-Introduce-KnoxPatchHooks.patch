@@ -7,10 +7,10 @@ UN1CA: this patch is not complete! Please check unica/mods/knoxpatch/customize.s
 ---
 
 diff --git a/smali_classes3/android/os/SystemProperties.smali b/smali_classes3/android/os/SystemProperties.smali
-index 4beab09..2abc09d 100644
+index 25fa7c6..aaa2662 100644
 --- a/smali_classes3/android/os/SystemProperties.smali
 +++ b/smali_classes3/android/os/SystemProperties.smali
-@@ -429,6 +429,15 @@
+@@ -367,6 +367,15 @@
      .annotation runtime Landroid/annotation/SystemApi;
      .end annotation
  
@@ -23,10 +23,10 @@ index 4beab09..2abc09d 100644
 +    return-object v0
 +
 +    :unica_4
-     .line 149
      invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;
  
-@@ -444,6 +453,15 @@
+     move-result-object v0
+@@ -379,6 +388,15 @@
      .annotation runtime Landroid/annotation/SystemApi;
      .end annotation
  
@@ -39,9 +39,9 @@ index 4beab09..2abc09d 100644
 +    return-object v0
 +
 +    :unica_5
-     .line 165
      invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
  
+     move-result-object v0
 diff --git a/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali b/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
 new file mode 100644
 index 0000000..8b68148
@@ -319,3 +319,4 @@ index 0000000..8b68148
 +.end method
 -- 
 2.43.0
+

@@ -6,17 +6,16 @@ Subject: [PATCH] Allow disable ASKS
 ---
 
 diff --git a/smali/com/android/server/asks/ASKSManagerService.smali b/smali/com/android/server/asks/ASKSManagerService.smali
-index 4723839..ed4f882 100644
+index 90adfd2..db3b4b7 100644
 --- a/smali/com/android/server/asks/ASKSManagerService.smali
 +++ b/smali/com/android/server/asks/ASKSManagerService.smali
-@@ -21278,14 +21278,14 @@
+@@ -19460,13 +19460,13 @@
  
      invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  
 -    const-string/jumbo v2, "ro.build.official.release"
 +    const-string/jumbo v3, "persist.sys.unica.asks"
  
-     .line 4601
 -    invoke-static {v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 +    const-string/jumbo v2, "true"
  
@@ -28,7 +27,7 @@ index 4723839..ed4f882 100644
  
      invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  
-@@ -25049,17 +25049,15 @@
+@@ -22906,16 +22906,14 @@
      invoke-static {v2, v0}, Landroid/util/Slog;->d(Ljava/lang/String;Ljava/lang/String;)I
  
      :cond_6
@@ -38,7 +37,6 @@ index 4723839..ed4f882 100644
 -    const-string v1, "false"
 +    const-string/jumbo v1, "true"
  
-     .line 3869
      invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
  
      move-result-object v0
@@ -50,3 +48,4 @@ index 4723839..ed4f882 100644
      move-result v0
 -- 
 2.43.0
+

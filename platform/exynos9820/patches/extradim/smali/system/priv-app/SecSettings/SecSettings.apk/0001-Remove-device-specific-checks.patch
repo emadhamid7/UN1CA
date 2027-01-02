@@ -9,11 +9,11 @@ Subject: [PATCH] accessibility: Remove device specific checks
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali b/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali
-index bf0b9da..10cbe1d 100644
+index 035f939..152eeff 100644
 --- a/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali
 +++ b/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali
-@@ -403,7 +403,7 @@
-     .line 173
+@@ -374,7 +374,7 @@
+ 
      invoke-static {v0, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
  
 -    move-result v0
@@ -22,30 +22,28 @@ index bf0b9da..10cbe1d 100644
      return v0
  .end method
 diff --git a/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali b/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
-index 717f872..a8c138a 100644
+index 1d84234..ed0e05a 100644
 --- a/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
 +++ b/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
-@@ -69,17 +69,17 @@
+@@ -63,15 +63,15 @@
  
      sput-object v0, Lcom/samsung/android/settings/accessibility/SecAccessibilityUtils;->excludeDeviceNameSet:Ljava/util/HashSet;
  
 -    const-string v1, "beyond"
 +    const-string v1, "no"
  
-     .line 108
      invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
  
 -    const-string v1, "d1"
 +    const-string v1, "no"
  
-     .line 109
      invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
  
 -    const-string v1, "d2"
 +    const-string v1, "no"
  
-     .line 110
      invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+ 
 -- 
 2.43.0
 

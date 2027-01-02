@@ -6,26 +6,26 @@ Subject: [PATCH] Introduce KeyboxImitationHooks
 ---
 
 diff --git a/smali_classes3/android/security/KeyStore2.smali b/smali_classes3/android/security/KeyStore2.smali
-index 2a3da53..2483405 100644
+index 5a5c924..05d8c2b 100644
 --- a/smali_classes3/android/security/KeyStore2.smali
 +++ b/smali_classes3/android/security/KeyStore2.smali
-@@ -809,6 +809,8 @@
+@@ -681,6 +681,8 @@
  
      invoke-direct {v0, v1}, Landroid/security/KeyStoreSecurityLevel;-><init>(Landroid/system/keystore2/IKeystoreSecurityLevel;)V
  
 +    invoke-static {v1, p0}, Lio/mesalabs/unica/KeyboxImitationHooks;->setSecurityLevel(Landroid/system/keystore2/IKeystoreSecurityLevel;I)V
 +
-     .line 285
      return-object v0
  .end method
+ 
 diff --git a/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali b/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
-index ed5b3be..0c3bb1b 100644
+index 5d7df94..0bc4429 100644
 --- a/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
 +++ b/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
-@@ -192,6 +192,15 @@
+@@ -149,6 +149,15 @@
+         }
      .end annotation
  
-     .line 272
 +    invoke-static {p1, p2}, Lio/mesalabs/unica/KeyboxImitationHooks;->onCreateOperation(Landroid/system/keystore2/KeyDescriptor;[Landroid/hardware/security/keymint/KeyParameter;)Landroid/system/keystore2/CreateOperationResponse;
 +
 +    move-result-object v0
@@ -38,10 +38,10 @@ index ed5b3be..0c3bb1b 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -321,6 +330,15 @@
+@@ -240,6 +249,15 @@
+         }
      .end annotation
  
-     .line 396
 +    invoke-static {p1}, Lio/mesalabs/unica/KeyboxImitationHooks;->onDeleteKey(Landroid/system/keystore2/KeyDescriptor;)Z
 +
 +    move-result v0
@@ -54,10 +54,10 @@ index ed5b3be..0c3bb1b 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -433,6 +451,15 @@
+@@ -317,6 +335,15 @@
+         }
      .end annotation
  
-     .line 296
 +    invoke-static {p1, p2, p3}, Lio/mesalabs/unica/KeyboxImitationHooks;->onGenerateKey(Landroid/system/keystore2/KeyDescriptor;Landroid/system/keystore2/KeyDescriptor;[Landroid/hardware/security/keymint/KeyParameter;)Landroid/system/keystore2/KeyMetadata;
 +
 +    move-result-object v0
@@ -70,10 +70,10 @@ index ed5b3be..0c3bb1b 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -794,6 +821,15 @@
+@@ -587,6 +614,15 @@
+         }
      .end annotation
  
-     .line 322
 +    invoke-static {p1, p3, p5}, Lio/mesalabs/unica/KeyboxImitationHooks;->onImportKey(Landroid/system/keystore2/KeyDescriptor;[Landroid/hardware/security/keymint/KeyParameter;[B)Landroid/system/keystore2/KeyMetadata;
 +
 +    move-result-object v0
@@ -87,13 +87,13 @@ index ed5b3be..0c3bb1b 100644
  
      move-result-object v0
 diff --git a/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali b/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
-index 85aa65d..617e2fd 100644
+index 5045041..f074391 100644
 --- a/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
 +++ b/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
-@@ -71,6 +71,15 @@
+@@ -62,6 +62,15 @@
+         }
      .end annotation
  
-     .line 398
 +    invoke-static {p1}, Lio/mesalabs/unica/KeyboxImitationHooks;->onDeleteKey(Landroid/system/keystore2/KeyDescriptor;)Z
 +
 +    move-result v0
@@ -106,10 +106,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -392,6 +401,15 @@
+@@ -310,6 +319,15 @@
+         }
      .end annotation
  
-     .line 334
 +    invoke-static {p1}, Lio/mesalabs/unica/KeyboxImitationHooks;->onGetKeyEntry(Landroid/system/keystore2/KeyDescriptor;)Landroid/system/keystore2/KeyEntryResponse;
 +
 +    move-result-object v0
@@ -122,10 +122,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -507,6 +525,19 @@
+@@ -393,6 +411,19 @@
+         }
      .end annotation
  
-     .line 458
 +    invoke-static {p1}, Lio/mesalabs/unica/KeyboxImitationHooks;->onGetNumberOfEntries(I)Ljava/lang/Integer;
 +
 +    move-result-object v0
@@ -142,10 +142,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -738,6 +769,15 @@
+@@ -557,6 +588,15 @@
+         }
      .end annotation
  
-     .line 416
 +    invoke-static {p1, p2, p3}, Lio/mesalabs/unica/KeyboxImitationHooks;->onGrant(Landroid/system/keystore2/KeyDescriptor;II)Landroid/system/keystore2/KeyDescriptor;
 +
 +    move-result-object v0
@@ -158,10 +158,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -863,6 +903,15 @@
+@@ -644,6 +684,15 @@
+         }
      .end annotation
  
-     .line 376
 +    invoke-static {p1}, Lio/mesalabs/unica/KeyboxImitationHooks;->onListEntries(I)[Landroid/system/keystore2/KeyDescriptor;
 +
 +    move-result-object v0
@@ -174,10 +174,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -984,6 +1033,15 @@
+@@ -729,6 +778,15 @@
+         }
      .end annotation
  
-     .line 480
 +    invoke-static {p1, p4}, Lio/mesalabs/unica/KeyboxImitationHooks;->onListEntriesBatched(ILjava/lang/String;)[Landroid/system/keystore2/KeyDescriptor;
 +
 +    move-result-object v0
@@ -190,10 +190,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -1109,6 +1167,15 @@
+@@ -816,6 +874,15 @@
+         }
      .end annotation
  
-     .line 439
 +    invoke-static {p1, p2}, Lio/mesalabs/unica/KeyboxImitationHooks;->onUngrant(Landroid/system/keystore2/KeyDescriptor;I)Z
 +
 +    move-result v0
@@ -206,10 +206,10 @@ index 85aa65d..617e2fd 100644
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -1219,6 +1286,15 @@
+@@ -891,6 +958,15 @@
+         }
      .end annotation
  
-     .line 355
 +    invoke-static {p1, p2, p3}, Lio/mesalabs/unica/KeyboxImitationHooks;->onUpdateSubcomponent(Landroid/system/keystore2/KeyDescriptor;[B[B)Z
 +
 +    move-result v0
@@ -223,10 +223,10 @@ index 85aa65d..617e2fd 100644
  
      move-result-object v0
 diff --git a/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali b/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali
-index d4d75de..30f8ed2 100644
+index 7da5e84..581668b 100644
 --- a/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali
 +++ b/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali
-@@ -28,7 +28,19 @@
+@@ -26,7 +26,19 @@
  
  # virtual methods
  .method public blacklist configure(Lcom/android/internal/org/bouncycastle/jcajce/provider/config/ConfigurableProvider;)V
@@ -244,9 +244,9 @@ index d4d75de..30f8ed2 100644
 +    const-string v1, "com.android.internal.org.bouncycastle.jcajce.provider.asymmetric.ec.KeyPairGeneratorSpi$ECDSA"
 +
 +    invoke-interface {p1, v0, v1}, Lcom/android/internal/org/bouncycastle/jcajce/provider/config/ConfigurableProvider;->addAlgorithm(Ljava/lang/String;Ljava/lang/String;)V
-     .param p1, "provider"    # Lcom/android/internal/org/bouncycastle/jcajce/provider/config/ConfigurableProvider;
  
-     .line 283
+     return-void
+ .end method
 diff --git a/smali_classes6/io/mesalabs/unica/IKeyboxProvider.smali b/smali_classes6/io/mesalabs/unica/IKeyboxProvider.smali
 new file mode 100644
 index 0000000..7f25d37
@@ -11832,3 +11832,4 @@ index 0000000..c6bc67e
 +.end method
 -- 
 2.43.0
+

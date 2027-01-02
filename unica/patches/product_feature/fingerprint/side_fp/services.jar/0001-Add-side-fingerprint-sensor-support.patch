@@ -8,27 +8,27 @@ Subject: [PATCH] Add side fingerprint sensor support
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/smali/com/android/server/biometrics/SemBiometricFeature.smali b/smali/com/android/server/biometrics/SemBiometricFeature.smali
-index 7260b3f..ffcefda 100644
+index eafe453..54e79aa 100644
 --- a/smali/com/android/server/biometrics/SemBiometricFeature.smali
 +++ b/smali/com/android/server/biometrics/SemBiometricFeature.smali
-@@ -223,7 +223,7 @@
+@@ -205,7 +205,7 @@
+     :goto_2
      sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_USE_AOSP_HAL:Z
  
-     .line 80
 -    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
 +    sput-boolean v4, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
  
-     .line 85
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
-@@ -257,7 +257,7 @@
+ 
+@@ -235,7 +235,7 @@
+     :goto_3
      sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
  
-     .line 94
 -    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
 +    sput-boolean v4, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_ULTRASONIC:Z
  
-     .line 99
      invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+ 
 -- 
 2.43.0
 

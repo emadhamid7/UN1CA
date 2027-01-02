@@ -8,18 +8,18 @@ Subject: [PATCH] Disable APE_SERVICE support
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/smali/com/samsung/android/server/wifi/SemApeController.smali b/smali/com/samsung/android/server/wifi/SemApeController.smali
-index fb68a9a..9f7ef39 100644
+index 2e88f45..e375c3e 100644
 --- a/smali/com/samsung/android/server/wifi/SemApeController.smali
 +++ b/smali/com/samsung/android/server/wifi/SemApeController.smali
-@@ -3125,7 +3125,7 @@
+@@ -1760,7 +1760,7 @@
  
-     .line 2
-     .line 3
+     iget-object v0, p0, Lcom/samsung/android/server/wifi/SemApeController;->mContext:Landroid/content/Context;
+ 
 -    const/4 v1, 0x1
 +    const/4 v1, 0x0
  
-     .line 4
      const-string v2, "sem_wifi_ape_enabled"
+ 
 -- 
 2.43.0
 

@@ -10,12 +10,12 @@ Subject: [PATCH] Enable real time network speed in status bar
  3 files changed, 6 insertions(+), 42 deletions(-)
 
 diff --git a/smali_classes4/com/samsung/android/settings/eternal/provider/items/NotificationsItem.smali b/smali_classes4/com/samsung/android/settings/eternal/provider/items/NotificationsItem.smali
-index 506964b..beb25ad 100644
+index d2d1b50..2503cc6 100644
 --- a/smali_classes4/com/samsung/android/settings/eternal/provider/items/NotificationsItem.smali
 +++ b/smali_classes4/com/samsung/android/settings/eternal/provider/items/NotificationsItem.smali
-@@ -1134,15 +1134,7 @@
+@@ -1073,15 +1073,7 @@
+     goto/16 :goto_1a
  
-     .line 148
      :pswitch_12
 -    invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
 -
@@ -30,9 +30,9 @@ index 506964b..beb25ad 100644
  
      if-eqz p2, :cond_18
  
-@@ -2159,15 +2151,7 @@
+@@ -2055,15 +2047,7 @@
+     goto/16 :goto_2
  
-     .line 478
      :pswitch_7
 -    invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
 -
@@ -48,21 +48,21 @@ index 506964b..beb25ad 100644
      if-eqz p2, :cond_1
  
 diff --git a/smali_classes4/com/samsung/android/settings/notification/ConfigureNotificationMoreSettings$1.smali b/smali_classes4/com/samsung/android/settings/notification/ConfigureNotificationMoreSettings$1.smali
-index 2fb7dba..53590b0 100644
+index 87d57c0..abe9bfb 100644
 --- a/smali_classes4/com/samsung/android/settings/notification/ConfigureNotificationMoreSettings$1.smali
 +++ b/smali_classes4/com/samsung/android/settings/notification/ConfigureNotificationMoreSettings$1.smali
-@@ -16,7 +16,7 @@
+@@ -15,7 +15,7 @@
  
  # virtual methods
  .method public getNonIndexableKeys(Landroid/content/Context;)Ljava/util/List;
 -    .locals 3
 +    .locals 1
  
-     .line 188
      invoke-super {p0, p1}, Lcom/android/settings/search/BaseSearchIndexProvider;->getNonIndexableKeys(Landroid/content/Context;)Ljava/util/List;
-@@ -62,17 +62,7 @@
  
-     .line 196
+@@ -54,17 +54,7 @@
+     invoke-interface {p0, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+ 
      :cond_2
 -    invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
 -
@@ -80,17 +80,16 @@ index 2fb7dba..53590b0 100644
      if-nez v0, :cond_3
  
 diff --git a/smali_classes4/com/samsung/android/settings/notification/StatusBarNetworkSpeedController.smali b/smali_classes4/com/samsung/android/settings/notification/StatusBarNetworkSpeedController.smali
-index 8de8433..f2870db 100644
+index adde23e..e3d934d 100644
 --- a/smali_classes4/com/samsung/android/settings/notification/StatusBarNetworkSpeedController.smali
 +++ b/smali_classes4/com/samsung/android/settings/notification/StatusBarNetworkSpeedController.smali
-@@ -22,20 +22,10 @@
+@@ -22,19 +22,9 @@
  
  # direct methods
  .method public static constructor <clinit>()V
 -    .locals 3
 +    .locals 1
  
-     .line 23
 -    invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
 -
 -    move-result-object v0
@@ -108,3 +107,4 @@ index 8de8433..f2870db 100644
  
 -- 
 2.43.0
+

@@ -8,18 +8,18 @@ Subject: [PATCH] Add side fingerprint sensor support
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/smali/com/android/systemui/LsRune.smali b/smali/com/android/systemui/LsRune.smali
-index 9baddf6..6ff4182 100644
+index 6ef16e4..641fd58 100644
 --- a/smali/com/android/systemui/LsRune.smali
 +++ b/smali/com/android/systemui/LsRune.smali
-@@ -1453,7 +1453,7 @@
+@@ -881,7 +881,7 @@
  
-     .line 571
-     .line 572
+     sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_DIRECT_CALL_TO_ECC:Z
+ 
 -    const/4 v3, 0x1
 +    const/4 v3, 0x0
  
-     .line 573
      sput-boolean v3, Lcom/android/systemui/LsRune;->SECURITY_FINGERPRINT_IN_DISPLAY:Z
+ 
 -- 
 2.43.0
 

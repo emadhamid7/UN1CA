@@ -7,17 +7,17 @@ Signed-off-by: Ocin4ever <85343782+Ocin4ever@users.noreply.github.com>
 ---
 
 diff --git a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
-index cb49c3f..08a80f1 100644
+index f8ce48d..5361961 100644
 --- a/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
 +++ b/smali_classes2/com/samsung/android/security/keystore/AttestParameterSpec.smali
-@@ -58,6 +58,8 @@
+@@ -51,6 +51,7 @@
+ 
      iput-boolean p3, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mDeviceAttestation:Z
  
-     .line 49
-+
 +    const/4 p4, 0x1
      iput-boolean p4, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mVerifiableIntegrity:Z
  
-     .line 50
+     iput-boolean p5, p0, Lcom/samsung/android/security/keystore/AttestParameterSpec;->mDevicePropertiesAttestationIncluded:Z
 -- 
 2.43.0
+

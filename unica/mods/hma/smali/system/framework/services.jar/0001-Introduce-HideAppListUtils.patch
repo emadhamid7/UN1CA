@@ -10,10 +10,10 @@ Subject: [PATCH] Introduce HideAppListUtils
  3 files changed, 749 insertions(+), 11 deletions(-)
 
 diff --git a/smali_classes3/com/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0.smali b/smali_classes3/com/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0.smali
-index 00b1e90..e87876c 100644
+index 08fce8f..84b88af 100644
 --- a/smali_classes3/com/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0.smali
 +++ b/smali_classes3/com/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0.smali
-@@ -1,33 +1,66 @@
+@@ -1,32 +1,65 @@
  .class public final synthetic Lcom/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0;
  .super Ljava/lang/Object;
 -.source "R8$$SyntheticClass"
@@ -57,7 +57,6 @@ index 00b1e90..e87876c 100644
 +
 +    iget-object p0, p0, Lcom/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0;->f$0:Ljava/util/Set;
  
--    .line 0
 -    check-cast p1, Landroid/content/pm/ProviderInfo;
 +    check-cast p1, Landroid/content/pm/PackageInfo;
  
@@ -70,7 +69,6 @@ index 00b1e90..e87876c 100644
      move-result p0
  
      return p0
-+
 +    :pswitch_0
 +    iget-object p0, p0, Lcom/android/server/pm/ComputerEngine$$ExternalSyntheticLambda0;->f$0:Ljava/util/Set;
 +
@@ -90,10 +88,10 @@ index 00b1e90..e87876c 100644
 +    .end packed-switch
  .end method
 diff --git a/smali_classes3/com/android/server/pm/ComputerEngine.smali b/smali_classes3/com/android/server/pm/ComputerEngine.smali
-index 52e304f..b92c8d5 100644
+index 4991a68..4001832 100644
 --- a/smali_classes3/com/android/server/pm/ComputerEngine.smali
 +++ b/smali_classes3/com/android/server/pm/ComputerEngine.smali
-@@ -10952,7 +10952,7 @@
+@@ -9923,7 +9923,7 @@
      return-object v1
  .end method
  
@@ -102,7 +100,7 @@ index 52e304f..b92c8d5 100644
      .locals 18
  
      move-object/from16 v6, p0
-@@ -11452,7 +11452,27 @@
+@@ -10382,7 +10382,27 @@
      return-object v11
  .end method
  
@@ -130,8 +128,8 @@ index 52e304f..b92c8d5 100644
 +.method public final unica_getInstalledPackages(JI)Landroid/content/pm/ParceledListSlice;
      .locals 7
  
-     .line 1843
-@@ -11585,6 +11605,26 @@
+     invoke-static {}, Landroid/os/Binder;->getCallingUid()I
+@@ -10499,6 +10519,26 @@
      return-object p0
  .end method
  
@@ -158,7 +156,7 @@ index 52e304f..b92c8d5 100644
  .method public getInstalledPackagesBody(JII)Landroid/content/pm/ParceledListSlice;
      .locals 17
  
-@@ -13159,6 +13199,29 @@
+@@ -11931,6 +11971,29 @@
  .method public final getPackageInfo(Ljava/lang/String;JI)Landroid/content/pm/PackageInfo;
      .locals 8
  
@@ -187,11 +185,11 @@ index 52e304f..b92c8d5 100644
 +    :unica_0
      const-wide/16 v2, -0x1
  
-     .line 1723
-@@ -23147,6 +23210,15 @@
+     invoke-static {}, Landroid/os/Binder;->getCallingUid()I
+@@ -21044,6 +21107,15 @@
+ .method public final shouldFilterApplication(Lcom/android/server/pm/pkg/PackageStateInternal;ILandroid/content/ComponentName;IIZ)Z
      .locals 8
  
-     .line 2741
 +    invoke-virtual {p0, p1, p2, p5}, Lcom/android/server/pm/ComputerEngine;->shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z
 +
 +    move-result v0
@@ -204,7 +202,7 @@ index 52e304f..b92c8d5 100644
      invoke-static {p2}, Landroid/os/Process;->isSdkSandboxUid(I)Z
  
      move-result v0
-@@ -23828,3 +23900,387 @@
+@@ -21677,3 +21749,387 @@
  
      return-object p0
  .end method
@@ -593,10 +591,10 @@ index 52e304f..b92c8d5 100644
 +    return v1
 +.end method
 diff --git a/smali_classes3/com/android/server/wm/ActivityStarter.smali b/smali_classes3/com/android/server/wm/ActivityStarter.smali
-index 836c806..a2d6cf8 100644
+index f2f0e57..a171ebc 100644
 --- a/smali_classes3/com/android/server/wm/ActivityStarter.smali
 +++ b/smali_classes3/com/android/server/wm/ActivityStarter.smali
-@@ -7024,6 +7024,35 @@
+@@ -6395,6 +6395,35 @@
  
      move-object/from16 v14, p1
  
@@ -631,8 +629,8 @@ index 836c806..a2d6cf8 100644
 +    :unica_0
      const-string/jumbo v0, "unknown"
  
-     .line 1270
-@@ -19990,3 +20019,223 @@
+     iget-object v1, v14, Lcom/android/server/wm/ActivityStarter$Request;->reason:Ljava/lang/String;
+@@ -18132,3 +18161,223 @@
  
      return v0
  .end method

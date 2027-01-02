@@ -8,10 +8,10 @@ Subject: [PATCH] Allow secure screenshot
  1 file changed, 28 insertions(+), 7 deletions(-)
 
 diff --git a/smali_classes3/com/android/server/wm/WindowState.smali b/smali_classes3/com/android/server/wm/WindowState.smali
-index 4401373..00153e4 100644
+index 097bc1c..1962b37 100644
 --- a/smali_classes3/com/android/server/wm/WindowState.smali
 +++ b/smali_classes3/com/android/server/wm/WindowState.smali
-@@ -14424,8 +14424,29 @@
+@@ -13204,8 +13204,29 @@
  .end method
  
  .method public isSecureLocked()Z
@@ -39,8 +39,9 @@ index 4401373..00153e4 100644
 +    return v0
  
 +    :unica_f
-     .line 2469
      iget-object v0, p0, Lcom/android/server/wm/WindowState;->mAttrs:Landroid/view/WindowManager$LayoutParams;
  
+     iget v0, v0, Landroid/view/WindowManager$LayoutParams;->flags:I
 -- 
 2.43.0
+

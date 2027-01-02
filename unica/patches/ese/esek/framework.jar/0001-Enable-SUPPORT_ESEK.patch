@@ -6,17 +6,18 @@ Subject: [PATCH] Enable SUPPORT_ESEK
 ---
 
 diff --git a/smali_classes5/com/android/server/SemService.smali b/smali_classes5/com/android/server/SemService.smali
-index c6b7bc2..8ce4c15 100644
+index 305ef55..e3c247c 100644
 --- a/smali_classes5/com/android/server/SemService.smali
 +++ b/smali_classes5/com/android/server/SemService.smali
-@@ -188,7 +188,7 @@
+@@ -173,7 +173,7 @@
+ 
      iput-boolean v2, p0, Lcom/android/server/SemService;->supportReeSpi:Z
  
-     .line 95
 -    iput-boolean v0, p0, Lcom/android/server/SemService;->supportEsek:Z
 +    iput-boolean v2, p0, Lcom/android/server/SemService;->supportEsek:Z
  
-     .line 98
      const-string v2, ""
+ 
 -- 
 2.43.0
+

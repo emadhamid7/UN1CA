@@ -9,7 +9,7 @@ Subject: [PATCH] Allow custom platform signature
  2 files changed, 113 insertions(+), 6 deletions(-)
 
 diff --git a/smali_classes3/com/android/server/pm/InstallPackageHelper.smali b/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
-index a13d0a2..75320c4 100644
+index 1993980..4d5cd84 100644
 --- a/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
 @@ -22,6 +22,8 @@
@@ -21,8 +21,8 @@ index a13d0a2..75320c4 100644
  .field public final mDexManager:Lcom/android/server/pm/dex/DexManager;
  
  .field public final mIncrementalManager:Landroid/os/incremental/IncrementalManager;
-@@ -166,6 +168,12 @@
-     .line 368
+@@ -155,6 +157,12 @@
+ 
      invoke-direct {p0}, Ljava/lang/Object;-><init>()V
  
 +    const/4 v0, 0x0
@@ -31,10 +31,10 @@ index a13d0a2..75320c4 100644
 +
 +    iput-object v0, p0, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
 +
-     .line 358
      new-instance v0, Lcom/samsung/android/server/pm/install/PreloadDuplicateApps;
  
-@@ -309,6 +317,22 @@
+     invoke-direct {v0}, Lcom/samsung/android/server/pm/install/PreloadDuplicateApps;-><init>()V
+@@ -277,6 +285,22 @@
  
      iput-object p1, p0, Lcom/android/server/pm/InstallPackageHelper;->mUpdateOwnershipHelper:Lcom/android/server/pm/UpdateOwnershipHelper;
  
@@ -54,10 +54,10 @@ index a13d0a2..75320c4 100644
 +
 +    iput-object p1, p0, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
 +
-     .line 384
      sget-boolean p1, Lcom/samsung/android/rune/CoreRune;->SYSFW_APP_SPEG:Z
  
-@@ -518,6 +542,71 @@
+     if-eqz p1, :cond_0
+@@ -473,6 +497,71 @@
      return p0
  .end method
  
@@ -129,42 +129,42 @@ index a13d0a2..75320c4 100644
  .method public static hasLauncherEntry(Lcom/android/server/pm/parsing/pkg/ParsedPackage;)Z
      .locals 6
  
-@@ -23122,7 +23211,9 @@
+@@ -21038,7 +21127,9 @@
+ 
      move-result-object v2
  
-     .line 5639
 -    invoke-static {v7, v1, v2, v11}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/server/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z)V
 +    iget-object v3, v0, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
 +
 +    invoke-static {v7, v1, v2, v11, v3}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/server/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z[Landroid/content/pm/Signature;)V
  
-     .line 5642
      iget-object v2, v0, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
-@@ -23481,7 +23572,9 @@
+ 
+@@ -21371,7 +21462,9 @@
+ 
      const/4 v8, 0x1
  
-     .line 5702
 -    invoke-static {v15, v7, v1, v8}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/server/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z)V
 +    iget-object v2, v0, Lcom/android/server/pm/InstallPackageHelper;->mCustomPlatformSignatures:[Landroid/content/pm/Signature;
 +
 +    invoke-static {v15, v7, v1, v8, v2}, Lcom/android/server/pm/ScanPackageUtils;->applyPolicy(Lcom/android/server/pm/parsing/pkg/ParsedPackage;ILcom/android/server/pm/pkg/AndroidPackage;Z[Landroid/content/pm/Signature;)V
  
-     .line 5704
      iget-object v1, v0, Lcom/android/server/pm/InstallPackageHelper;->mPm:Lcom/android/server/pm/PackageManagerService;
-@@ -23936,6 +24029,8 @@
-     .line 5788
+ 
+@@ -21785,6 +21878,8 @@
+ 
      invoke-static/range {v1 .. v6}, Lcom/android/server/pm/ScanPackageUtils;->collectCertificatesLI(Lcom/android/server/pm/PackageSetting;Lcom/android/server/pm/parsing/pkg/ParsedPackage;Lcom/android/server/pm/Settings$VersionInfo;ZZZ)V
  
 +    invoke-virtual {v0, v15}, Lcom/android/server/pm/InstallPackageHelper;->setCustomSignatures(Lcom/android/server/pm/parsing/pkg/ParsedPackage;)V
 +
-     .line 5793
      invoke-virtual {v0, v1, v15}, Lcom/android/server/pm/InstallPackageHelper;->maybeClearProfilesForUpgradesLI(Lcom/android/server/pm/PackageSetting;Lcom/android/server/pm/pkg/AndroidPackage;)V
  
+     if-eqz v17, :cond_17
 diff --git a/smali_classes3/com/android/server/pm/ScanPackageUtils.smali b/smali_classes3/com/android/server/pm/ScanPackageUtils.smali
-index a231ccb..0684aad 100644
+index b794bd2..b85ec70 100644
 --- a/smali_classes3/com/android/server/pm/ScanPackageUtils.smali
 +++ b/smali_classes3/com/android/server/pm/ScanPackageUtils.smali
-@@ -356,7 +356,7 @@
+@@ -328,7 +328,7 @@
      return-object v0
  .end method
  
@@ -173,7 +173,7 @@ index a231ccb..0684aad 100644
      .locals 5
  
      const/high16 v0, 0x10000
-@@ -607,11 +607,23 @@
+@@ -556,11 +556,23 @@
  
      move-result p1
  
@@ -199,7 +199,7 @@ index a231ccb..0684aad 100644
 +
      move v1, v2
  
-     .line 924
+     :cond_c
 -- 
 2.43.0
 

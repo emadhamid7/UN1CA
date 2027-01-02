@@ -8,10 +8,10 @@ Subject: [PATCH] Allow app target SDK bypass
  1 file changed, 16 insertions(+)
 
 diff --git a/smali_classes3/com/android/server/pm/InstallPackageHelper.smali b/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
-index a13d0a2..f6a024a 100644
+index 1993980..f363f43 100644
 --- a/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes3/com/android/server/pm/InstallPackageHelper.smali
-@@ -17507,6 +17507,22 @@
+@@ -15891,6 +15891,22 @@
      :goto_b
      if-nez v10, :cond_12
  
@@ -31,8 +31,9 @@ index a13d0a2..f6a024a 100644
 +
 +    if-nez v10, :cond_12
 +
-     .line 1490
      invoke-interface {v3}, Lcom/android/server/pm/pkg/AndroidPackage;->isTestOnly()Z
  
+     move-result v14
 -- 
 2.43.0
+

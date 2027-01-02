@@ -7,13 +7,13 @@ UN1CA: this patch is not complete! Please check unica/mods/settings/customize.sh
 ---
 
 diff --git a/smali_classes3/android/os/SemSystemProperties.smali b/smali_classes3/android/os/SemSystemProperties.smali
-index fcb23e2..810e3f0 100644
+index 3770714..69f35c0 100644
 --- a/smali_classes3/android/os/SemSystemProperties.smali
 +++ b/smali_classes3/android/os/SemSystemProperties.smali
-@@ -16,6 +16,15 @@
- 
+@@ -15,6 +15,16 @@
  .method public static whitelist get(Ljava/lang/String;)Ljava/lang/String;
      .locals 1
+ 
 +    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
@@ -23,9 +23,10 @@ index fcb23e2..810e3f0 100644
 +    return-object v0
 +
 +    :unica_1
-     .param p0, "key"    # Ljava/lang/String;
++
+     invoke-static {p0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
  
-     .line 46
+     move-result-object v0
 diff --git a/smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali b/smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali
 new file mode 100644
 index 0000000..084b994
@@ -632,3 +633,4 @@ index 0000000..084b994
 +.end method
 -- 
 2.43.0
+

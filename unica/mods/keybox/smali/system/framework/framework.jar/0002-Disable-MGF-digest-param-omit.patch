@@ -6,13 +6,13 @@ Subject: [PATCH] Disable MGF digest param omit
 ---
 
 diff --git a/smali_classes3/android/security/keystore2/KeymasterUtils.smali b/smali_classes3/android/security/keystore2/KeymasterUtils.smali
-index 4f5f89e..634b7e1 100644
+index de1626d..c09c892 100644
 --- a/smali_classes3/android/security/keystore2/KeymasterUtils.smali
 +++ b/smali_classes3/android/security/keystore2/KeymasterUtils.smali
-@@ -676,6 +676,21 @@
-     .param p0, "securityLevel"    # I
+@@ -573,6 +573,21 @@
+ .method public static blacklist isKeyMintDevice(I)Z
+     .locals 5
  
-     .line 220
 +    const-string v0, "persist.sys.unica.keybox"
 +
 +    const/4 v1, 0x0
@@ -33,3 +33,4 @@ index 4f5f89e..634b7e1 100644
      const/4 v1, 0x1
 -- 
 2.43.0
+

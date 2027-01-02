@@ -8,18 +8,18 @@ Subject: [PATCH] Enable MOBILEAP_WIFI_CONCURRENCY support
  1 file changed, 2 insertions(+)
 
 diff --git a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
-index e5406f0..ad321ea 100644
+index 5980949..67cec07 100644
 --- a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
 +++ b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
-@@ -1315,6 +1315,8 @@
-     .line 99
-     .line 100
+@@ -728,6 +728,8 @@
+     sput-boolean v4, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharingLite:Z
+ 
      :cond_4
 +    sput-boolean v5, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharing:Z
 +
      sget-boolean v1, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharingLite:Z
  
-     .line 101
+     const-string v3, "vendor.wifi.dualconcurrent.interface"
 -- 
 2.43.0
 
