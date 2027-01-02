@@ -3,6 +3,16 @@
 set -euo pipefail
 mkdir -p ~/.config/rclone fw
 printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+# A single file, by its Google Drive id
+if [ "${FILE_ID:-}" ]; then
+    for i in 1 2 3; do
+        rclone backend copyid mydrive: "$FILE_ID" fw/ && break
+        [ "$i" != 3 ] || exit 1
+        sleep 20
+    done
+    ls -la fw
+    exit 0
+fi
 R="mydrive,root_folder_id=1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR:$MODEL"
 
 LIST="$(rclone lsf --files-only --retries 3 "$R" | grep -iE "\.(zip|md5|tar|7z)$" | grep -viE "^(BL|CP|CSC|HOME_CSC)_" || true)"

@@ -46,6 +46,14 @@ for i in img/*.img; do
     mkdir -p "mnt/$P"
     sudo mount -o ro,loop "$i" "mnt/$P" || { echo "::warning::$P could not be opened"; rmdir "mnt/$P"; }
 done
+# Stop here if it is not the right Android version
+SDK="$(sudo grep -m 1 "^ro.build.version.sdk=" mnt/system/system/build.prop | cut -d "=" -f 2)"
+ONEUI="$(sudo grep -m 1 "^ro.build.version.oneui=" mnt/system/system/build.prop | cut -d "=" -f 2 || true)"
+echo "::notice::$(cat out/firmware.txt): Android SDK $SDK, One UI $ONEUI"
+if [ "${WANT_SDK:-}" ] && [ "$SDK" != "$WANT_SDK" ]; then
+    echo "::error::This firmware is SDK $SDK (One UI $ONEUI), it must be SDK $WANT_SDK"
+    exit 1
+fi
 O="$PWD/out"
 for d in mnt/*; do
     P="$(basename "$d")"
