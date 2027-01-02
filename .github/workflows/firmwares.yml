@@ -1,0 +1,68 @@
+name: Get the One UI 7 and 6 files
+
+# Takes the files of the two source firmwares out of Google Drive and puts them in a release,
+# to make the patches for them. Starts when this branch is pushed, or by hand
+on:
+  push:
+    branches: ['firmwares']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  files:
+    name: ${{ matrix.tag }} (${{ matrix.model }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tag: files-ui7, model: G991B, pda: '' }
+          - { tag: files-ui6, model: S901B, pda: 'S901BXXUDFYD9' }
+    env:
+      MODEL: ${{ matrix.model }}
+      PDA: ${{ matrix.pda }}
+      TAG: ${{ matrix.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache /usr/share/swift /usr/local/share/boost
+          sudo docker image prune --all --force > /dev/null || true
+          df -h /
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lz4 attr zip p7zip-full erofs-utils f2fs-tools android-sdk-libsparse-utils
+          sudo apt-get install -y -qq "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe erofs || true
+          sudo modprobe f2fs || true
+          curl -fsSL https://rclone.org/install.sh | sudo bash > /dev/null
+
+      - name: Download
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: bash download.sh
+
+      - name: Extract
+        run: bash extract.sh
+
+      - name: Upload
+        run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --title "$TAG" --notes "Files to make the patches with. Can be deleted later."
+          for i in 1 2 3; do
+            gh release upload "$TAG" out/* -R "$GITHUB_REPOSITORY" --clobber && break
+            [ "$i" != 3 ] || exit 1
+            sleep 20
+          done
+          touch done.txt
+          date > done.txt
+          gh release upload "$TAG" done.txt -R "$GITHUB_REPOSITORY" --clobber
+          ls -la out >> "$GITHUB_STEP_SUMMARY"

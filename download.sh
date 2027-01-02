@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Downloads the firmware of MODEL (the newest one, or the one of PDA) to fw/
+set -euo pipefail
+mkdir -p ~/.config/rclone fw
+printf '%s' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+R="mydrive,root_folder_id=1wXJJyznhwEyQy-cLDMBMaRutsU6gHWOR:$MODEL"
+
+LIST="$(rclone lsf --files-only --retries 3 "$R" | grep -iE "\.(zip|md5|tar|7z)$" | grep -viE "^(BL|CP|CSC|HOME_CSC)_" || true)"
+echo "In the $MODEL folder:"
+echo "$LIST"
+if [ "$PDA" ]; then
+    FILE="$(grep "$PDA" <<< "$LIST" | head -n 1 || true)"
+else
+    # The last four characters are the age of a build: major version, year, month, number
+    FILE="$(while IFS= read -r f; do
+        b="$(grep -oE "${MODEL}[A-Z0-9]{8}" <<< "$f" | head -n 1 || true)"
+        if [ "$b" ]; then echo "${b: -4}|$f"; fi
+    done <<< "$LIST" | LC_ALL=C sort -r | head -n 1 | cut -d "|" -f 2-)"
+fi
+[ "$FILE" ] || { echo "::error::No firmware for $MODEL $PDA in Google Drive"; exit 1; }
+echo "::notice::Using $FILE"
+for i in 1 2 3; do
+    rclone copyto "$R/$FILE" "fw/$FILE" && break
+    [ "$i" != 3 ] || exit 1
+    sleep 20
+done
