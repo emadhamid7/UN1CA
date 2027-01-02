@@ -1,8 +1,11 @@
 # Samsung Internet Browser
 # https://play.google.com/store/apps/details?id=com.sec.android.app.sbrowser
 LOG "- Downloading Samsung Internet app"
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.sec.android.app.sbrowser")" \
-    "$WORK_DIR/system/system/preload/SBrowser/SBrowser.apk"
+if ! DOWNLOAD_GALAXY_STORE_APP "com.sec.android.app.sbrowser" \
+        "$WORK_DIR/system/system/preload/SBrowser/SBrowser.apk"; then
+    LOG "\033[0;33m! Not available for this One UI version, skipping\033[0m"
+    EVAL "rm -rf \"$WORK_DIR/system/system/preload/SBrowser\""
+fi
 
 while IFS= read -r i; do
     i="${i//$WORK_DIR\/system\//}"
