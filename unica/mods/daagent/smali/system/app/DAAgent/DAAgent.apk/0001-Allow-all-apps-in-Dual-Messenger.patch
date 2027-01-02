@@ -22,7 +22,7 @@ index 03e3a4c..0f357ee 100644
          <receiver android:enabled="true" android:exported="true" android:name="com.samsung.android.da.daagent.receiver.DualAppBackupAndRestoreReceiver" android:permission="com.wssnps.permission.COM_WSSNPS">
              <intent-filter android:priority="1000">
 diff --git a/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali b/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali
-index 9a0a3b0..7cf8aeb 100644
+index e0a8d05..d95f117 100644
 --- a/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali
 +++ b/smali/com/samsung/android/da/daagent/provider/WhiteListApps.smali
 @@ -6,9 +6,9 @@
@@ -37,8 +37,8 @@ index 9a0a3b0..7cf8aeb 100644
  
  
  # direct methods
-@@ -362,3 +362,109 @@
-     .line 13
+@@ -193,3 +193,109 @@
+ 
      return-object v0
  .end method
 +
@@ -148,10 +148,10 @@ index 9a0a3b0..7cf8aeb 100644
 +    return-void
 +.end method
 diff --git a/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali b/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali
-index 8b83c43..aacff88 100644
+index 565076f..3da6d19 100644
 --- a/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali
 +++ b/smali/com/samsung/android/da/daagent/receiver/DualAppIntentReceiver.smali
-@@ -27,6 +27,41 @@
+@@ -23,6 +23,41 @@
  .method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
      .locals 21
  
@@ -190,21 +190,22 @@ index 8b83c43..aacff88 100644
 +
 +    :cond_unica_1
 +
-     .line 1
      move-object/from16 v1, p0
  
+     move-object/from16 v2, p1
 diff --git a/smali/com/samsung/android/da/daagent/utils/DAUtility.smali b/smali/com/samsung/android/da/daagent/utils/DAUtility.smali
-index 11ebb52..d230c0d 100644
+index 4be9aa1..5795b16 100644
 --- a/smali/com/samsung/android/da/daagent/utils/DAUtility.smali
 +++ b/smali/com/samsung/android/da/daagent/utils/DAUtility.smali
-@@ -3601,6 +3601,8 @@
+@@ -1905,6 +1905,8 @@
  .method public static updateWhitelistAppsInSystemServer(Landroid/content/Context;)V
      .locals 10
  
 +    invoke-static {p0}, Lcom/samsung/android/da/daagent/provider/WhiteListApps;->refreshWhiteList(Landroid/content/Context;)V
 +
-     .line 1
      new-instance v0, Landroid/os/Bundle;
  
+     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 -- 
 2.43.0
+

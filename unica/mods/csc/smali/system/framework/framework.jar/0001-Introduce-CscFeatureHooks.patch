@@ -1,15 +1,20 @@
-From 8f3aae194f364270111c25e178c30452d6f16cf4 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Fri, 17 Oct 2025 11:57:50 +0200
+From 8bd5feaf00a31876c03c00317a182c9ede415e44 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 18:49:35 +0530
 Subject: [PATCH] Introduce CscFeatureHooks
 
 ---
+ .../android/os/SemSystemProperties.smali      |   6 +
+ .../android/feature/SemCscFeature.smali       |  82 ++++
+ .../io/mesalabs/unica/CscFeatureHooks.smali   | 380 ++++++++++++++++++
+ 3 files changed, 468 insertions(+)
+ create mode 100644 smali_classes6/io/mesalabs/unica/CscFeatureHooks.smali
 
 diff --git a/smali_classes3/android/os/SemSystemProperties.smali b/smali_classes3/android/os/SemSystemProperties.smali
-index 3770714..78882d9 100644
+index 3770714..ed1d53c 100644
 --- a/smali_classes3/android/os/SemSystemProperties.smali
 +++ b/smali_classes3/android/os/SemSystemProperties.smali
-@@ -45,6 +45,15 @@
+@@ -45,6 +45,11 @@
  .method public static whitelist getCountryCode()Ljava/lang/String;
      .locals 2
  
@@ -17,15 +22,11 @@ index 3770714..78882d9 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :unica_9
-+
-+    goto :goto_0
-+
-+    :unica_9
++    if-nez v0, :unica_a
      const-string/jumbo v0, "ro.csc.country_code"
  
      const-string v1, ""
-@@ -53,6 +62,7 @@
+@@ -53,6 +58,7 @@
  
      move-result-object v0
  
@@ -549,3 +550,4 @@ index 0000000..37d44bd
 +.end method
 -- 
 2.43.0
+

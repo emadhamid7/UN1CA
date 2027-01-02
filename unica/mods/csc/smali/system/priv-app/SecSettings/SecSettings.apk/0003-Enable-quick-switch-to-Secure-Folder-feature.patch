@@ -1,15 +1,18 @@
-From cd9f56675bd1c394c1a07bf1c760ccef485d10cb Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Mon, 17 Nov 2025 00:46:42 +0100
+From afda70de565adf7cf64d8aedab2483ef318b070c Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 18:49:36 +0530
 Subject: [PATCH] Enable quick switch to Secure Folder feature
 
 ---
+ .../android/settings/usefulfeature/Usefulfeature$1.smali  | 8 --------
+ .../usefulfeature/functionkey/FunctionKeyUtils.smali      | 4 +---
+ 2 files changed, 1 insertion(+), 11 deletions(-)
 
 diff --git a/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali b/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali
-index c116a4a..7e2f6e2 100644
+index c116a4a..f2ab57c 100644
 --- a/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali
 +++ b/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali
-@@ -242,13 +242,6 @@
+@@ -242,14 +242,6 @@
  
      iput-object v1, v0, Landroid/provider/SearchIndexableData;->className:Ljava/lang/String;
  
@@ -20,17 +23,10 @@ index c116a4a..7e2f6e2 100644
 -    move-result v1
 -
 -    if-eqz v1, :cond_1
- 
+-
      const v1, 0x7f141373
  
-@@ -269,7 +262,6 @@
- 
-     iput-object p1, v0, Lcom/android/settingslib/search/SearchIndexableRaw;->keywords:Ljava/lang/String;
- 
--    :goto_0
-     const-string p1, "function_key_setting"
- 
-     iput-object p1, v0, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
+     invoke-virtual {p1, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 diff --git a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali
 index e4c9603..f79c0a8 100644
 --- a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali
@@ -48,3 +44,4 @@ index e4c9603..f79c0a8 100644
  
 -- 
 2.43.0
+

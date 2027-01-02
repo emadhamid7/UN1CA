@@ -1,17 +1,22 @@
-From 0bb77a4b171d668af1b0b8f069a20883ef852e9d Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Fri, 14 Nov 2025 01:10:03 +0100
+From cee4d2c36a6f3becff1a47efd358868a5a2ffb22 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 18:58:56 +0530
 Subject: [PATCH] Launch UN1CA Updates from suggestions
 
 ---
- .../Settings$FOTASuggestionActivity.smali     | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ .../Settings$FOTASuggestionActivity.smali     | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
 diff --git a/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali b/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-index 1d2c2da8e..6f1e8f374 100644
+index 4c98b39..f0b0374 100644
 --- a/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
 +++ b/smali_classes2/com/android/settings/Settings$FOTASuggestionActivity.smali
-@@ -19,26 +19,37 @@
+@@ -15,30 +15,41 @@
+ 
+ # virtual methods
+ .method public final onCreate(Landroid/os/Bundle;)V
+-    .locals 1
++    .locals 4
  
      invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
  
@@ -60,5 +65,5 @@ index 1d2c2da8e..6f1e8f374 100644
  
      return-void
 -- 
-2.51.2
+2.43.0
 
