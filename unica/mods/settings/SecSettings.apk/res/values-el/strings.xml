@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"Εκτελείτε την πιο πρόσφατη έκδοση."</string>
     <string name="unica_pif_toast_updated">Η ενημέρωση ολοκληρώθηκε με επιτυχία.</string>
     <string name="unica_pif_update_title">Ενημέρωση Play Integrity Fix</string>
+    <string name="unica_recovery_button_title">Κουμπί επανεκκίνησης σε Recovery</string>
     <string name="unica_rom_version_title">Έκδοση ROM</string>
     <string name="unica_secure_ss_title">Να επιτρέπονται τα στιγμιότυπα σε ασφαλείς εφαρμογές</string>
     <string name="unica_settings_title">Ρυθμίσεις UN1CA</string>

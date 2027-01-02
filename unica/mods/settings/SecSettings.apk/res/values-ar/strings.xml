@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"أنت تستخدم أحدث إصدار."</string>
     <string name="unica_pif_toast_updated">تم التحديث بنجاح.</string>
     <string name="unica_pif_update_title">تحديث إضافة Play Integrity Fix</string>
+    <string name="unica_recovery_button_title">زر إعادة التشغيل إلى وضع الاسترداد</string>
     <string name="unica_rom_version_title">إصدار الروم</string>
     <string name="unica_secure_ss_title">السماح بالتقاط صورة شاشة آمنة</string>
     <string name="unica_settings_title">إعدادات UN1CA</string>

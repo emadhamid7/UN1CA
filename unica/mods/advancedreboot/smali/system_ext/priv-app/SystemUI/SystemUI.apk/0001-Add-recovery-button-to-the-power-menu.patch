@@ -1,19 +1,15 @@
 From 372255e67cf705553d67f0c7982c4126bb3d2fc1 Mon Sep 17 00:00:00 2001
 From: Emad Hamid <emad@local>
 Date: Sat, 19 Dec 2026 10:38:47 +0000
-Subject: [PATCH] Add Recovery button to the power menu in place of Emergency call
+Subject: [PATCH] Add recovery button to the power menu
 
 ---
- .../ActionViewModelFactoryDecorator.smali     |  75 +++++++++++
- .../viewmodel/RecoveryActionViewModel.smali   | 118 ++++++++++++++++++
- 2 files changed, 193 insertions(+)
- create mode 100644 smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
 
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 index b76a78b..8b3f048 100644
 --- a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-@@ -41,6 +41,66 @@
+@@ -41,6 +41,95 @@
  
  
  # virtual methods
@@ -50,25 +46,54 @@ index b76a78b..8b3f048 100644
 +
 +    check-cast v1, Landroid/content/Context;
 +
++    invoke-static {v1}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->isEnabled(Landroid/content/Context;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_enabled
++
++    return-object v0
++
++    :cond_enabled
 +    new-instance v2, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;
 +
 +    invoke-direct {v2, v1, p1}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;-><init>(Landroid/content/Context;Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;)V
 +
-+    iget-object v4, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mResourceFactory:Lcom/samsung/android/globalactions/presentation/view/ResourceFactory;
++    const-string v4, "unica_ic_do_recovery"
 +
-+    sget-object v5, Lcom/samsung/android/globalactions/presentation/view/ResourceType;->DRAWABLE_RESTART:Lcom/samsung/android/globalactions/presentation/view/ResourceType;
++    const-string v5, "drawable"
 +
-+    invoke-interface {v4, v5}, Lcom/samsung/android/globalactions/presentation/view/ResourceFactory;->get(Lcom/samsung/android/globalactions/presentation/view/ResourceType;)I
++    invoke-static {v1, v4, v5}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->getResourceId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
 +
 +    move-result v4
 +
 +    invoke-virtual {v3, v4}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setIcon(I)V
 +
-+    const-string v4, "Recovery"
++    const-string v4, "unica_global_action_recovery"
++
++    const-string v5, "string"
++
++    invoke-static {v1, v4, v5}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->getResourceId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v4
++
++    invoke-virtual {v1, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++
++    move-result-object v4
 +
 +    invoke-virtual {v3, v4}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setLabel(Ljava/lang/String;)V
 +
-+    const-string v4, "Tap again to reboot into recovery mode"
++    const-string v4, "unica_global_action_recovery_confirm"
++
++    const-string v5, "string"
++
++    invoke-static {v1, v4, v5}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->getResourceId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v4
++
++    invoke-virtual {v1, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
++
++    move-result-object v4
 +
 +    invoke-virtual {v3, v4}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;->setDescription(Ljava/lang/String;)V
 +
@@ -80,7 +105,7 @@ index b76a78b..8b3f048 100644
  .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
      .locals 13
  
-@@ -130,6 +190,21 @@
+@@ -130,6 +219,21 @@
      :goto_1
      packed-switch v4, :pswitch_data_0
  
@@ -107,7 +132,7 @@ new file mode 100644
 index 0000000..0a6e3eb
 --- /dev/null
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,154 @@
 +.class public Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;
 +.super Ljava/lang/Object;
 +.source "RecoveryActionViewModel.java"
@@ -135,6 +160,42 @@ index 0000000..0a6e3eb
 +    iput-object p2, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;->mGlobalActions:Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;
 +
 +    return-void
++.end method
++
++.method public static getResourceId(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)I
++    .locals 2
++
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v0
++
++    const-string v1, "com.android.systemui"
++
++    invoke-virtual {v0, p1, p2, v1}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public static isEnabled(Landroid/content/Context;)Z
++    .locals 4
++
++    invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v0
++
++    const-string v1, "unica_recovery_button"
++
++    const/4 v2, 0x1
++
++    const/4 v3, -0x2
++
++    invoke-static {v0, v1, v2, v3}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++
++    move-result v0
++
++    return v0
 +.end method
 +
 +

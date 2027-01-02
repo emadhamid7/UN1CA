@@ -49,6 +49,7 @@
     <string name="unica_pif_toast_up_to_date">"You're running the latest version."</string>
     <string name="unica_pif_toast_updated">Update completed successfully.</string>
     <string name="unica_pif_update_title">Update Play Integrity Fix</string>
+    <string name="unica_recovery_button_title">Reboot to recovery button</string>
     <string name="unica_rom_version_title">ROM version</string>
     <string name="unica_secure_ss_title">Allow secure screenshot</string>
     <string name="unica_settings_title">Unica settings</string>

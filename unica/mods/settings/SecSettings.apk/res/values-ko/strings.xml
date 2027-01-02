@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"최신 버전입니다."</string>
     <string name="unica_pif_toast_updated">업데이트가 성공적으로 완료되었습니다.</string>
     <string name="unica_pif_update_title">Play Integrity Fix 업데이트</string>
+    <string name="unica_recovery_button_title">Recovery로 재부팅 버튼</string>
     <string name="unica_rom_version_title">ROM 버전</string>
     <string name="unica_secure_ss_title">보안 스크린샷 허용</string>
     <string name="unica_settings_title">UN1CA 설정</string>

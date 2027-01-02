@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"Siz eng yangi versiyani ishlatayapsiz."</string>
     <string name="unica_pif_toast_updated">Yangilanish muvaffaqiyatli yakunlandi.</string>
     <string name="unica_pif_update_title">Play Integrity Fix yangilash</string>
+    <string name="unica_recovery_button_title">Recovery rejimiga qayta yuklash tugmasi</string>
     <string name="unica_rom_version_title">ROM versiyasi</string>
     <string name="unica_secure_ss_title">Himoyalangan oynalarda skrinshotga ruxsat</string>
     <string name="unica_settings_title">UN1CA Sozlamalari</string>

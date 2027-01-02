@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"Son sürüme sahipsiniz."</string>
     <string name="unica_pif_toast_updated">Güncelleme başarıyla tamamlandı.</string>
     <string name="unica_pif_update_title">"Play Integrity Fix'i güncelle"</string>
+    <string name="unica_recovery_button_title">Kurtarma modunda yeniden başlatma düğmesi</string>
     <string name="unica_rom_version_title">ROM sürümü</string>
     <string name="unica_secure_ss_title">Güvenli uygulamalarda ekran görüntülerine izin ver</string>
     <string name="unica_settings_title">UN1CA Ayarları</string>

@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"आप नवीनतम संस्करण चला रहे हैं।"</string>
     <string name="unica_pif_toast_updated">अपडेट सफलतापूर्वक पूरा हुआ।</string>
     <string name="unica_pif_update_title">Play Integrity Fix अपडेट करें</string>
+    <string name="unica_recovery_button_title">रिकवरी में रीस्टार्ट बटन</string>
     <string name="unica_rom_version_title">ROM संस्करण</string>
     <string name="unica_secure_ss_title">सुरक्षित स्क्रीनशॉट की अनुमति दें</string>
     <string name="unica_settings_title">UN1CA सेटिंग</string>

@@ -1,4 +1,4 @@
 id=advancedreboot
 name=Advanced Reboot
 author=Emad
-description=Replaces the Emergency call button in the power menu with a Reboot to recovery button.
+description=Adds a Recovery button to the power menu, in place of Emergency call, and removes Lockdown mode. The button can be turned off in Unica settings.

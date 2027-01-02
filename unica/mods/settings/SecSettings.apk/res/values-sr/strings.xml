@@ -47,6 +47,7 @@
     <string name="unica_pif_toast_up_to_date">"Користите најновију верзију."</string>
     <string name="unica_pif_toast_updated">Ажурирање је успешно завршено.</string>
     <string name="unica_pif_update_title">Ажурирај Play Integrity Fix</string>
+    <string name="unica_recovery_button_title">Дугме за поновно покретање у Recovery</string>
     <string name="unica_rom_version_title">ROM верзија</string>
     <string name="unica_secure_ss_title">Дозволи сигуран снимак екрана</string>
     <string name="unica_settings_title">UN1CA подешавања</string>
