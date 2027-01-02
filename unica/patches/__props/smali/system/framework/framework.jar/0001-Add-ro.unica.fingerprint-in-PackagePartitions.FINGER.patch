@@ -1,17 +1,17 @@
-From 948b2678a396c171f1740ed8c39b6a99c5e06d13 Mon Sep 17 00:00:00 2001
-From: Fede2782 <78815152+Fede2782@users.noreply.github.com>
-Date: Mon, 17 Aug 2026 00:13:01 +0200
+From e72a0a88085bcf03ce83680029fd87318a2c6156 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 16:33:15 +0530
 Subject: [PATCH] Add ro.unica.fingerprint in PackagePartitions.FINGERPRINT
 
 ---
- smali/android/content/pm/PackagePartitions.smali | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ smali/android/content/pm/PackagePartitions.smali | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/smali/android/content/pm/PackagePartitions.smali b/smali/android/content/pm/PackagePartitions.smali
-index 44089290..533c9b70 100644
+index af8031e..68bbad4 100644
 --- a/smali/android/content/pm/PackagePartitions.smali
 +++ b/smali/android/content/pm/PackagePartitions.smali
-@@ -281,7 +281,7 @@
+@@ -285,7 +285,7 @@
  
      move-result v0
  
@@ -20,7 +20,7 @@ index 44089290..533c9b70 100644
  
      new-array v0, v0, [Ljava/lang/String;
  
-@@ -333,7 +333,17 @@
+@@ -349,7 +349,19 @@
  
      move-result v1
  
@@ -28,6 +28,8 @@ index 44089290..533c9b70 100644
 +    const-string/jumbo v3, "ro.build.fingerprint"
 +
 +    aput-object v3, v0, v1
++
++    sget-object v2, Landroid/content/pm/PackagePartitions;->SYSTEM_PARTITIONS:Ljava/util/ArrayList;
 +
 +    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 +
@@ -40,5 +42,5 @@ index 44089290..533c9b70 100644
      aput-object v2, v0, v1
  
 -- 
-2.55.0
+2.43.0
 

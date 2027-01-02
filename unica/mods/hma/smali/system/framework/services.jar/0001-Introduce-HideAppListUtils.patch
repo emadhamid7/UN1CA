@@ -1,6 +1,6 @@
-From 3da3a4920cca08b01b42b6f44fb9f1ee9def4785 Mon Sep 17 00:00:00 2001
+From 9005d8e8e59ec863272f4d715abaa0befef8b9a4 Mon Sep 17 00:00:00 2001
 From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
-Date: Sat, 2 Jan 2027 15:12:34 +0530
+Date: Sat, 2 Jan 2027 16:33:14 +0530
 Subject: [PATCH] Introduce HideAppListUtils
 
 ---
@@ -83,7 +83,7 @@ index 0000000..e87876c
 +    .end packed-switch
 +.end method
 diff --git a/smali_classes2/com/android/server/pm/ComputerEngine.smali b/smali_classes2/com/android/server/pm/ComputerEngine.smali
-index bb2ac59..cdbba76 100644
+index bb2ac59..2d8071a 100644
 --- a/smali_classes2/com/android/server/pm/ComputerEngine.smali
 +++ b/smali_classes2/com/android/server/pm/ComputerEngine.smali
 @@ -14553,7 +14553,7 @@
@@ -225,22 +225,22 @@ index bb2ac59..cdbba76 100644
 +
 +    const/4 v1, 0x0
 +
-+    if-eqz v0, :unica_1
++    if-eqz v0, :cond_6
 +
-+    iget-object v0, v10, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
++    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
-+    if-eqz v0, :unica_1
++    if-eqz v0, :cond_6
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 +
 +    move-result-object v0
 +
-+    if-nez v0, :unica_2
++    if-nez v0, :cond_0
 +
-+    goto :unica_3
++    goto :goto_0
 +
-+    :unica_2
-+    iget-object v0, v10, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
++    :cond_0
++    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 +
@@ -250,17 +250,17 @@ index bb2ac59..cdbba76 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :unica_1
++    if-eqz v0, :cond_6
 +
 +    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 +
 +    move-result v2
 +
-+    if-eqz v2, :unica_4
++    if-eqz v2, :cond_1
 +
-+    goto :unica_3
++    goto :goto_0
 +
-+    :unica_4
++    :cond_1
 +    const-string v2, "com.android.vending"
 +
 +    invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -269,38 +269,38 @@ index bb2ac59..cdbba76 100644
 +
 +    const/4 v3, 0x1
 +
-+    if-eqz v2, :unica_5
++    if-eqz v2, :cond_2
 +
 +    return v3
 +
-+    :unica_5
-+    if-eqz p2, :unica_1
++    :cond_2
++    if-eqz p2, :cond_6
 +
 +    invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 +
 +    move-result v2
 +
-+    if-eqz v2, :unica_6
++    if-eqz v2, :cond_3
 +
-+    goto :unica_3
++    goto :goto_0
 +
-+    :unica_6
++    :cond_3
 +    invoke-virtual {v0, p2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 +
 +    move-result v0
 +
-+    if-eqz v0, :unica_7
++    if-eqz v0, :cond_4
 +
 +    return v1
 +
-+    :unica_7
++    :cond_4
 +    const-string/jumbo v0, "youtube"
 +
 +    invoke-virtual {p2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 +
 +    move-result v0
 +
-+    if-nez v0, :unica_1
++    if-nez v0, :cond_6
 +
 +    const-string/jumbo v0, "microg"
 +
@@ -308,7 +308,7 @@ index bb2ac59..cdbba76 100644
 +
 +    move-result v0
 +
-+    if-nez v0, :unica_1
++    if-nez v0, :cond_6
 +
 +    const-string/jumbo v0, "revanced"
 +
@@ -316,7 +316,7 @@ index bb2ac59..cdbba76 100644
 +
 +    move-result v0
 +
-+    if-nez v0, :unica_1
++    if-nez v0, :cond_6
 +
 +    const-string v0, "gms"
 +
@@ -324,40 +324,40 @@ index bb2ac59..cdbba76 100644
 +
 +    move-result p2
 +
-+    if-eqz p2, :unica_8
++    if-eqz p2, :cond_5
 +
-+    goto :unica_3
++    goto :goto_0
 +
-+    :unica_8
-+    invoke-virtual {v10, p1}, Lcom/android/server/pm/ComputerEngine;->isCallerSystem(I)Z
++    :cond_5
++    invoke-virtual {p0, p1}, Lcom/android/server/pm/ComputerEngine;->isCallerSystem(I)Z
 +
-+    move-result v10
++    move-result p0
 +
-+    if-nez v10, :unica_1
++    if-nez p0, :cond_6
 +
 +    invoke-static {p1}, Landroid/os/Process;->isIsolated(I)Z
 +
-+    move-result v10
++    move-result p0
 +
-+    if-nez v10, :unica_1
++    if-nez p0, :cond_6
 +
 +    invoke-static {p1}, Landroid/os/Process;->isSdkSandboxUid(I)Z
 +
-+    move-result v10
++    move-result p0
 +
-+    if-nez v10, :unica_1
++    if-nez p0, :cond_6
 +
 +    return v3
 +
-+    :unica_1
-+    :unica_3
++    :cond_6
++    :goto_0
 +    return v1
 +.end method
 +
 +.method public final isCallerHome(II)Z
 +    .locals 1
 +
-+    iget-object v0, v0, Lcom/android/server/pm/ComputerEngine;->mDefaultAppProvider:Lcom/android/server/pm/DefaultAppProvider;
++    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mDefaultAppProvider:Lcom/android/server/pm/DefaultAppProvider;
 +
 +    invoke-virtual {v0, p2}, Lcom/android/server/pm/DefaultAppProvider;->getDefaultHome(I)Ljava/lang/String;
 +
@@ -370,7 +370,7 @@ index bb2ac59..cdbba76 100644
 +    return v0
 +
 +    :unica_d
-+    invoke-virtual {v0, p1, p2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(ILjava/lang/String;)Z
++    invoke-virtual {p0, p1, p2}, Lcom/android/server/pm/ComputerEngine;->isCallerSameApp(ILjava/lang/String;)Z
 +
 +    move-result v0
 +
@@ -386,51 +386,51 @@ index bb2ac59..cdbba76 100644
 +
 +    const/4 v1, 0x1
 +
-+    if-eqz v0, :unica_e
++    if-eqz v0, :cond_0
 +
 +    return v1
 +
-+    :unica_e
-+    iget-object v1, v1, Lcom/android/server/pm/ComputerEngine;->mSettings:Lcom/android/server/pm/ComputerEngine$Settings;
++    :cond_0
++    iget-object p0, p0, Lcom/android/server/pm/ComputerEngine;->mSettings:Lcom/android/server/pm/ComputerEngine$Settings;
 +
 +    invoke-static {p1}, Landroid/os/UserHandle;->getAppId(I)I
 +
 +    move-result p1
 +
-+    iget-object v1, v1, Lcom/android/server/pm/ComputerEngine$Settings;->mSettings:Lcom/android/server/pm/Settings;
++    iget-object p0, p0, Lcom/android/server/pm/ComputerEngine$Settings;->mSettings:Lcom/android/server/pm/Settings;
 +
-+    invoke-virtual {v1, p1}, Lcom/android/server/pm/Settings;->getSettingLPr(I)Lcom/android/server/pm/SettingBase;
++    invoke-virtual {p0, p1}, Lcom/android/server/pm/Settings;->getSettingLPr(I)Lcom/android/server/pm/SettingBase;
 +
-+    move-result-object v1
++    move-result-object p0
 +
 +    const/4 p1, 0x0
 +
-+    if-nez v1, :unica_f
++    if-nez p0, :cond_1
 +
 +    return p1
 +
-+    :unica_f
-+    invoke-virtual {v1}, Lcom/android/server/pm/SettingBase;->getFlags()I
++    :cond_1
++    invoke-virtual {p0}, Lcom/android/server/pm/SettingBase;->getFlags()I
 +
-+    move-result v1
++    move-result p0
 +
-+    and-int/lit8 v0, v1, 0x1
++    and-int/lit8 v0, p0, 0x1
 +
-+    if-eq v0, v1, :unica_10
++    if-eq v0, v1, :cond_3
 +
 +    const/16 v0, 0x80
 +
-+    and-int/2addr v1, v0
++    and-int/2addr p0, v0
 +
-+    if-ne v1, v0, :unica_11
++    if-ne p0, v0, :cond_2
 +
-+    goto :unica_12
++    goto :goto_0
 +
-+    :unica_11
++    :cond_2
 +    return p1
 +
-+    :unica_10
-+    :unica_12
++    :cond_3
++    :goto_0
 +    return v1
 +.end method
 +

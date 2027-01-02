@@ -1,29 +1,31 @@
-From 4463d74624598458ec43f2892eeca8b96a9177eb Mon Sep 17 00:00:00 2001
-From: utkustnr <utkuustuner@proton.me>
-Date: Fri, 24 Oct 2025 15:11:39 +0200
+From 612aa24ef3a71e581915ebec23de46c98ac6b701 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 16:33:22 +0530
 Subject: [PATCH] Allow app target SDK bypass
 
 ---
+ .../server/pm/InstallPackageHelper.smali      |  7 +++++
+ .../pm/PackageManagerServiceUtils.smali       | 29 +++++++++++++++++++
+ 2 files changed, 36 insertions(+)
 
 diff --git a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
-index 95fb218..05daeac 100644
+index 95fb218..237989c 100644
 --- a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
-@@ -17108,7 +17108,13 @@
+@@ -17108,6 +17108,13 @@
      const/4 v2, 0x1
  
      :cond_14
--    if-nez v2, :cond_16
 +    if-nez v2, :unica_0
 +
 +    invoke-static {}, Lcom/android/server/pm/PackageManagerServiceUtils;->isTargetSdkBypassAllowed()Z
 +
 +    move-result v2
 +
-+    :unica_0    if-nez v2, :cond_16
++    :unica_0
+     if-nez v2, :cond_16
  
      invoke-interface {v13}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getTargetSdkVersion()I
- 
 diff --git a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
 index 03580d4..4c0f74c 100644
 --- a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
@@ -63,3 +65,4 @@ index 03580d4..4c0f74c 100644
 +.end method
 -- 
 2.43.0
+
