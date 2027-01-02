@@ -1,5 +1,7 @@
 system 0 0 755 capabilities=0x0
-system/lib 0 0 755 capabilities=0x0
-system/lib/libnfc_sec_jni.so 0 0 644 capabilities=0x0
 system/lib64 0 0 755 capabilities=0x0
-system/lib64/libnfc_sec_jni.so 0 0 644 capabilities=0x0
+/system/etc/libnfc-nci\.conf u:object_r:system_lib_file:s0
+/system/lib64/libnfc_sec_jni\.so u:object_r:system_lib_file:s0
+/system/lib64/libnfc-nci_flags\.so u:object_r:system_lib_file:s0
+/system/lib64/libnfc-sec\.so u:object_r:system_lib_file:s0
+/system/lib64/libstatslog_nfc\.so u:object_r:system_lib_file:s0

@@ -4,36 +4,42 @@ Date: Fri, 24 Oct 2025 14:45:06 +0200
 Subject: [PATCH] Allow app downgrade
 
 ---
- .../server/pm/PackageManagerService.smali        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
 
-diff --git a/smali_classes2/com/android/server/pm/PackageManagerService.smali b/smali_classes2/com/android/server/pm/PackageManagerService.smali
-index 773266ffc..eb0880764 100644
---- a/smali_classes2/com/android/server/pm/PackageManagerService.smali
-+++ b/smali_classes2/com/android/server/pm/PackageManagerService.smali
-@@ -22001,6 +22001,22 @@
+diff --git a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
+index 03580d4..dfa8e60 100644
+--- a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
++++ b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
+@@ -2335,6 +2335,31 @@
+ .method public static isDowngradePermitted(IZ)Z
+     .locals 3
  
-     if-nez v0, :cond_b
- 
-+    iget-object v0, v2, Lcom/android/server/pm/InstallPackageHelper;->mContext:Landroid/content/Context;
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
++
++    move-result-object v0
++
++    if-eqz v0, :unica_0
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
 +
-+    const-string v3, "unica_allow_downgrade"
++    const-string v1, "unica_allow_downgrade"
 +
-+    const/4 v4, 0x0
++    const/4 v2, 0x0
 +
-+    invoke-static {v0, v3, v4}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_b
++    if-eqz v0, :unica_0
 +
-     :try_start_3
-     invoke-interface {v10}, Lcom/android/server/pm/pkg/AndroidPackage;->getLongVersionCode()J
++    const/4 v0, 0x1
++
++    return v0
++
++    :unica_0
+     and-int/lit16 v0, p0, 0x80
  
+     const/4 v1, 0x0
 -- 
-2.51.1
-
+2.43.0

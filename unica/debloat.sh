@@ -21,7 +21,6 @@ system/etc/proca.db
 
 # Samsung SIM Unlock
 SYSTEM_DEBLOAT+="
-system/bin/ssud
 system/etc/init/ssu_$(GET_PROP "system" "ro.product.system.name").rc
 system/etc/init/ssu.rc
 system/etc/permissions/privapp-permissions-com.samsung.ssu.xml
@@ -83,10 +82,6 @@ SYSTEM_DEBLOAT+="
 system/etc/permissions/privapp-permissions-com.samsung.android.game.gamehome.xml
 system/priv-app/GameHome
 "
-
-ADD_TO_WORK_DIR "pa2qxxx" "system" \
-    "system/etc/permissions/signature-permissions-com.samsung.android.game.gamehome.xml" \
-    0 0 644 "u:object_r:system_file:s0"
 
 # Gemini shortcut
 PRODUCT_DEBLOAT+="
@@ -174,36 +169,23 @@ system/etc/permissions/privapp-permissions-com.microsoft.skydrive.xml
 system/priv-app/OneDrive_Samsung_v3
 "
 
-# My Galaxy
-SYSTEM_DEBLOAT+="
-system/etc/permissions/privapp-permissions-com.mygalaxy.service.xml
-system/etc/sysconfig/preinstalled-packages-com.mygalaxy.service.xml
-system/priv-app/MyGalaxyService
-"
-
 # Samsung Analytics
 SYSTEM_DEBLOAT+="
 system/app/DsmsAPK
 system/etc/permissions/privapp-permissions-com.samsung.android.dqagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.diagmonagent.xml
 system/etc/permissions/privapp-permissions-com.sec.android.soagent.xml
-system/priv-app/DeviceQualityAgent36
-system/priv-app/DiagMonAgent95
-system/priv-app/SOAgent76
+system/priv-app/DeviceQualityAgent35
+system/priv-app/DiagMonAgent94
+system/priv-app/SOAgent75
 "
 
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CONTEXTSERVICE_ENABLE_SURVEY_MODE" --delete
 
 # Samsung AR Emoji
 SYSTEM_DEBLOAT+="
-system/etc/default-permissions/default-permissions-com.sec.android.mimage.avatarstickers.xml
-system/etc/permissions/privapp-permissions-com.samsung.android.aremojieditor.xml
-system/etc/permissions/privapp-permissions-com.sec.android.mimage.avatarstickers.xml
-system/etc/permissions/signature-permissions-com.sec.android.mimage.avatarstickers.xml
 system/app/ARCore
 system/priv-app/AREmoji
-system/priv-app/AREmojiEditor
-system/priv-app/AvatarEmojiSticker
 system/priv-app/StickerFaceARAvatar
 "
 
@@ -216,12 +198,6 @@ system/app/SamsungCalendar
 # Samsung Free
 SYSTEM_DEBLOAT+="
 system/app/MinusOnePage
-"
-
-# Samsung Language Core
-SYSTEM_DEBLOAT+="
-system/etc/permissions/signature-permissions-com.samsung.android.offline.languagemodel.xml
-system/priv-app/OfflineLanguageModel_stub
 "
 
 # Samsung Pass
@@ -317,18 +293,11 @@ SYSTEM_DEBLOAT+="
 system/priv-app/SVoiceIME
 "
 
-# Voice Access
-SYSTEM_DEBLOAT+="
-system/app/VoiceAccess
-system/etc/sysconfig/feature-a11y-preload-voacc.xml
-"
-
 # Bixby
 SYSTEM_DEBLOAT+="
 system/app/BixbyWakeup
 system/app/VisionIntelligence3.7
 system/priv-app/Bixby
-system/priv-app/BixbyInterpreter
 system/priv-app/BixbyVisionFramework3.5
 system/etc/sysconfig/bixbyagent.xml
 system/etc/permissions/privapp-permissions-com.samsung.android.bixby.agent.xml
@@ -340,7 +309,6 @@ system/etc/preferred-apps/com.samsung.android.bixby.agent.xml
 # Product extra debloat
 PRODUCT_DEBLOAT+="
 app/YouTube
-priv-app/AiWallpaper
 priv-app/FamilyLinkParentalControls
 priv-app/GoogleOneTimeInitializer
 priv-app/GoogleRestore
@@ -358,7 +326,6 @@ system/app/ParentalCare
 system/app/Rampart
 system/app/SafetyInformation
 system/app/SilentLog
-system/priv-app/BudsUniteManager
 system/priv-app/DigitalWellbeing
 system/priv-app/EnhancedAttestationAgent
 system/priv-app/ImsLogger

@@ -4,33 +4,62 @@ Date: Fri, 24 Oct 2025 15:11:39 +0200
 Subject: [PATCH] Allow app target SDK bypass
 
 ---
+
 diff --git a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
-index 881b419..3630a93 100644
+index 95fb218..05daeac 100644
 --- a/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
 +++ b/smali_classes2/com/android/server/pm/InstallPackageHelper.smali
-@@ -15766,6 +15766,25 @@
+@@ -17108,7 +17108,13 @@
+     const/4 v2, 0x1
  
-     and-int/2addr v0, v6
+     :cond_14
+-    if-nez v2, :cond_16
++    if-nez v2, :unica_0
++
++    invoke-static {}, Lcom/android/server/pm/PackageManagerServiceUtils;->isTargetSdkBypassAllowed()Z
++
++    move-result v2
++
++    :unica_0    if-nez v2, :cond_16
  
-+    if-eqz v0, :rp_cond_0
+     invoke-interface {v13}, Lcom/android/internal/pm/parsing/pkg/ParsedPackage;->getTargetSdkVersion()I
+ 
+diff --git a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
+index 03580d4..4c0f74c 100644
+--- a/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
++++ b/smali_classes2/com/android/server/pm/PackageManagerServiceUtils.smali
+@@ -3875,3 +3875,32 @@
+     :goto_9
+     return p2
+ .end method
 +
-+    move/from16 v0, v24
++.method public static isTargetSdkBypassAllowed()Z
++    .locals 3
 +
-+    goto :goto_11
++    invoke-static {}, Landroid/app/ActivityThread;->currentApplication()Landroid/app/Application;
 +
-+    :rp_cond_0
-+    iget-object v0, v1, Lcom/android/server/pm/InstallPackageHelper;->mContext:Landroid/content/Context;
++    move-result-object v0
++
++    if-eqz v0, :unica_0
 +
 +    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
 +
-+    const-string v14, "unica_allow_sdkbypass"
++    const-string v1, "unica_allow_sdkbypass"
 +
-+    invoke-static {v0, v14, v9}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++    const/4 v2, 0x0
++
++    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
 +    move-result v0
 +
-     if-eqz v0, :cond_15
- 
-     move/from16 v0, v24
++    return v0
++
++    :unica_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
+-- 
+2.43.0

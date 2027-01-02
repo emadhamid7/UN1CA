@@ -1,17 +1,15 @@
 From 2b4be4ef5c33448892ca72c07e0fa4620002d8fd Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
 Date: Thu, 11 Sep 2025 19:30:48 +0200
 Subject: [PATCH] Disable KnoxGuard
 
 ---
- .../service/KnoxGuardSeService.smali          | 30 +++++--------------
- 1 file changed, 7 insertions(+), 23 deletions(-)
 
 diff --git a/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali b/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali
-index 68727f0e8..e2813e8d6 100644
+index 8167cad..4a03184 100644
 --- a/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali
 +++ b/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali
-@@ -147,37 +147,21 @@
+@@ -139,37 +139,21 @@
  .end method
  
  .method public constructor <init>(Landroid/content/Context;)V
@@ -57,5 +55,4 @@ index 68727f0e8..e2813e8d6 100644
  
  .method public static bindAndSetToLockScreen()V
 -- 
-2.51.1
-
+2.43.0

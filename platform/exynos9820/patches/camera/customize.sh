@@ -17,31 +17,17 @@ ADD_TO_WORK_DIR "a26xxx" "system" "system/lib64/libTracking.polarr.so" 0 0 644 "
 LOG_STEP_OUT
 
 # Fix night mode processing
-# libMultiFrameProcessing30.snapwrapper is in the "system" folder of this module: the stock one only talks to
-# the HIDL SNAP service, which is replaced by the AIDL one in this platform
-LOG_STEP_IN "- Adding S21 (p3sxxx) SWISP libraries and models"
+# libMultiFrameProcessing30.snapwrapper is in the "system" folder of this module, it works with the stock S10 library
+LOG_STEP_IN "- Adding S21 SWISP models"
 if [ -d "$WORK_DIR/vendor/saiv/swisp_1.0" ]; then
     DELETE_FROM_WORK_DIR "vendor" "saiv/swisp_1.0"
 fi
-ADD_TO_WORK_DIR "p3sxxx" "vendor" "saiv/swisp_1.0"
-ADD_TO_WORK_DIR "p3sxxx" "system" "system/lib64/libSwIsp_core.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-ADD_TO_WORK_DIR "p3sxxx" "system" "system/lib64/libSwIsp_wrapper_v1.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "saiv/swisp_1.0" 0 2000 755 "u:object_r:vendor_snap_file:s0"
 LOG_STEP_OUT
 
 # Fix document scan, text capture and smart crop
-# "system" folder of this module:
-# - libSmartScan: stock S10/Note10 page detector, the one from the source firmware needs a newer NPU
-# - libeden_wrapper_system/libsnap_aidl: S21 (p3sxxx) AI runtime, it still supports the older Exynos NPU (EDEN)
+# libSmartScan is in the "system" folder of this module (stock S10/Note10 page detector, the S21 one needs a newer NPU)
 LOG_STEP_IN "- Fixing document scan"
-DELETE_FROM_WORK_DIR "system" "system/lib64/libenn_wrapper_system.so"
-if grep -q "MLSCDetection" "$WORK_DIR/system/system/lib64/libDeepDocRectify.camera.samsung.so" 2> /dev/null; then
-    # The crop library needs a function the stock detector has under another name, see smartscan/libSmartScan.c
-    LOG "- Adding MLSCDetection to /system/system/lib64/libSmartScan.camera.samsung.so"
-    LC_ALL=C sed "s/libSmartScan\.camera\.samsung\.so/libS10Detect.camera.samsung.so/g" \
-        "$MODPATH/system/lib64/libSmartScan.camera.samsung.so" > "$WORK_DIR/system/system/lib64/libS10Detect.camera.samsung.so"
-    SET_METADATA "system" "system/lib64/libS10Detect.camera.samsung.so" 0 0 644 "u:object_r:system_lib_file:s0"
-    EVAL "cp -a \"$MODPATH/smartscan/libSmartScan.camera.samsung.so\" \"$WORK_DIR/system/system/lib64/libSmartScan.camera.samsung.so\""
-fi
 for f in "libSmartScan" "libDocRectifyWrapper" "libRectify" "libSceneDetector_v1"; do
     if [ ! -f "$WORK_DIR/system/system/lib64/$f.camera.samsung.so" ]; then
         LOGW "File not found: /system/system/lib64/$f.camera.samsung.so"
@@ -72,7 +58,3 @@ APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
 # There is no high resolution sensor in these devices, the button is always shown otherwise
 APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
     "$MODPATH/SamsungCamera.apk/0002-Remove-high-resolution-button-from-Photo-mode.patch"
-
-# Crop scanned documents with plain graphics code if the native scan engine fails
-APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
-    "$MODPATH/SamsungCamera.apk/0003-Crop-documents-without-the-native-scan-engine.patch"

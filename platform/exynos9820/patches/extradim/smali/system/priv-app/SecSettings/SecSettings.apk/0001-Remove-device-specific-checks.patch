@@ -4,10 +4,9 @@ Date: Thu, 17 Dec 2026 20:00:00 +0530
 Subject: [PATCH] accessibility: Remove device specific checks
 
 ---
- .../accessibility/SecAccessibilityUtils.smali | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
 
 diff --git a/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali b/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
+index 65b49e7..bb3687d 100644
 --- a/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
 +++ b/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
 @@ -21,15 +21,7 @@
@@ -27,22 +26,20 @@ diff --git a/smali_classes4/com/samsung/android/settings/accessibility/SecAccess
  
      invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
  
-@@ -1472,13 +1464,9 @@
+@@ -1485,13 +1477,9 @@
  
-     move-result v0
+     sget-boolean v1, Lcom/samsung/android/settings/accessibility/AccessibilityRune;->FEATURE_ACCESSIBILITY_SETTINGS_HOME_APPLIANCE_BACKUP:Z
  
 -    const-string/jumbo v1, "ro.surface_flinger.protected_contents"
 -
--    const/4 v2, 0x0
--
+     const/4 v2, 0x0
+ 
 -    invoke-static {v1, v2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 -
 -    move-result v1
-+    const/4 v2, 0x0
-+
 +    const/4 v1, 0x1
  
      const/4 v3, 0x1
  
 -- 
-2.51.0
+2.43.0

@@ -4,54 +4,40 @@ Date: Sat, 11 Oct 2025 02:07:54 +0200
 Subject: [PATCH] Remove brightness threshold values
 
 ---
- .../android/hardware/display/RefreshRateConfig.smali | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-index 7d9182d5..c4340ef7 100644
+index e752c17..6d3e234 100644
 --- a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
 +++ b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
-@@ -386,7 +386,7 @@
+@@ -529,7 +529,7 @@
  
-     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     move-result-object v0
  
--    const-string v0, "SEAMLESS_BRT: 84,85"
-+    const-string v0, "SEAMLESS_BRT: "
+-    const-string v1, "108,110"
++    const-string v1, ""
  
-     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
-@@ -441,7 +441,7 @@
+@@ -606,7 +606,7 @@
  
-     invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     move-result-object v0
  
--    const-string v0, "SEAMLESS_LUX: 200,1500"
-+    const-string v0, "SEAMLESS_LUX: "
+-    const-string v1, "200,2500"
++    const-string v1, ""
  
-     invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
  
-@@ -584,7 +584,7 @@
- .end method
+@@ -731,9 +731,9 @@
  
- .method public static blacklist getMainInstance()Lcom/samsung/android/hardware/display/RefreshRateConfig;
--    .locals 5
-+    .locals 4
+     const-string v2, "persist.dm.passive.ambient_brightness"
  
-     sget-object v0, Lcom/samsung/android/hardware/display/RefreshRateConfig;->sInstance:Lcom/samsung/android/hardware/display/RefreshRateConfig;
- 
-@@ -596,11 +596,9 @@
- 
-     const-string/jumbo v2, "persist.dm.passive.ambient_brightness"
- 
--    const-string v3, "84,85"
--
--    const-string v4, "200,1500"
+-    const-string v3, "108,110"
 +    const-string v3, ""
  
--    invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-+    invoke-direct {v0, v3, v3, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+-    const-string v4, "200,2500"
++    const-string v4, ""
  
-     const-string v1, "2"
+     invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
  
 -- 
-2.51.0
-
+2.43.0

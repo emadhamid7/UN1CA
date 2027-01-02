@@ -28,26 +28,12 @@ Any form of contribution, suggestions, bug report or feature request for the pro
 
 # Features
 ### Core features:
-- Based on the latest stable Galaxy S22 firmware
+- Based on the latest stable Galaxy S21 firmware (One UI 7, Android 15)
 - EROFS powered
-- Galaxy S25 wallpapers/sounds included
-- Galaxy AI support
-  - Audio eraser
-  - Browsing assist
-  - Call assist
-  - Drawing assist
-  - Interpreter
-  - Note assist
-  - Now brief
-  - Photo assist
-  - Semantic search
-  - Transcript assist
-  - Writing assist
+- Galaxy S25 sounds included
 - High end animations
 - Native/live blur support
 - AOD clock transition support
-- Adaptive color tone support
-- Adaptive refresh rate support
 - Extra brightness support
 - Picture remaster support
 - Object, shadow and reflection eraser support

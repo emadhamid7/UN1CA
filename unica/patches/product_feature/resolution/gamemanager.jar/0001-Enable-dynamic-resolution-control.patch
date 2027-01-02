@@ -1,27 +1,25 @@
-From 14b5d1a47050e1475321ecdf8c54a04776ff4bc4 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Mon, 6 Oct 2025 21:21:15 +0200
+From c02f00fe1b1e344727c8441f569e5d324635237b Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 14:55:06 +0530
 Subject: [PATCH] Enable dynamic resolution control
 
 ---
- .../android/game/GameManagerService$DisplayListener.smali     | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ .../android/game/GameManagerService$DisplayListener.smali       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/smali/com/samsung/android/game/GameManagerService$DisplayListener.smali b/smali/com/samsung/android/game/GameManagerService$DisplayListener.smali
-index 4cb4380..5d041b4 100644
+index 0a06997..5162fef 100644
 --- a/smali/com/samsung/android/game/GameManagerService$DisplayListener.smali
 +++ b/smali/com/samsung/android/game/GameManagerService$DisplayListener.smali
-@@ -59,9 +59,7 @@
+@@ -61,7 +61,7 @@
  
-     const-string v0, "WQHD,FHD,HD"
+     const-string v1, ""
  
--    const-string v1, ""
--
 -    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +    invoke-virtual {v0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
  
      move-result v0
  
 -- 
-2.51.0
+2.43.0
 

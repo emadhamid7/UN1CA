@@ -4,14 +4,9 @@ Date: Fri, 17 Oct 2025 11:57:50 +0200
 Subject: [PATCH] Introduce CscFeatureHooks
 
 ---
- .../android/os/SemSystemProperties.smali      |  10 +
- .../android/feature/SemCscFeature.smali       | 107 ++++-
- .../io/mesalabs/unica/CscFeatureHooks.smali   | 380 ++++++++++++++++++
- 3 files changed, 477 insertions(+), 20 deletions(-)
- create mode 100644 smali_classes6/io/mesalabs/unica/CscFeatureHooks.smali
 
 diff --git a/smali_classes3/android/os/SemSystemProperties.smali b/smali_classes3/android/os/SemSystemProperties.smali
-index d40468a0..1238450f 100644
+index 3770714..78882d9 100644
 --- a/smali_classes3/android/os/SemSystemProperties.smali
 +++ b/smali_classes3/android/os/SemSystemProperties.smali
 @@ -45,6 +45,15 @@
@@ -22,11 +17,11 @@ index d40468a0..1238450f 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_9
 +
 +    goto :goto_0
 +
-+    :cond_0
++    :unica_9
      const-string/jumbo v0, "ro.csc.country_code"
  
      const-string v1, ""
@@ -34,266 +29,141 @@ index d40468a0..1238450f 100644
  
      move-result-object v0
  
-+    :goto_0
++    :unica_a
      return-object v0
  .end method
  
 diff --git a/smali_classes6/com/samsung/android/feature/SemCscFeature.smali b/smali_classes6/com/samsung/android/feature/SemCscFeature.smali
-index 41421590..0138a30f 100644
+index 2e787dd..7fce960 100644
 --- a/smali_classes6/com/samsung/android/feature/SemCscFeature.smali
 +++ b/smali_classes6/com/samsung/android/feature/SemCscFeature.smali
-@@ -1873,6 +1873,19 @@
+@@ -2111,6 +2111,21 @@
  .method public whitelist getBoolean(Ljava/lang/String;)Z
-     .locals 4
+     .locals 5
  
++    if-eqz p1, :unica_0
++
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_0
 +
 +    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
 +
-+    move-result p0
++    move-result v0
 +
-+    return p0
++    return v0
 +
-+    :cond_0
-     const-string v0, "[getBoolean] tag : "
++    :unica_0
+     const/4 v0, 0x0
  
-     const/4 v1, 0x0
-@@ -1884,7 +1897,7 @@
- 
-     sget-boolean v2, Lcom/samsung/android/feature/SemCscFeature;->DEBUG:Z
- 
--    if-eqz v2, :cond_0
-+    if-eqz v2, :cond_1
- 
-     const-string v2, "SemCscFeature"
- 
-@@ -1906,8 +1919,8 @@
- 
-     invoke-static {v2, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
- 
--    :cond_0
--    if-eqz p0, :cond_1
-+    :cond_1
-+    if-eqz p0, :cond_2
- 
-     invoke-static {p0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
- 
-@@ -1918,13 +1931,26 @@
-     return p0
- 
-     :catch_0
--    :cond_1
-+    :cond_2
-     return v1
- .end method
- 
+     :try_start_0
+@@ -2177,6 +2192,21 @@
  .method public whitelist getBoolean(Ljava/lang/String;Z)Z
-     .locals 3
+     .locals 4
  
++    if-eqz p1, :unica_0
++
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_0
 +
 +    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
 +
-+    move-result p0
++    move-result v0
 +
-+    return p0
++    return v0
 +
-+    :cond_0
-     const-string v0, "[getBoolean] tag : "
- 
++    :unica_0
      :try_start_0
-@@ -1934,7 +1960,7 @@
+     invoke-direct {p0, p1}, Lcom/samsung/android/feature/SemCscFeature;->get(Ljava/lang/String;)Ljava/lang/String;
  
-     sget-boolean v1, Lcom/samsung/android/feature/SemCscFeature;->DEBUG:Z
- 
--    if-eqz v1, :cond_0
-+    if-eqz v1, :cond_1
- 
-     const-string v1, "SemCscFeature"
- 
-@@ -1962,8 +1988,8 @@
- 
-     invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
- 
--    :cond_0
--    if-eqz p0, :cond_1
-+    :cond_1
-+    if-eqz p0, :cond_2
- 
-     invoke-static {p0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
- 
-@@ -1974,7 +2000,7 @@
-     return p0
- 
-     :catch_0
--    :cond_1
-+    :cond_2
-     return p2
- .end method
- 
-@@ -2001,6 +2027,19 @@
+@@ -2271,6 +2301,21 @@
  .method public whitelist getInt(Ljava/lang/String;)I
-     .locals 4
+     .locals 5
  
++    if-eqz p1, :unica_0
++
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_0
 +
 +    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 +
-+    move-result p0
++    move-result v0
 +
-+    return p0
++    return v0
 +
-+    :cond_0
-     const-string v0, "[getInt] tag : "
- 
-     const/4 v1, -0x1
-@@ -2012,7 +2051,7 @@
- 
-     sget-boolean v2, Lcom/samsung/android/feature/SemCscFeature;->DEBUG:Z
- 
--    if-eqz v2, :cond_0
-+    if-eqz v2, :cond_1
- 
-     const-string v2, "SemCscFeature"
- 
-@@ -2034,8 +2073,8 @@
- 
-     invoke-static {v2, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
- 
--    :cond_0
--    if-eqz p0, :cond_1
-+    :cond_1
-+    if-eqz p0, :cond_2
- 
-     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
- 
-@@ -2046,13 +2085,26 @@
-     return p0
- 
-     :catch_0
--    :cond_1
-+    :cond_2
-     return v1
- .end method
- 
- .method public whitelist getInt(Ljava/lang/String;I)I
-     .locals 3
- 
-+    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
-+
-+    move-result-object v0
-+
-+    if-eqz v0, :cond_0
-+
-+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
-+
-+    move-result p0
-+
-+    return p0
-+
-+    :cond_0
-     const-string v0, "[getInt] tag : "
++    :unica_0
+     const/4 v0, -0x1
  
      :try_start_0
-@@ -2062,7 +2114,7 @@
- 
-     sget-boolean v1, Lcom/samsung/android/feature/SemCscFeature;->DEBUG:Z
- 
--    if-eqz v1, :cond_0
-+    if-eqz v1, :cond_1
- 
-     const-string v1, "SemCscFeature"
- 
-@@ -2090,8 +2142,8 @@
- 
-     invoke-static {v1, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
- 
--    :cond_0
--    if-eqz p0, :cond_1
-+    :cond_1
-+    if-eqz p0, :cond_2
- 
-     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
- 
-@@ -2102,7 +2154,7 @@
-     return p0
- 
-     :catch_0
--    :cond_1
-+    :cond_2
-     return p2
- .end method
- 
-@@ -2169,6 +2221,12 @@
- .method public whitelist getString(Ljava/lang/String;)Ljava/lang/String;
+@@ -2337,6 +2382,21 @@
+ .method public whitelist getInt(Ljava/lang/String;I)I
      .locals 4
  
++    if-eqz p1, :unica_0
++
++    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;
++
++    move-result-object v0
++
++    if-eqz v0, :unica_0
++
++    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++
++    return v0
++
++    :unica_0
+     :try_start_0
+     invoke-direct {p0, p1}, Lcom/samsung/android/feature/SemCscFeature;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+@@ -2471,6 +2531,17 @@
+ .method public whitelist getString(Ljava/lang/String;)Ljava/lang/String;
+     .locals 5
+ 
++    if-eqz p1, :unica_0
++
 +    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
 +
 +    move-result-object v0
 +
-+    if-nez v0, :cond_1
-+
-     const-string v0, ""
- 
-     const-string v1, "[getString] tag : "
-@@ -2217,6 +2275,15 @@
- .method public whitelist getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-     .locals 3
- 
-+    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
-+
-+    move-result-object v0
-+
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_0
 +
 +    return-object v0
 +
-+    :cond_0
-     const-string v0, "[getString] tag : "
++    :unica_0
+     const-string v0, ""
  
      :try_start_0
-@@ -2226,7 +2293,7 @@
+@@ -2533,6 +2604,17 @@
+ .method public whitelist getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     .locals 4
  
-     sget-boolean v1, Lcom/samsung/android/feature/SemCscFeature;->DEBUG:Z
- 
--    if-eqz v1, :cond_0
-+    if-eqz v1, :cond_1
- 
-     const-string v1, "SemCscFeature"
- 
-@@ -2256,13 +2323,13 @@
-     :try_end_0
-     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
- 
--    :cond_0
--    if-eqz p0, :cond_1
-+    :cond_1
-+    if-eqz p0, :cond_2
- 
-     return-object p0
- 
-     :catch_0
--    :cond_1
-+    :cond_2
-     return-object p2
- .end method
++    if-eqz p1, :unica_0
++
++    invoke-static {p1}, Lio/mesalabs/unica/CscFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :unica_0
++
++    return-object v0
++
++    :unica_0
+     :try_start_0
+     invoke-direct {p0, p1}, Lcom/samsung/android/feature/SemCscFeature;->get(Ljava/lang/String;)Ljava/lang/String;
  
 diff --git a/smali_classes6/io/mesalabs/unica/CscFeatureHooks.smali b/smali_classes6/io/mesalabs/unica/CscFeatureHooks.smali
 new file mode 100644
-index 00000000..37d44bdc
+index 0000000..37d44bd
 --- /dev/null
 +++ b/smali_classes6/io/mesalabs/unica/CscFeatureHooks.smali
 @@ -0,0 +1,380 @@
@@ -678,5 +548,4 @@ index 00000000..37d44bdc
 +    return-object v0
 +.end method
 -- 
-2.51.0
-
+2.43.0

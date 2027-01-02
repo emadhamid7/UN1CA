@@ -4,11 +4,9 @@ Date: Sun, 27 Dec 2026 14:39:59 +0530
 Subject: [PATCH] Remove high resolution button from Photo mode
 
 ---
- .../photo/PhotoQuickSettingController.smali   | 66 +------------------
- 1 file changed, 2 insertions(+), 64 deletions(-)
 
 diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali
-index 5f304422..a835fca5 100644
+index 85ea283..f6111ea 100644
 --- a/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali
 +++ b/smali_classes4/com/sec/android/app/camera/shootingmode/photo/PhotoQuickSettingController.smali
 @@ -19,72 +19,10 @@
@@ -18,10 +16,10 @@ index 5f304422..a835fca5 100644
 -    .locals 2
 +    .locals 0
  
--    sget-object v0, Lx1/c;->SUPPORT_BACK_MULTI_HIGH_RESOLUTION:Lx1/c;
+-    sget-object v0, Lw1/c;->SUPPORT_BACK_MULTI_HIGH_RESOLUTION:Lw1/c;
 +    sget-object p0, Lcom/sec/android/app/camera/interfaces/CommandId;->EMPTY:Lcom/sec/android/app/camera/interfaces/CommandId;
  
--    invoke-static {v0}, Ll4/f;->h(Lx1/c;)Z
+-    invoke-static {v0}, Lj3/a;->n(Lw1/c;)Z
 -
 -    move-result v0
 -
@@ -29,9 +27,9 @@ index 5f304422..a835fca5 100644
 -
 -    if-eqz v0, :cond_1
 -
--    sget-object v0, Lx1/c;->SUPPORT_BACK_MEDIUM_RESOLUTION:Lx1/c;
+-    sget-object v0, Lw1/c;->SUPPORT_BACK_MEDIUM_RESOLUTION:Lw1/c;
 -
--    invoke-static {v0}, Ll4/f;->h(Lx1/c;)Z
+-    invoke-static {v0}, Lj3/a;->n(Lw1/c;)Z
 -
 -    move-result v0
 -
@@ -57,9 +55,9 @@ index 5f304422..a835fca5 100644
 -    goto :goto_0
 -
 -    :cond_1
--    sget-object v0, Lx1/c;->SUPPORT_BACK_MEDIUM_RESOLUTION:Lx1/c;
+-    sget-object v0, Lw1/c;->SUPPORT_BACK_MEDIUM_RESOLUTION:Lw1/c;
 -
--    invoke-static {v0}, Ll4/f;->h(Lx1/c;)Z
+-    invoke-static {v0}, Lj3/a;->n(Lw1/c;)Z
 -
 -    move-result v0
 -
@@ -86,3 +84,5 @@ index 5f304422..a835fca5 100644
      return-object p0
  .end method
  
+-- 
+2.43.0

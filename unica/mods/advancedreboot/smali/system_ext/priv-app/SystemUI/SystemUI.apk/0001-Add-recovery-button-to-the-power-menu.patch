@@ -6,7 +6,7 @@ Subject: [PATCH] Add recovery button to the power menu
 ---
 
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
-index b76a78b..8b3f048 100644
+index f0a16f7..71750a0 100644
 --- a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator.smali
 @@ -41,6 +41,95 @@
@@ -22,20 +22,20 @@ index b76a78b..8b3f048 100644
 +
 +    move-result-object v0
 +
-+    if-nez v0, :cond_has_original
++    if-nez v0, :unica_5
 +
 +    return-object v0
 +
-+    :cond_has_original
++    :unica_5
 +    invoke-interface {v0}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;->getActionInfo()Lcom/samsung/android/globalactions/presentation/viewmodel/ActionInfo;
 +
 +    move-result-object v3
 +
-+    if-nez v3, :cond_has_info
++    if-nez v3, :unica_6
 +
 +    return-object v0
 +
-+    :cond_has_info
++    :unica_6
 +    iget-object v1, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mUtilFactory:Lcom/samsung/android/globalactions/util/UtilFactory;
 +
 +    const-class v2, Landroid/content/Context;
@@ -50,11 +50,11 @@ index b76a78b..8b3f048 100644
 +
 +    move-result v2
 +
-+    if-nez v2, :cond_enabled
++    if-nez v2, :unica_7
 +
 +    return-object v0
 +
-+    :cond_enabled
++    :unica_7
 +    new-instance v2, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;
 +
 +    invoke-direct {v2, v1, p1}, Lcom/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel;-><init>(Landroid/content/Context;Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;)V
@@ -103,33 +103,33 @@ index b76a78b..8b3f048 100644
 +.end method
 +
  .method public final createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
-     .locals 13
+     .locals 14
  
-@@ -130,6 +219,21 @@
+@@ -134,6 +223,21 @@
      :goto_1
-     packed-switch v4, :pswitch_data_0
+     packed-switch v5, :pswitch_data_0
  
-+    const-string v1, "emergency_call"
++    const-string v5, "emergency_call"
 +
-+    invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    invoke-virtual {v5, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 +
-+    move-result v1
++    move-result v5
 +
-+    if-eqz v1, :cond_not_emergency_call
++    if-eqz v5, :unica_8
 +
-+    invoke-virtual {p0, p1, p2}, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->createRecoveryActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
++    invoke-virtual {v0, p1, v1}, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->createRecoveryActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
 +
-+    move-result-object p0
++    move-result-object v0
 +
-+    return-object p0
++    return-object v0
 +
-+    :cond_not_emergency_call
-     iget-object p0, p0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mDecoratedFactory:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;
++    :unica_8
+     iget-object v0, v0, Lcom/android/systemui/globalactions/presentation/viewmodel/ActionViewModelFactoryDecorator;->mDecoratedFactory:Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;
  
-     invoke-interface {p0, p1, p2}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;->createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
+     invoke-interface {v0, p1, v1}, Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModelFactory;->createActionViewModel(Lcom/samsung/android/globalactions/presentation/SamsungGlobalActions;Ljava/lang/String;)Lcom/samsung/android/globalactions/presentation/viewmodel/ActionViewModel;
 diff --git a/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
 new file mode 100644
-index 0000000..0a6e3eb
+index 0000000..a5b4715
 --- /dev/null
 +++ b/smali_classes2/com/android/systemui/globalactions/presentation/viewmodel/RecoveryActionViewModel.smali
 @@ -0,0 +1,154 @@
@@ -289,4 +289,3 @@ index 0000000..0a6e3eb
 +.end method
 -- 
 2.43.0
-

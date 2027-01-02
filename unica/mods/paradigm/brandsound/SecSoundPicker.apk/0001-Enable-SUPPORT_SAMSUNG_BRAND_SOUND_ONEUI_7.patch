@@ -4,16 +4,14 @@ Date: Sun, 2 Nov 2025 15:38:03 +0100
 Subject: [PATCH] Enable SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7
 
 ---
- .../android/secsoundpicker/util/PickerRune.smali      | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
 
 diff --git a/smali/com/samsung/android/secsoundpicker/util/PickerRune.smali b/smali/com/samsung/android/secsoundpicker/util/PickerRune.smali
-index 111c1c3..c215dfe 100644
+index 4de6a5d..8768f43 100644
 --- a/smali/com/samsung/android/secsoundpicker/util/PickerRune.smali
 +++ b/smali/com/samsung/android/secsoundpicker/util/PickerRune.smali
-@@ -39,16 +39,7 @@
-     :goto_0
-     sput-boolean v0, Lcom/samsung/android/secsoundpicker/util/PickerRune;->SUPPORT_SOUND_THEME_ONEUI31_EXTENSION:Z
+@@ -47,16 +47,7 @@
+ 
+     sput-boolean v0, Lcom/samsung/android/secsoundpicker/util/PickerRune;->SUPPORT_HAPTIC_PLAYBACK_WITH_RINGTONE:Z
  
 -    sget v0, Landroid/os/Build$VERSION;->SEM_FIRST_SDK_INT:I
 -
@@ -30,5 +28,4 @@ index 111c1c3..c215dfe 100644
      return-void
  .end method
 -- 
-2.51.1
-
+2.43.0

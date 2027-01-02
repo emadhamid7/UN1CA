@@ -245,7 +245,7 @@ fi
 
 # Camera libs debloat
 if ! grep -q "\"system\"" "$WORK_DIR/system/system/cameradata/portrait_data/single_bokeh_feature.json" 2> /dev/null; then
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libRelighting_API.camera.samsung.so"
+    [ ! -f "$WORK_DIR/system/system/lib64/libRelighting_API.camera.samsung.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libRelighting_API.camera.samsung.so"
 fi
 if ! grep -q "SUPPORT_PET_DETECTION.*true" "$WORK_DIR/system/system/cameradata/singletake/service-feature.xml" 2> /dev/null && \
         [[ "$TARGET_SAIV_CONFIG_ARDOODLE_LIB" != *"PET_DETECTION"* ]]; then
@@ -265,16 +265,16 @@ if [ -f "$WORK_DIR/vendor/lib64/libDualCamBokehCapture.camera.samsung.so" ] || {
     [[ "$SOURCE_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"dual_bokeh.samsung"* ]] && \
         [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" != *"dual_bokeh.samsung"* ]]
 }; then
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libDualCamBokehCapture.camera.samsung.so"
+    [ ! -f "$WORK_DIR/system/system/lib64/libDualCamBokehCapture.camera.samsung.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libDualCamBokehCapture.camera.samsung.so"
     if [ ! -f "$WORK_DIR/system/system/lib64/libRelighting_API.camera.samsung.so" ]; then
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libarcsoft_dualcam_portraitlighting.so"
+        [ ! -f "$WORK_DIR/system/system/lib64/libarcsoft_dualcam_portraitlighting.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libarcsoft_dualcam_portraitlighting.so"
     fi
     if ! grep -q "GlassSegSDK" "$WORK_DIR/system/system/cameradata/portrait_data/single_bokeh_feature.json" 2> /dev/null; then
-        DELETE_FROM_WORK_DIR "system" "system/lib64/libarcsoft_single_cam_glasses_seg.so"
+        [ ! -f "$WORK_DIR/system/system/lib64/libarcsoft_single_cam_glasses_seg.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libarcsoft_single_cam_glasses_seg.so"
     fi
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libarcsoft_superresolution_bokeh.so"
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libdualcam_refocus_image.so"
-    DELETE_FROM_WORK_DIR "system" "system/lib64/libhigh_dynamic_range_bokeh.so"
+    [ ! -f "$WORK_DIR/system/system/lib64/libarcsoft_superresolution_bokeh.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libarcsoft_superresolution_bokeh.so"
+    [ ! -f "$WORK_DIR/system/system/lib64/libdualcam_refocus_image.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libdualcam_refocus_image.so"
+    [ ! -f "$WORK_DIR/system/system/lib64/libhigh_dynamic_range_bokeh.so" ] || DELETE_FROM_WORK_DIR "system" "system/lib64/libhigh_dynamic_range_bokeh.so"
 fi
 if {
     [[ "$SOURCE_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"fusion_high_res.arcsoft.v1"* ]] && \

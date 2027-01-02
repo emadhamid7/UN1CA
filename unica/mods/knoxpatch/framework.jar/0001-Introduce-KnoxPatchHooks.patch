@@ -5,21 +5,12 @@ Subject: [PATCH] Introduce KnoxPatchHooks
 
 UN1CA: this patch is not complete! Please check unica/mods/knoxpatch/customize.sh for more info.
 ---
- .../android/os/SystemProperties.smali         |  22 +-
- .../io/mesalabs/unica/KnoxPatchHooks.smali    | 269 ++++++++++++++++++
- 2 files changed, 289 insertions(+), 2 deletions(-)
- create mode 100644 smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
 
 diff --git a/smali_classes3/android/os/SystemProperties.smali b/smali_classes3/android/os/SystemProperties.smali
-index 3af84b7b..7d5d50e4 100644
+index 63e0dd6..4f8c41d 100644
 --- a/smali_classes3/android/os/SystemProperties.smali
 +++ b/smali_classes3/android/os/SystemProperties.smali
-@@ -373,10 +373,19 @@
- .end method
- 
- .method public static whitelist get(Ljava/lang/String;)Ljava/lang/String;
--    .locals 0
-+    .locals 1
+@@ -383,6 +383,15 @@
      .annotation runtime Landroid/annotation/SystemApi;
      .end annotation
  
@@ -27,20 +18,15 @@ index 3af84b7b..7d5d50e4 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_c
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_c
      invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;
  
-     move-result-object p0
-@@ -385,10 +394,19 @@
- .end method
- 
- .method public static whitelist get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
--    .locals 0
-+    .locals 1
+     move-result-object v0
+@@ -395,6 +404,15 @@
      .annotation runtime Landroid/annotation/SystemApi;
      .end annotation
  
@@ -48,17 +34,17 @@ index 3af84b7b..7d5d50e4 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_d
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_d
      invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
  
-     move-result-object p0
+     move-result-object v0
 diff --git a/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali b/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
 new file mode 100644
-index 00000000..8b68148a
+index 0000000..8b68148
 --- /dev/null
 +++ b/smali_classes6/io/mesalabs/unica/KnoxPatchHooks.smali
 @@ -0,0 +1,269 @@
@@ -332,5 +318,4 @@ index 00000000..8b68148a
 +    return-object v0
 +.end method
 -- 
-2.54.0
-
+2.43.0

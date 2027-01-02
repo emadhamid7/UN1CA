@@ -4,19 +4,17 @@ Date: Fri, 31 Oct 2025 09:46:00 +0100
 Subject: [PATCH] Remove confirm dialog on sensors QS toggle
 
 ---
- .../qs/tiles/SensorPrivacyToggleTile.smali    | 153 +-----------------
- 1 file changed, 8 insertions(+), 145 deletions(-)
 
 diff --git a/smali_classes2/com/android/systemui/qs/tiles/SensorPrivacyToggleTile.smali b/smali_classes2/com/android/systemui/qs/tiles/SensorPrivacyToggleTile.smali
-index b77b9fc656..9119a2dae0 100644
+index b02ee8c..d2485b3 100644
 --- a/smali_classes2/com/android/systemui/qs/tiles/SensorPrivacyToggleTile.smali
 +++ b/smali_classes2/com/android/systemui/qs/tiles/SensorPrivacyToggleTile.smali
-@@ -262,166 +262,29 @@
+@@ -260,165 +260,25 @@
  .end method
  
  .method public final toggleTileState()V
 -    .locals 7
-+    .locals 3
++    .locals 4
  
 -    invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
 -
@@ -29,33 +27,28 @@ index b77b9fc656..9119a2dae0 100644
 -    invoke-virtual {v1, v0}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->isSensorBlocked(I)Z
 -
 -    move-result v0
-+    iget-object v0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mSensorPrivacyController:Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyController;
- 
+-
 -    const/4 v2, 0x1
-+    check-cast v0, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;
- 
+-
 -    if-eqz v0, :cond_0
-+    const/4 v1, 0x1
- 
-     invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
- 
+-
+-    invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
+-
 -    move-result v0
-+    move-result v2
- 
-     invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
- 
-     move-result p0
- 
+-
+-    invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
+-
+-    move-result p0
+-
 -    invoke-virtual {v1, p0}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->isSensorBlocked(I)Z
-+    invoke-virtual {v0, p0}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->isSensorBlocked(I)Z
- 
-     move-result p0
- 
+-
+-    move-result p0
+-
 -    xor-int/2addr p0, v2
 -
 -    invoke-virtual {v1, v2, v0, p0}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->setSensorBlocked(IIZ)V
 -
--    return-void
+-    goto/16 :goto_1
 -
 -    :cond_0
 -    invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
@@ -70,7 +63,7 @@ index b77b9fc656..9119a2dae0 100644
 -
 -    iget-object v0, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mContext:Landroid/content/Context;
 -
--    const v1, 0x7f130288
+-    const v1, 0x7f130254
 -
 -    invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 -
@@ -78,24 +71,26 @@ index b77b9fc656..9119a2dae0 100644
 -
 -    iget-object v1, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mContext:Landroid/content/Context;
 -
--    const v2, 0x7f131604
+-    const v2, 0x7f1313bd
 -
 -    invoke-virtual {v1, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 -
 -    move-result-object v1
--
++    iget-object v0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mSensorPrivacyController:Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyController;
+ 
 -    goto :goto_0
--
++    check-cast v0, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;
+ 
 -    :cond_1
--    invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
--
+     invoke-virtual {p0}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->getSensorId()I
+ 
 -    move-result v0
 -
 -    if-ne v0, v2, :cond_2
 -
 -    iget-object v0, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mContext:Landroid/content/Context;
 -
--    const v1, 0x7f130289
+-    const v1, 0x7f130255
 -
 -    invoke-virtual {v0, v1}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 -
@@ -103,10 +98,11 @@ index b77b9fc656..9119a2dae0 100644
 -
 -    iget-object v1, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mContext:Landroid/content/Context;
 -
--    const v2, 0x7f131605
+-    const v2, 0x7f1313be
 -
 -    invoke-virtual {v1, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
--
++    move-result v1
+ 
 -    move-result-object v1
 -
 -    goto :goto_0
@@ -118,9 +114,10 @@ index b77b9fc656..9119a2dae0 100644
 -
 -    :goto_0
 -    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
--
--    move-result v2
--
++    invoke-virtual {v0, v1}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->isSensorBlocked(I)Z
+ 
+     move-result v2
+ 
 -    if-nez v2, :cond_3
 -
 -    new-instance v2, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile$$ExternalSyntheticLambda1;
@@ -132,14 +129,17 @@ index b77b9fc656..9119a2dae0 100644
 -    new-instance v3, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile$$ExternalSyntheticLambda1;
 -
 -    const/4 v4, 0x1
--
++    const/4 v3, 0x1
+ 
 -    invoke-direct {v3, p0, v4}, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile$$ExternalSyntheticLambda1;-><init>(Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;I)V
--
++    xor-int/2addr v2, v3
+ 
 -    new-instance v4, Lcom/android/systemui/statusbar/phone/SystemUIDialog;
--
++    invoke-virtual {v0, v3, v1, v2}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->setSensorBlocked(IIZ)V
+ 
 -    iget-object v5, p0, Lcom/android/systemui/qs/tileimpl/QSTileImpl;->mContext:Landroid/content/Context;
 -
--    const v6, 0x7f1406f7
+-    const v6, 0x7f140604
 -
 -    invoke-direct {v4, v5, v6}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;-><init>(Landroid/content/Context;I)V
 -
@@ -153,21 +153,19 @@ index b77b9fc656..9119a2dae0 100644
 -
 -    iget-object v0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mDialog:Lcom/android/systemui/statusbar/phone/SystemUIDialog;
 -
--    const v1, 0x7f13028a
+-    const v1, 0x7f130256
 -
 -    invoke-virtual {v0, v1, v2}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)V
 -
 -    iget-object v0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mDialog:Lcom/android/systemui/statusbar/phone/SystemUIDialog;
 -
--    const v1, 0x7f13100b
+-    const v1, 0x7f130e84
 -
 -    invoke-virtual {v0, v1, v3}, Lcom/android/systemui/statusbar/phone/SystemUIDialog;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)V
 -
 -    iget-object v0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mPanelInteractor:Lcom/android/systemui/qs/pipeline/domain/interactor/PanelInteractor;
 -
--    check-cast v0, Lcom/android/systemui/qs/pipeline/domain/interactor/PanelInteractorImpl;
--
--    invoke-virtual {v0}, Lcom/android/systemui/qs/pipeline/domain/interactor/PanelInteractorImpl;->collapsePanels()V
+-    invoke-interface {v0}, Lcom/android/systemui/qs/pipeline/domain/interactor/PanelInteractor;->collapsePanels()V
 -
 -    iget-object v0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mDialog:Lcom/android/systemui/statusbar/phone/SystemUIDialog;
 -
@@ -178,14 +176,12 @@ index b77b9fc656..9119a2dae0 100644
 -    invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 -
 -    iget-object p0, p0, Lcom/android/systemui/qs/tiles/SensorPrivacyToggleTile;->mDialog:Lcom/android/systemui/statusbar/phone/SystemUIDialog;
-+    xor-int/2addr p0, v1
- 
+-
 -    invoke-virtual {p0}, Landroid/app/AlertDialog;->show()V
-+    invoke-virtual {v0, v1, v2, p0}, Lcom/android/systemui/statusbar/policy/IndividualSensorPrivacyControllerImpl;->setSensorBlocked(IIZ)V
- 
+-
 -    :cond_3
+-    :goto_1
      return-void
  .end method
 -- 
-2.51.1
-
+2.43.0
