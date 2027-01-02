@@ -1,72 +1,114 @@
-From effca5806f78e4eadb904c26b8c43b7c1ef092b3 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sun, 31 Aug 2025 12:35:57 +0200
+From baaff8125f447b94891419893ab3e2b02a4e076e Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:50:37 +0530
 Subject: [PATCH] Allow custom booster thresholds values
 
-UN1CA: this patch is not complete! Please check unica/patches/product_feature/customize.sh for more info.
 ---
- .../server/wifi/SemFrameworkFacade.smali      | 32 ++++++++++---------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ .../server/wifi/SemFrameworkFacade.smali      | 60 ++++---------------
+ 1 file changed, 12 insertions(+), 48 deletions(-)
 
 diff --git a/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali b/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali
-index 9b20944..8768c27 100644
+index bce9924..8f6c2ac 100644
 --- a/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali
 +++ b/smali/com/samsung/android/server/wifi/SemFrameworkFacade.smali
-@@ -350,37 +350,39 @@
+@@ -276,85 +276,49 @@
+ .end method
+ 
  .method public getBoosterThresholds()[I
-     .locals 3
+-    .locals 2
++    .locals 3
  
+     .line 1
 -    const-string p0, "0"
-+    const-string p0, "CONFIG_DATA_ACTIVITY_AFFINITY_BOOSTER_THRESHOLD"
++    const-string v0, "CONFIG_DATA_ACTIVITY_AFFINITY_BOOSTER_THRESHOLD"
  
-     invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+-    .line 2
+-    .line 3
+-    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
--    move-result v0
-+    move-result p0
+-    .line 4
+-    .line 5
+-    .line 6
+     move-result v0
  
--    const/high16 v1, 0x100000
-+    const/high16 v0, 0x100000
+-    .line 7
+     mul-int/lit16 v0, v0, 0x400
  
--    mul-int/2addr v0, v1
-+    mul-int/2addr p0, v0
+-    .line 8
+-    .line 9
+     mul-int/lit16 v0, v0, 0x400
  
--    div-int/lit8 v0, v0, 0x8
-+    div-int/lit8 p0, p0, 0x8
+-    .line 10
+-    .line 11
+     div-int/lit8 v0, v0, 0x8
  
--    const-string v2, "100"
+-    .line 12
+-    .line 13
+-    const-string v1, "100"
 +    const-string v1, "CONFIG_CPU_CSTATE_DISABLE_THRESHOLD"
  
--    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-+    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+-    .line 14
+-    .line 15
+     invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
--    move-result v2
-+    move-result v1
+-    .line 16
+-    .line 17
+-    .line 18
+     move-result v1
  
--    mul-int/2addr v2, v1
-+    mul-int/2addr v1, v0
+-    .line 19
+     mul-int/lit16 v1, v1, 0x400
  
--    div-int/lit8 v2, v2, 0x8
-+    div-int/lit8 v1, v1, 0x8
+-    .line 20
+-    .line 21
+     mul-int/lit16 v1, v1, 0x400
  
+-    .line 22
+-    .line 23
+     div-int/lit8 v1, v1, 0x8
+ 
+-    .line 24
+-    .line 25
 -    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 +    const-string v2, "CONFIG_L1SS_DISABLE_THRESHOLD"
  
+-    .line 26
+-    .line 27
+-    .line 28
 -    move-result p0
 +    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
  
--    mul-int/2addr p0, v1
+-    .line 29
+-    mul-int/lit16 p0, p0, 0x400
 +    move-result v2
  
+-    .line 30
+-    .line 31
+-    mul-int/lit16 p0, p0, 0x400
++    mul-int/lit16 v2, v2, 0x400
+ 
+-    .line 32
+-    .line 33
 -    div-int/lit8 p0, p0, 0x8
-+    mul-int/2addr v2, v0
-+
++    mul-int/lit16 v2, v2, 0x400
+ 
+-    .line 34
+-    .line 35
+-    filled-new-array {v0, v1, p0}, [I
 +    div-int/lit8 v2, v2, 0x8
++
++    filled-new-array {v0, v1, v2}, [I
  
--    filled-new-array {v0, v2, p0}, [I
-+    filled-new-array {p0, v1, v2}, [I
- 
+-    .line 36
+-    .line 37
+-    .line 38
      move-result-object p0
  
+-    .line 39
+     return-object p0
+ .end method
+ 
 -- 
-2.51.0
+2.43.0
 

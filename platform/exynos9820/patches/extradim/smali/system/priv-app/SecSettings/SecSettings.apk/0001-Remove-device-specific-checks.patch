@@ -1,48 +1,51 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Emad Hamid <emad@local>
-Date: Thu, 17 Dec 2026 20:00:00 +0530
+From 432c48a9b8ff74c00b4795a4097a72de375cad3a Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:48:56 +0530
 Subject: [PATCH] accessibility: Remove device specific checks
 
 ---
- .../accessibility/SecAccessibilityUtils.smali | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../android/settings/accessibility/AccessibilityRune.smali  | 2 +-
+ .../settings/accessibility/SecAccessibilityUtils.smali      | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
+diff --git a/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali b/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali
+index bf0b9da..10cbe1d 100644
+--- a/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali
++++ b/smali_classes4/com/samsung/android/settings/accessibility/AccessibilityRune.smali
+@@ -403,7 +403,7 @@
+     .line 173
+     invoke-static {v0, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+ 
+-    move-result v0
++    const/4 v0, 0x1
+ 
+     return v0
+ .end method
 diff --git a/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali b/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
+index 717f872..a8c138a 100644
 --- a/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
 +++ b/smali_classes4/com/samsung/android/settings/accessibility/SecAccessibilityUtils.smali
-@@ -21,15 +21,7 @@
+@@ -69,17 +69,17 @@
  
      sput-object v0, Lcom/samsung/android/settings/accessibility/SecAccessibilityUtils;->excludeDeviceNameSet:Ljava/util/HashSet;
  
 -    const-string v1, "beyond"
--
--    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
--
++    const-string v1, "no"
+ 
+     .line 108
+     invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+ 
 -    const-string v1, "d1"
--
--    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
--
++    const-string v1, "no"
+ 
+     .line 109
+     invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+ 
 -    const-string v1, "d2"
 +    const-string v1, "no"
  
+     .line 110
      invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
- 
-@@ -1472,13 +1464,9 @@
- 
-     move-result v0
- 
--    const-string/jumbo v1, "ro.surface_flinger.protected_contents"
--
--    const/4 v2, 0x0
--
--    invoke-static {v1, v2}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z
--
--    move-result v1
-+    const/4 v2, 0x0
-+
-+    const/4 v1, 0x1
- 
-     const/4 v3, 0x1
- 
 -- 
-2.51.0
+2.43.0
+

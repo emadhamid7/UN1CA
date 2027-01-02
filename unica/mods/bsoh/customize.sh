@@ -7,9 +7,6 @@ SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     "smali_classes4/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController.smali" \
     "return" "getAvailabilityStatus()I" "0"
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes4/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryFirstUseDatePreferenceController.smali" \
+    "smali_classes4/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryFirstUsedDatePreferenceController.smali" \
     "return" "getAvailabilityStatus()I" "0"
-SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "smali_classes4/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryInfoFragment.smali" \
-    "replaceall" "SM-A236B" "$(GET_PROP "system" "ro.product.system.model")"
 LOG_STEP_OUT

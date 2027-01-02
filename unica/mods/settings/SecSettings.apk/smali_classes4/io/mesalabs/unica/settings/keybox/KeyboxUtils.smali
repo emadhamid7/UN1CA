@@ -435,7 +435,7 @@
 
     invoke-direct {v1, p0, v0, p1}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda1;-><init>(Landroid/content/Context;Landroid/os/Handler;Landroidx/preference/Preference;)V
 
-    invoke-static {v1}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+    invoke-static {v1}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
 
     return-void
 .end method

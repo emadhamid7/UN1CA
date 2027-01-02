@@ -3,7 +3,7 @@
 .source "HideDeveloperStatusFragment.java"
 
 # interfaces
-.implements Landroid/widget/CompoundButton$OnCheckedChangeListener;
+.implements Lcom/android/settingslib/widget/OnMainSwitchChangeListener;
 
 
 # instance fields
@@ -93,7 +93,7 @@
     return-void
 .end method
 
-.method public final onCheckedChanged(Landroid/widget/CompoundButton;Z)V
+.method public final onSwitchChanged(Landroid/widget/Switch;Z)V
     .locals 0
 
     iget-object p0, p0, Lio/mesalabs/unica/settings/spoof/HideDeveloperStatusFragment;->mContext:Landroid/content/Context;
@@ -118,7 +118,7 @@
 
     const/4 v0, 0x0
 
-    invoke-static {p1, v0}, Lcom/android/settings/Utils;->getListHorizontalPadding(Landroid/content/Context;Landroidx/core/graphics/Insets;)I
+    invoke-static {p1}, Lio/mesalabs/unica/utils/Utils;->getListHorizontalPadding(Landroid/content/Context;)I
 
     move-result p1
 
@@ -159,7 +159,7 @@
 
     const-string v0, "layout"
 
-    const-string v1, "camera_flash_notification_app_picker"
+    const-string v1, "unica_app_picker"
 
     invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
 
@@ -203,7 +203,7 @@
 
     iget-object p2, p0, Lio/mesalabs/unica/settings/spoof/HideDeveloperStatusFragment;->mContext:Landroid/content/Context;
 
-    invoke-static {p2, v1}, Lcom/android/settings/Utils;->getListHorizontalPadding(Landroid/content/Context;Landroidx/core/graphics/Insets;)I
+    invoke-static {p2}, Lio/mesalabs/unica/utils/Utils;->getListHorizontalPadding(Landroid/content/Context;)I
 
     move-result p2
 
@@ -285,7 +285,7 @@
 
     iget-object p1, p0, Lio/mesalabs/unica/settings/spoof/HideDeveloperStatusFragment;->mSwitchBar:Lcom/android/settings/widget/SettingsMainSwitchBar;
 
-    invoke-virtual {p1, p0}, Lcom/samsung/android/settings/widget/SecMainSwitchBar;->addOnSwitchChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
+    invoke-virtual {p1, p0}, Lcom/samsung/android/settings/widget/SecMainSwitchBar;->addOnSwitchChangeListener(Lcom/android/settingslib/widget/OnMainSwitchChangeListener;)V
 
     iget-object p0, p0, Lio/mesalabs/unica/settings/spoof/HideDeveloperStatusFragment;->mSwitchBar:Lcom/android/settings/widget/SettingsMainSwitchBar;
 
@@ -324,7 +324,7 @@
 
     invoke-direct {v0, p0}, Lio/mesalabs/unica/settings/spoof/HideDeveloperStatusFragment$$ExternalSyntheticLambda0;-><init>(Lio/mesalabs/unica/settings/spoof/HideDeveloperStatusFragment;)V
 
-    invoke-static {v0}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
+    invoke-static {v0}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
 
     return-void
 .end method

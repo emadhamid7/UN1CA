@@ -3,4 +3,3 @@
 /system/lib64/libeden_wrapper_system\.so u:object_r:system_lib_file:s0
 /system/lib64/libobjectcapture\.arcsoft\.so u:object_r:system_lib_file:s0
 /system/lib64/libobjectcapture_jni\.arcsoft\.so u:object_r:system_lib_file:s0
-/system/lib64/libsnap_aidl\.snap\.samsung\.so u:object_r:system_lib_file:s0

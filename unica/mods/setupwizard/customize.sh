@@ -2,8 +2,8 @@ DECODE_APK "system" "system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global
 
 LOG "- Enabling navigation bar type settings step"
 SMALI_PATCH "system" "system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk" \
-    "smali/S2/f.smali" "replace" \
-    "d(Landroid/content/Context;Z)Ljava/util/ArrayList;" \
+    "smali/b3/e.smali" "replace" \
+    "s(Landroid/content/Context;ZZ)Ljava/util/ArrayList;" \
     "navigationbar_setting" \
     "this_string_does_not_exist" \
     > /dev/null

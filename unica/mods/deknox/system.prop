@@ -15,6 +15,3 @@ ro.security.fips_bssl.ver=
 
 # Mark uH as disabled
 ro.config.dmverity=N
-
-# Disable Knox Matrix AI Privacy
-ro.security.ai.privacy=

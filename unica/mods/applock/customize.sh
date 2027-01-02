@@ -5,11 +5,11 @@ LOG_STEP_OUT
 
 LOG_STEP_IN "- Enabling AppLock feature"
 SMALI_PATCH "system" "system/framework/framework.jar" \
-	"smali_classes6/com/samsung/android/rune/CoreRune.smali" \
+	"smali_classes5/com/samsung/android/rune/CoreRune.smali" \
 	"replaceall" \
-    "sput-boolean v1, Lcom/samsung/android/rune/CoreRune;->FW_SUPPORT_APPLOCK:Z" \
-    "const/4 v1, 0x1\n\n\
-    sput-boolean v1, Lcom/samsung/android/rune/CoreRune;->FW_SUPPORT_APPLOCK:Z"
+    "sput-boolean v8, Lcom/samsung/android/rune/CoreRune;->FW_SUPPORT_APPLOCK:Z" \
+    "const/4 v8, 0x1\n\n\
+    sput-boolean v8, Lcom/samsung/android/rune/CoreRune;->FW_SUPPORT_APPLOCK:Z"
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk"\
     "smali_classes3/com/samsung/android/settings/usefulfeature/applock/AppLockPreferenceController.smali"\
     "return" "getAvailabilityStatus()I" "0"

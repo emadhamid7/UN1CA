@@ -204,7 +204,7 @@ jobs:
             exit 1
           fi
           ls -lh "$ZIP"
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             RESPONSE="$(curl -sS -F "file=@$ZIP" https://upload.gofile.io/uploadfile)" && \
               jq -e '.data.downloadPage' <<< "$RESPONSE" > /dev/null && break
             sleep 10
@@ -212,15 +212,17 @@ jobs:
           echo "$RESPONSE"
           LINK="$(jq -r '.data.downloadPage // empty' <<< "$RESPONSE" || true)"
           if [ -z "$LINK" ]; then
-            echo "::warning::GoFile upload failed, only GitHub will be available"
-            exit 0
+            echo "::error::GoFile upload failed"
+            exit 1
           fi
           echo "Download: $LINK"
           echo "link=$LINK" >> "$GITHUB_OUTPUT"
           echo "### ${{ matrix.target }} (GoFile): $LINK" >> "$GITHUB_STEP_SUMMARY"
 
       # Sent to the phones by the "Publish OTA" workflow
+      # Off for now, remove the "if" line to turn it on again
       - name: Upload ROM zip to GitHub
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
           GOFILE: ${{ steps.gofile.outputs.link }}

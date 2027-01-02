@@ -1,26 +1,25 @@
-From 553bc6ad60b1dd6843100a15aa8ba271eaee8041 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sun, 31 Aug 2025 16:18:33 +0200
+From eca142abf8e9e138725d68993965234cf789992d Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:50:37 +0530
 Subject: [PATCH] Enable MOBILEAP_WIFI_CONCURRENCY support
 
-UN1CA: this patch is not complete! Please check unica/patches/product_feature/customize.sh for more info.
 ---
  .../com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali  | 2 ++
  1 file changed, 2 insertions(+)
 
 diff --git a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
-index 4e9fa28..fa418b4 100644
+index e5406f0..ad321ea 100644
 --- a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
 +++ b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
-@@ -1318,6 +1318,8 @@
- 
-     :cond_3
-     :goto_0
+@@ -1315,6 +1315,8 @@
+     .line 99
+     .line 100
+     :cond_4
 +    sput-boolean v5, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharing:Z
 +
-     new-instance v2, Ljava/lang/StringBuilder;
+     sget-boolean v1, Lcom/samsung/android/server/wifi/ap/SemWifiApChipInfo;->mSupportWifiSharingLite:Z
  
-     const-string v3, "Support power save mode, SEC_PRODUCT_FEATURE_WLAN_SUPPORT_MOBILEAP_POWER_SAVEMODE : true SoftAp_PowerSave : "
+     .line 101
 -- 
-2.51.0
+2.43.0
 

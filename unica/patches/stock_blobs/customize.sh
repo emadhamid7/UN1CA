@@ -103,6 +103,9 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/media/shutdown.qmg" 0 0 644 
 if [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/priv-app/SohService/SohService.apk" ]; then
     DECODE_APK "system" "system/priv-app/SohService/SohService.apk"
 
+    # There are no resources in this app and it can not be built again without a package name
+    EVAL "sed -i -e \"s/packageId: 0$/packageId: 127/\" -e \"s/^  packageName: *$/  packageName: com.samsung.sait.sohservice/\" \"$APKTOOL_DIR/system/priv-app/SohService/SohService.apk/apktool.yml\""
+
     LOG "- Adding target BSOH blobs"
     EVAL "rm -r \"$APKTOOL_DIR/system/priv-app/SohService/SohService.apk/assets\""
     EVAL "unzip -q \"$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/priv-app/SohService/SohService.apk\" \"assets/*\" -d \"$APKTOOL_DIR/system/priv-app/SohService/SohService.apk\""

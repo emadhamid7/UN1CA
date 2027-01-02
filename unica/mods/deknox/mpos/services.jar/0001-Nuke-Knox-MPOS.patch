@@ -1,0 +1,61 @@
+From 8345a70bab02f6cd18c5799ab19176d68e09d6e1 Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:52:26 +0530
+Subject: [PATCH] Nuke MPOS Service
+
+---
+ smali/com/android/server/SystemServer.smali | 38 ---------------------
+ 1 file changed, 38 deletions(-)
+
+diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
+index 2f83f49..90c5a67 100644
+--- a/smali/com/android/server/SystemServer.smali
++++ b/smali/com/android/server/SystemServer.smali
+@@ -7953,44 +7953,6 @@
+     :goto_27
+     invoke-virtual/range {p1 .. p1}, Landroid/util/TimingsTraceLog;->traceEnd()V
+ 
+-    const-string v2, "MPOS Service"
+-
+-    .line 2626
+-    invoke-virtual {v14, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
+-
+-    :try_start_36
+-    const-string/jumbo v2, "mpos_service"
+-
+-    .line 2628
+-    new-instance v3, Lcom/android/server/SystemServer$5;
+-
+-    invoke-direct {v3, v15}, Lcom/android/server/SystemServer$5;-><init>(Lcom/android/server/SystemServer;)V
+-
+-    invoke-static {v2, v3}, Landroid/os/ServiceManager;->addService(Ljava/lang/String;Landroid/os/IServiceCreator;)V
+-    :try_end_36
+-    .catch Ljava/lang/Exception; {:try_start_36 .. :try_end_36} :catch_8
+-
+-    goto :goto_28
+-
+-    :catch_8
+-    move-exception v0
+-
+-    move-object v2, v0
+-
+-    const-string v3, "SystemServer"
+-
+-    const-string v4, "MPOS - failed to add MPOS Manager Service "
+-
+-    .line 2635
+-    invoke-static {v3, v4}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 2636
+-    invoke-virtual {v2}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    .line 2638
+-    :goto_28
+-    invoke-virtual/range {p1 .. p1}, Landroid/util/TimingsTraceLog;->traceEnd()V
+-
+     const-string v2, "SehCodecSolutionService"
+ 
+     .line 2643
+-- 
+2.43.0
+

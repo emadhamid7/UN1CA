@@ -5,7 +5,7 @@ SAMLOADER_VERSION="3.0.0"
 
 CSC_BASE="$(cut -d "/" -f 1,2 -s <<< "$SOURCE_FIRMWARE")"
 CSC_MODEL="$(sed -E "s/^SM-([A-Z][0-9]{3}).*/\1/" <<< "${CSC_BASE%/*}")"
-# Android 16 (36) is One UI 8
+# Android 14 (34) is One UI 6
 CSC_ONEUI="$((SOURCE_PLATFORM_SDK_VERSION - 28))"
 CSC_ARGS=("--base=$CSC_BASE" "--oneui=$CSC_ONEUI")
 $TARGET_COMMON_SUPPORT_EMBEDDED_SIM || CSC_ARGS+=("--no-esim")

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sends the builds uploaded by save_ota.sh to the UN1CA Updates app, used by .github/workflows/ota.yml
-# All of the files are in the GitHub release "ota":
+# All of the files are in the GitHub release "ota-6":
 # - UN1CA_*.zip.00*: whole ROMs, in parts
 # - UN1CA_*-update.zip: small updates, each one is for the build in "incremental"
 # - files_<device>_<date>.txt.gz: file list of each build, to make the next small updates
@@ -11,6 +11,7 @@
 set -eo pipefail
 
 REPO="$GITHUB_REPOSITORY"
+OTA_TAG="ota-6" # Must be the same in unica/mods/choidujour/customize.sh
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 TMP="$(mktemp -d)"
 MANIFEST="$TMP/manifest.json"
@@ -29,7 +30,7 @@ ERROR()
 UPLOAD()
 {
     for i in 1 2 3 4 5; do
-        gh release upload ota "$1" -R "$REPO" --clobber && return 0
+        gh release upload "$OTA_TAG" "$1" -R "$REPO" --clobber && return 0
         sleep $((i * 5))
     done
     ERROR "Could not upload $(basename "$1")"
@@ -41,9 +42,9 @@ tr "|" "\n" <<< "$CHANGELOG" | sed -E "s/^[[:space:]]+//; s/[[:space:]]+$//; /^$
 [ -s "$TMP/changelog.txt" ] || ERROR "The changelog is empty"
 cat "$TMP/changelog.txt"
 
-gh release view ota -R "$REPO" --json assets > "$TMP/assets.json" || ERROR "There are no builds in GitHub yet"
+gh release view "$OTA_TAG" -R "$REPO" --json assets > "$TMP/assets.json" || ERROR "There are no builds in GitHub yet"
 if jq -e '.assets[] | select(.name == "manifest.json")' "$TMP/assets.json" > /dev/null; then
-    gh release download ota -R "$REPO" -p manifest.json -O "$MANIFEST"
+    gh release download "$OTA_TAG" -R "$REPO" -p manifest.json -O "$MANIFEST"
 else
     # The app shows an error without this file
     echo '{"response":[]}' > "$MANIFEST"
@@ -54,7 +55,7 @@ cp "$MANIFEST" "$TMP/old.json"
 FILTER="build_*.json"
 [[ "$TARGET" != "all" ]] && FILTER="build_$TARGET.json"
 mkdir "$TMP/builds"
-gh release download ota -R "$REPO" -p "$FILTER" -D "$TMP/builds" || ERROR "There are no builds in GitHub for: $TARGET"
+gh release download "$OTA_TAG" -R "$REPO" -p "$FILTER" -D "$TMP/builds" || ERROR "There are no builds in GitHub for: $TARGET"
 jq -c "." "$TMP/builds"/*.json > "$TMP/builds.txt"
 
 while IFS= read -r b <&3; do
@@ -123,7 +124,7 @@ if [ "$PUBLISHED" != "0" ]; then
                 capture("^files_(?<d>[a-z0-9]+)_(?<t>[0-9]+)\\.txt\\.gz$") // {d: ""}) |
                 .d == $b.device and ((.t // "0") | tonumber) < $b.datetime)' "$TMP/assets.json" | while IFS= read -r f; do
             echo "- Deleting $f"
-            gh release delete-asset ota "$f" -R "$REPO" -y || true
+            gh release delete-asset "$OTA_TAG" "$f" -R "$REPO" -y || true
         done
     done 3< "$TMP/published.txt"
 fi

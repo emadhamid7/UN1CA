@@ -8,41 +8,56 @@ Subject: [PATCH] Introduce KnoxPatchHooks
  1 file changed, 2 insertions(+), 20 deletions(-)
 
 diff --git a/smali/com/samsung/android/knox/EnterpriseDeviceManager.smali b/smali/com/samsung/android/knox/EnterpriseDeviceManager.smali
-index e04e52e..0e88e67 100644
+index 9e58f25..56c8872 100644
 --- a/smali/com/samsung/android/knox/EnterpriseDeviceManager.smali
 +++ b/smali/com/samsung/android/knox/EnterpriseDeviceManager.smali
-@@ -600,29 +600,11 @@
+@@ -659,45 +659,27 @@
  .end method
  
  .method public static greylist getAPILevel()I
 -    .locals 2
 +    .locals 1
  
+     .line 1
 -    :try_start_0
 -    invoke-static {}, Lcom/samsung/android/knox/EdmUtils;->getAPILevelForInternal()I
 +    invoke-static {}, Lio/mesalabs/unica/KnoxPatchHooks;->onEDMGetAPILevel()I
  
+     .line 2
+     .line 3
+     .line 4
      move-result v0
 -    :try_end_0
 -    .catch Ljava/lang/UnsupportedOperationException; {:try_start_0 .. :try_end_0} :catch_0
 -
+     .line 5
 -    return v0
 -
+     .line 6
 -    :catch_0
 -    move-exception v0
 -
+     .line 7
 -    sget-object v1, Lcom/samsung/android/knox/EnterpriseDeviceManager;->TAG:Ljava/lang/String;
 -
+     .line 8
+     .line 9
 -    invoke-virtual {v0}, Ljava/lang/UnsupportedOperationException;->getMessage()Ljava/lang/String;
 -
+     .line 10
+     .line 11
+     .line 12
 -    move-result-object v0
 -
+     .line 13
 -    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 -
+     .line 14
+     .line 15
+     .line 16
 -    const/4 v0, 0x0
  
+     .line 17
      return v0
- .end method
 -- 
-2.51.0
-
+2.43.0

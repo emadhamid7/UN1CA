@@ -77,7 +77,7 @@ SET_PROP "product" "bluetooth.profile.ccp.server.enabled" "false"
 SET_PROP "product" "bluetooth.profile.vcp.controller.enabled" "false"
 LOG_STEP_OUT
 
-# Android 16 bionic/scudo calls mremap, which the stock media seccomp policies restrict or miss
+# Newer bionic/scudo calls mremap, which the stock media seccomp policies restrict or miss
 LOG "- Allowing mremap in the media seccomp policies"
 C2_POLICY="$WORK_DIR/vendor/etc/seccomp_policy/samsung.software.media.c2-base-policy"
 OMX_POLICY="$WORK_DIR/vendor/etc/seccomp_policy/mediacodec.policy"

@@ -81,19 +81,19 @@
 
     if-nez v5, :cond_0
 
-    new-instance v5, Landroidx/picker/model/AppData$ListCheckBoxAppDataBuilder;
-
     iget-object v6, v4, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
 
     iget v7, v4, Landroid/content/pm/ApplicationInfo;->uid:I
 
     sget-object v8, Landroidx/picker/model/AppInfo;->Companion:Landroidx/picker/model/AppInfo$Companion;
 
-    const-string v8, ""
+    const-string v5, ""
 
-    invoke-static {v7, v6, v8}, Landroidx/picker/model/AppInfo$Companion;->obtain(ILjava/lang/String;Ljava/lang/String;)Landroidx/picker/model/AppInfo;
+    invoke-virtual {v8, v6, v5, v7}, Landroidx/picker/model/AppInfo$Companion;->obtain(Ljava/lang/String;Ljava/lang/String;I)Landroidx/picker/model/AppInfo;
 
     move-result-object v6
+
+    new-instance v5, Landroidx/picker/model/AppData$ListCheckBoxAppDataBuilder;
 
     invoke-direct {v5, v6}, Landroidx/picker/model/AppData$ListCheckBoxAppDataBuilder;-><init>(Landroidx/picker/model/AppInfo;)V
 

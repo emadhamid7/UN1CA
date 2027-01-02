@@ -1,18 +1,56 @@
-From 048a49f0d76d5861725f17bd5a6e79d8ccbdea59 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sat, 30 Aug 2025 15:35:10 +0200
+From 6f5422812562bdc5a0c46c3297b8dbee51a39acd Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 8 Jun 2024 15:23:28 +0200
 Subject: [PATCH] Disable virtual vibration support
 
 ---
- smali_classes6/com/samsung/android/audio/Rune.smali       | 2 +-
- smali_classes6/com/samsung/android/vibrator/VibRune.smali | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../os/VibrationAttributes$Builder.smali        | 17 +----------------
+ .../com/samsung/android/audio/Rune.smali        |  2 +-
+ .../com/samsung/android/vibrator/VibRune.smali  |  2 +-
+ 3 files changed, 3 insertions(+), 18 deletions(-)
 
-diff --git a/smali_classes6/com/samsung/android/audio/Rune.smali b/smali_classes6/com/samsung/android/audio/Rune.smali
-index da0fff18..73d8c8de 100644
---- a/smali_classes6/com/samsung/android/audio/Rune.smali
-+++ b/smali_classes6/com/samsung/android/audio/Rune.smali
-@@ -278,7 +278,7 @@
+diff --git a/smali_classes3/android/os/VibrationAttributes$Builder.smali b/smali_classes3/android/os/VibrationAttributes$Builder.smali
+index 29e3c80..e13fcec 100644
+--- a/smali_classes3/android/os/VibrationAttributes$Builder.smali
++++ b/smali_classes3/android/os/VibrationAttributes$Builder.smali
+@@ -62,7 +62,7 @@
+ .end method
+ 
+ .method public constructor whitelist <init>(Landroid/media/AudioAttributes;)V
+-    .locals 2
++    .locals 1
+     .param p1, "audio"    # Landroid/media/AudioAttributes;
+ 
+     .line 454
+@@ -93,23 +93,8 @@
+     invoke-direct {p0, p1}, Landroid/os/VibrationAttributes$Builder;->setFlags(Landroid/media/AudioAttributes;)V
+ 
+     .line 457
+-    invoke-virtual {p1}, Landroid/media/AudioAttributes;->getTags()Ljava/util/Set;
+-
+-    move-result-object v0
+-
+-    const-string v1, "VIRTUAL_VIB_SOUND"
+-
+-    invoke-interface {v0, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+     .line 458
+-    invoke-virtual {p0, v1}, Landroid/os/VibrationAttributes$Builder;->semAddTag(Ljava/lang/String;)Landroid/os/VibrationAttributes$Builder;
+-
+     .line 460
+-    :cond_0
+     return-void
+ .end method
+ 
+diff --git a/smali_classes5/com/samsung/android/audio/Rune.smali b/smali_classes5/com/samsung/android/audio/Rune.smali
+index 7bd23de..848edfc 100644
+--- a/smali_classes5/com/samsung/android/audio/Rune.smali
++++ b/smali_classes5/com/samsung/android/audio/Rune.smali
+@@ -276,7 +276,7 @@
  
  .field public static final blacklist SEC_AUDIO_SUPPORT_SOUND_THEME:Z
  
@@ -21,10 +59,10 @@ index da0fff18..73d8c8de 100644
  
  .field public static final blacklist SEC_AUDIO_SUPPORT_VOIP_ANTI_HOWLING:Z
  
-diff --git a/smali_classes6/com/samsung/android/vibrator/VibRune.smali b/smali_classes6/com/samsung/android/vibrator/VibRune.smali
-index 9c2b5121..011fa696 100644
---- a/smali_classes6/com/samsung/android/vibrator/VibRune.smali
-+++ b/smali_classes6/com/samsung/android/vibrator/VibRune.smali
+diff --git a/smali_classes5/com/samsung/android/vibrator/VibRune.smali b/smali_classes5/com/samsung/android/vibrator/VibRune.smali
+index 2253e26..c39f73d 100644
+--- a/smali_classes5/com/samsung/android/vibrator/VibRune.smali
++++ b/smali_classes5/com/samsung/android/vibrator/VibRune.smali
 @@ -60,7 +60,7 @@
  
  .field public static final blacklist SUPPORT_VIBRATION_TAG:Z = true
@@ -32,8 +70,7 @@ index 9c2b5121..011fa696 100644
 -.field public static final blacklist SUPPORT_VIRTUAL_VIBRATION_SOUND:Z = true
 +.field public static final blacklist SUPPORT_VIRTUAL_VIBRATION_SOUND:Z = false
  
- .field private static blacklist mIsHapticEngineIndexSupported:Z = false
+ .field public static final blacklist TO_DO:Z = false
  
 -- 
-2.51.0
-
+2.43.0

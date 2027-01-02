@@ -7,7 +7,7 @@
 .method public constructor <init>()V
     .locals 3
 
-    invoke-direct {p0}, Lcom/android/settingslib/search/SearchIndexableResourcesMobile;-><init>()V
+    invoke-direct {p0}, Lcom/android/settingslib/search/SearchIndexableResourcesBase;-><init>()V
 
     new-instance v0, Lcom/android/settingslib/search/SearchIndexableData;
 

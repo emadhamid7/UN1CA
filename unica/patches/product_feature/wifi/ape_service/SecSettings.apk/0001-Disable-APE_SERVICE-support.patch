@@ -1,62 +1,64 @@
-From a7afd4e82aa6669c0a99c1e17af7d323a8cf8f66 Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Mon, 8 Sep 2025 22:22:19 +0200
+From ac97ecb3f1c6f652bde9408847b93eca304e3bba Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:50:38 +0530
 Subject: [PATCH] Disable APE_SERVICE support
 
 ---
- .../com/samsung/android/settings/wifi/WifiReset$1.smali       | 2 +-
+ .../com/samsung/android/settings/wifi/WifiReset.smali         | 4 +++-
  .../android/settings/wifi/advanced/WifiFeatureUtils.smali     | 2 +-
  .../settings/wifi/intelligent/ApePreferenceController.smali   | 4 ++--
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ 3 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/smali_classes3/com/samsung/android/settings/wifi/WifiReset$1.smali b/smali_classes3/com/samsung/android/settings/wifi/WifiReset$1.smali
-index 0b51b9571..1c02e7239 100644
---- a/smali_classes3/com/samsung/android/settings/wifi/WifiReset$1.smali
-+++ b/smali_classes3/com/samsung/android/settings/wifi/WifiReset$1.smali
-@@ -274,7 +274,7 @@
+diff --git a/smali_classes3/com/samsung/android/settings/wifi/WifiReset.smali b/smali_classes3/com/samsung/android/settings/wifi/WifiReset.smali
+index fda1298..cec7184 100644
+--- a/smali_classes3/com/samsung/android/settings/wifi/WifiReset.smali
++++ b/smali_classes3/com/samsung/android/settings/wifi/WifiReset.smali
+@@ -149,7 +149,9 @@
+     const/4 v4, 0x1
  
-     invoke-virtual {v1, v8, v7}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     .line 64
+-    invoke-static {v0, v2, v4}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
++    const/4 v5, 0x0
++
++    invoke-static {v0, v2, v5}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
  
--    sget-object v7, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-+    sget-object v7, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
- 
-     const-string v9, "ape"
- 
+     .line 65
+     sget-boolean v2, Lcom/samsung/android/settings/wifi/WifiReset;->SUPPORT_COMCAST_WIFI:Z
 diff --git a/smali_classes3/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali b/smali_classes3/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali
-index 4d1461b34..7bd04eed5 100644
+index 8297b24..1966fb8 100644
 --- a/smali_classes3/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali
 +++ b/smali_classes3/com/samsung/android/settings/wifi/advanced/WifiFeatureUtils.smali
-@@ -171,7 +171,7 @@
- 
-     invoke-virtual {v0, v1, p0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
- 
--    sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
-+    sget-object p0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
- 
+@@ -205,7 +205,7 @@
      const-string v1, "ape"
  
+     .line 66
+-    sget-object v4, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
++    sget-object v4, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+ 
+     invoke-virtual {v0, v1, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+ 
 diff --git a/smali_classes3/com/samsung/android/settings/wifi/intelligent/ApePreferenceController.smali b/smali_classes3/com/samsung/android/settings/wifi/intelligent/ApePreferenceController.smali
-index 265a02314..04b5e0f09 100644
+index 2fbfdcd..b32c53b 100644
 --- a/smali_classes3/com/samsung/android/settings/wifi/intelligent/ApePreferenceController.smali
 +++ b/smali_classes3/com/samsung/android/settings/wifi/intelligent/ApePreferenceController.smali
-@@ -4,7 +4,7 @@
- 
- 
+@@ -6,7 +6,7 @@
  # static fields
+ .field private static final DBG:Z
+ 
 -.field private static final SUPPORT_APE_SERVICE:Z = true
 +.field private static final SUPPORT_APE_SERVICE:Z = false
  
  .field private static final TAG:Ljava/lang/String; = "ConfigureWifiSettings.Ape"
  
-@@ -31,7 +31,7 @@
- .method public getAvailabilityStatus()I
+@@ -49,7 +49,7 @@
      .locals 0
  
+     .line 0
 -    const/4 p0, 0x0
 +    const/4 p0, 0x3
  
      return p0
  .end method
 -- 
-2.51.0
+2.43.0
 

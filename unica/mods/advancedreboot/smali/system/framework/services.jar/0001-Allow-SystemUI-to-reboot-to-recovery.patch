@@ -1,28 +1,20 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 04e0dcd72a3b74150fb05f74fee86bf99787e7d6 Mon Sep 17 00:00:00 2001
 From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
-Date: Sat, 2 Jan 2027 00:00:00 +0000
+Date: Sat, 2 Jan 2027 15:48:14 +0530
 Subject: [PATCH] Allow SystemUI to reboot to recovery
 
 ---
-diff --git a/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali b/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
-index 43b337a..e83351c 100644
---- a/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
-+++ b/smali_classes2/com/android/server/power/PowerManagerService$BinderService.smali
-@@ -3834,28 +3834,57 @@
+ .../PowerManagerService$BinderService.smali   | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+diff --git a/smali_classes3/com/android/server/power/PowerManagerService$BinderService.smali b/smali_classes3/com/android/server/power/PowerManagerService$BinderService.smali
+index bbc9522..80fc82c 100644
+--- a/smali_classes3/com/android/server/power/PowerManagerService$BinderService.smali
++++ b/smali_classes3/com/android/server/power/PowerManagerService$BinderService.smali
+@@ -10,6 +10,35 @@
  
-     move-object v4, p3
  
-     move-object v5, p4
- 
-     move-object v6, p5
- 
-     move-object v7, p6
- 
-     invoke-virtual/range {v0 .. v7}, Landroid/os/ShellCommand;->exec(Landroid/os/Binder;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;[Ljava/lang/String;Landroid/os/ShellCallback;Landroid/os/ResultReceiver;)I
- 
-     return-void
- .end method
- 
+ # direct methods
 +.method public static isRecoveryRebootFromSystemUi(Landroid/content/Context;Ljava/lang/String;)Z
 +    .locals 1
 +
@@ -32,7 +24,7 @@ index 43b337a..e83351c 100644
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_4
 +
 +    const-string/jumbo v0, "android.permission.STATUS_BAR_SERVICE"
 +
@@ -40,66 +32,34 @@ index 43b337a..e83351c 100644
 +
 +    move-result v0
 +
-+    if-nez v0, :cond_0
++    if-nez v0, :unica_4
 +
 +    const/4 v0, 0x1
 +
 +    return v0
 +
-+    :cond_0
++    :unica_4
 +    const/4 v0, 0x0
 +
 +    return v0
 +.end method
 +
- .method public final reboot(ZLjava/lang/String;Z)V
-     .locals 3
+ .method public static synthetic $r8$lambda$8t0MVWbUDgVK-u9_EN0YNBnD_T0(I)[Ljava/lang/String;
+     .locals 0
  
-     iget-object v0, p0, Lcom/android/server/power/PowerManagerService$BinderService;->this$0:Lcom/android/server/power/PowerManagerService;
+@@ -3478,6 +3507,12 @@
  
-     invoke-static {}, Lcom/android/server/power/PowerManagerService;->-$$Nest$smcallerInfoWithProcessName()Ljava/lang/String;
- 
-     move-result-object v1
- 
-     iput-object v1, v0, Lcom/android/server/power/PowerManagerService;->mShutdownOrRebootCaller:Ljava/lang/String;
- 
-     new-instance v0, Ljava/lang/StringBuilder;
- 
-     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-@@ -3926,28 +3955,34 @@
- 
-     invoke-static {v0}, Lcom/android/server/power/Slog;->dk(Ljava/lang/String;)V
- 
-     if-nez p2, :cond_0
- 
-     iget-object p2, p0, Lcom/android/server/power/PowerManagerService$BinderService;->this$0:Lcom/android/server/power/PowerManagerService;
- 
-     iget-object p2, p2, Lcom/android/server/power/PowerManagerService;->mShutdownOrRebootCaller:Ljava/lang/String;
- 
-     :cond_0
-     iget-object v0, p0, Lcom/android/server/power/PowerManagerService$BinderService;->this$0:Lcom/android/server/power/PowerManagerService;
- 
-     iget-object v0, v0, Lcom/android/server/power/PowerManagerService;->mContext:Landroid/content/Context;
+     move-result-object v0
  
 +    invoke-static {v0, p2}, Lcom/android/server/power/PowerManagerService$BinderService;->isRecoveryRebootFromSystemUi(Landroid/content/Context;Ljava/lang/String;)Z
 +
 +    move-result v1
 +
-+    if-nez v1, :cond_2
++    if-nez v1, :cond_3
 +
-     const-string/jumbo v1, "android.permission.REBOOT"
- 
-     const/4 v2, 0x0
+     const-string v1, "android.permission.RECOVERY"
  
      invoke-virtual {v0, v1, v2}, Landroid/content/Context;->enforceCallingOrSelfPermission(Ljava/lang/String;Ljava/lang/String;)V
- 
-     const-string/jumbo v0, "recovery"
- 
-     invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
- 
-     move-result v0
- 
-     if-nez v0, :cond_1
- 
 -- 
 2.43.0
+

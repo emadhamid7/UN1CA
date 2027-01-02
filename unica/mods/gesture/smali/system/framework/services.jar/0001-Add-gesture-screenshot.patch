@@ -1,27 +1,19 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Emad <198732144+emadhamid7@users.noreply.github.com>
-Date: Tue, 29 Dec 2026 18:15:00 +0530
+From 8d75b0abfffc4ef2f690efe2acf267808dbdafef Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:53:36 +0530
 Subject: [PATCH] Add gesture screenshot
 
-Swipe down with three fingers to take a screenshot, same as Power + Volume down.
-The switch is in Settings > Advanced features > Motions and gestures.
 ---
-diff --git a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
-index 76911cc..b41b78f 100644
---- a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
-+++ b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
-@@ -20309,6 +20309,8 @@
- .method public final systemBooted()V
-     .locals 4
- 
-+    invoke-static {p0}, Lcom/android/server/policy/GestureScreenshot;->start(Lcom/android/server/policy/PhoneWindowManager;)V
-+
-     invoke-virtual {p0}, Lcom/android/server/policy/PhoneWindowManager;->bindKeyguard()V
- 
-     iget-object v0, p0, Lcom/android/server/policy/PhoneWindowManager;->mLock:Ljava/lang/Object;
+ .../server/policy/GestureScreenshot.smali     | 173 ++++++++++
+ .../policy/GestureScreenshotReceiver.smali    | 310 ++++++++++++++++++
+ .../server/policy/PhoneWindowManager.smali    |   2 +
+ 3 files changed, 485 insertions(+)
+ create mode 100644 smali_classes2/com/android/server/policy/GestureScreenshot.smali
+ create mode 100644 smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali
+
 diff --git a/smali_classes2/com/android/server/policy/GestureScreenshot.smali b/smali_classes2/com/android/server/policy/GestureScreenshot.smali
 new file mode 100644
-index 0000000..34ea565
+index 0000000..4a0f75e
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/GestureScreenshot.smali
 @@ -0,0 +1,173 @@
@@ -200,10 +192,10 @@ index 0000000..34ea565
 +.end method
 diff --git a/smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali b/smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali
 new file mode 100644
-index 0000000..3dfd471
+index 0000000..c900695
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/GestureScreenshotReceiver.smali
-@@ -0,0 +1,308 @@
+@@ -0,0 +1,310 @@
 +.class public final Lcom/android/server/policy/GestureScreenshotReceiver;
 +.super Landroid/view/InputEventReceiver;
 +
@@ -450,7 +442,9 @@ index 0000000..3dfd471
 +
 +    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManager;->mExt:Lcom/android/server/policy/PhoneWindowManagerExt;
 +
-+    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManagerExt;->mWindowManagerFuncs:Lcom/android/server/wm/WindowManagerServiceExt;
++    iget-object v0, v0, Lcom/android/server/policy/PhoneWindowManagerExt;->mWindowManagerFuncs:Lcom/android/server/policy/WindowManagerPolicyExt$WindowManagerFuncs;
++
++    check-cast v0, Lcom/android/server/wm/WindowManagerServiceExt;
 +
 +    iget-object v0, v0, Lcom/android/server/wm/WindowManagerServiceExt;->mScreenshotController:Lcom/android/server/wm/WmScreenshotController;
 +
@@ -512,3 +506,19 @@ index 0000000..3dfd471
 +
 +    return-void
 +.end method
+diff --git a/smali_classes3/com/android/server/policy/PhoneWindowManager.smali b/smali_classes3/com/android/server/policy/PhoneWindowManager.smali
+index a4abca6..90ef1b2 100644
+--- a/smali_classes3/com/android/server/policy/PhoneWindowManager.smali
++++ b/smali_classes3/com/android/server/policy/PhoneWindowManager.smali
+@@ -18509,6 +18509,8 @@
+ .method public systemBooted()V
+     .locals 4
+ 
++    invoke-static {p0}, Lcom/android/server/policy/GestureScreenshot;->start(Lcom/android/server/policy/PhoneWindowManager;)V
++
+     .line 6863
+     invoke-virtual {p0}, Lcom/android/server/policy/PhoneWindowManager;->bindKeyguard()V
+ 
+-- 
+2.43.0
+

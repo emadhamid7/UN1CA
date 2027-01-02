@@ -1,49 +1,60 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Emad <198732144+emadhamid7@users.noreply.github.com>
-Date: Sun, 27 Dec 2026 14:39:58 +0530
+From b98917137431f67f58a5a0558badcb4f0b8be35f Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 15:55:04 +0530
 Subject: [PATCH] Add variable aperture button to Pro and Pro video modes
 
 ---
- .../camera/engine/core/CapabilityImpl.smali   |  14 +
- .../camera/engine/interfaces/Capability.smali |   3 +
+ .../engine/request/CapabilityImpl.smali       |  25 +
+ .../app/camera/interfaces/Capability.smali    |   3 +
  .../shootingmode/pro/ProPresenter.smali       |  16 +
  .../shootingmode/pro/ProVideoPresenter.smali  |  16 +
  .../shootingmode/pro/ProVideoView.smali       |  10 +
  .../app/camera/shootingmode/pro/ProView.smali |  10 +
- .../pro/VariableApertureButton.smali          | 938 ++++++++++++++++++
- 7 files changed, 1007 insertions(+)
- create mode 100644 smali_classes4/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali
+ .../pro/VariableApertureButton.smali          | 936 ++++++++++++++++++
+ 7 files changed, 1016 insertions(+)
+ create mode 100644 smali_classes3/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali
 
-diff --git a/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali b/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
-index 9a2edf73..ad2288bc 100644
---- a/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
-+++ b/smali_classes3/com/sec/android/app/camera/engine/core/CapabilityImpl.smali
-@@ -1865,6 +1865,20 @@
+diff --git a/smali_classes2/com/sec/android/app/camera/engine/request/CapabilityImpl.smali b/smali_classes2/com/sec/android/app/camera/engine/request/CapabilityImpl.smali
+index 721db23..61c04be 100644
+--- a/smali_classes2/com/sec/android/app/camera/engine/request/CapabilityImpl.smali
++++ b/smali_classes2/com/sec/android/app/camera/engine/request/CapabilityImpl.smali
+@@ -1137,6 +1137,31 @@
      return p0
  .end method
  
 +.method public getLensInfoAvailableApertures()[F
-+    .locals 0
++    .locals 1
 +
-+    iget-object p0, p0, Lcom/sec/android/app/camera/engine/core/CapabilityImpl;->mCamCapability:Lcom/samsung/android/camera/core2/CamCapability;
++    iget-object p0, p0, Lcom/sec/android/app/camera/engine/request/CapabilityImpl;->mCamCapability:Lcom/samsung/android/camera/core2/CamCapability;
 +
-+    iget-object p0, p0, Lcom/samsung/android/camera/core2/CamCapability;->i:Lcom/samsung/android/camera/core2/local/capability/LensCapability;
++    iget-object p0, p0, Lcom/samsung/android/camera/core2/CamCapability;->b:Landroid/hardware/camera2/CameraCharacteristics;
 +
-+    invoke-virtual {p0}, Lcom/samsung/android/camera/core2/local/capability/LensCapability;->b()[F
++    sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->LENS_INFO_AVAILABLE_APERTURES:Landroid/hardware/camera2/CameraCharacteristics$Key;
++
++    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
 +
 +    move-result-object p0
 +
++    check-cast p0, [F
++
++    if-nez p0, :cond_0
++
++    const/4 p0, 0x0
++
++    new-array p0, p0, [F
++
++    :cond_0
 +    return-object p0
 +.end method
 +
  .method public getLensInfoAvailableFocalLengths()[F
      .locals 0
  
-diff --git a/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali b/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali
-index e081cfa2..826ade82 100644
---- a/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali
-+++ b/smali_classes3/com/sec/android/app/camera/engine/interfaces/Capability.smali
-@@ -120,6 +120,9 @@
+diff --git a/smali_classes2/com/sec/android/app/camera/interfaces/Capability.smali b/smali_classes2/com/sec/android/app/camera/interfaces/Capability.smali
+index 667d418..9224f00 100644
+--- a/smali_classes2/com/sec/android/app/camera/interfaces/Capability.smali
++++ b/smali_classes2/com/sec/android/app/camera/interfaces/Capability.smali
+@@ -82,6 +82,9 @@
  .method public abstract getLensFacing()I
  .end method
  
@@ -53,37 +64,37 @@ index e081cfa2..826ade82 100644
  .method public abstract getLensInfoAvailableFocalLengths()[F
  .end method
  
-diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali
-index 766d4c56..ba2c8cd1 100644
---- a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali
-+++ b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali
-@@ -4106,6 +4106,12 @@
+diff --git a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali
+index ca2137a..19b161f 100644
+--- a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali
++++ b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProPresenter.smali
+@@ -3834,6 +3834,12 @@
  .method public onActivate()V
-     .locals 3
- 
-+    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mView:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$View;
-+
-+    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
-+
-+    invoke-static {v0, v1}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->setEngine(Ljava/lang/Object;Lcom/sec/android/app/camera/engine/interfaces/Engine;)V
-+
-     iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProPresenter;->mBasePresenter:Lcom/sec/android/app/camera/shootingmode/pro/ProBasePresenter;
- 
-     iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
-@@ -5315,6 +5321,12 @@
- .method public onStartPreviewPrepared(Lcom/sec/android/app/camera/interfaces/CameraId;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/engine/interfaces/Engine$MakerSettings;)V
      .locals 7
  
 +    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mView:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$View;
 +
-+    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
-+    invoke-static {v0, v1, p1, p2, p3}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->onStartPreview(Ljava/lang/Object;Lcom/sec/android/app/camera/engine/interfaces/Engine;Lcom/sec/android/app/camera/interfaces/CameraId;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/engine/interfaces/Engine$MakerSettings;)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->setEngine(Ljava/lang/Object;Lcom/sec/android/app/camera/interfaces/Engine;)V
++
+     iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProPresenter;->mBasePresenter:Lcom/sec/android/app/camera/shootingmode/pro/ProBasePresenter;
+ 
+     iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
+@@ -4944,6 +4950,12 @@
+ .method public onStartPreviewPrepared(ILcom/sec/android/app/camera/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Engine$MakerSettings;)V
+     .locals 7
+ 
++    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mView:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$View;
++
++    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
++
++    invoke-static {v0, v1, p1, p2, p3}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->onStartPreview(Ljava/lang/Object;Lcom/sec/android/app/camera/interfaces/Engine;ILcom/sec/android/app/camera/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Engine$MakerSettings;)V
 +
      iget-object p1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
  
      sget-object v0, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->SHUTTER_SPEED:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
-@@ -5868,6 +5880,10 @@
+@@ -5514,6 +5526,10 @@
  .method public resetProSetting()V
      .locals 2
  
@@ -94,37 +105,37 @@ index 766d4c56..ba2c8cd1 100644
      const-string v0, "ProPresenter"
  
      const-string v1, "resetProSetting"
-diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali
-index 8cb94521..6f97960a 100644
---- a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali
-+++ b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali
-@@ -5292,6 +5292,12 @@
+diff --git a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali
+index 3d3b800..8221272 100644
+--- a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali
++++ b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoPresenter.smali
+@@ -4272,6 +4272,12 @@
  .method public onActivate()V
-     .locals 3
+     .locals 6
  
 +    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mView:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$View;
 +
-+    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
-+    invoke-static {v0, v1}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->setEngine(Ljava/lang/Object;Lcom/sec/android/app/camera/engine/interfaces/Engine;)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->setEngine(Ljava/lang/Object;Lcom/sec/android/app/camera/interfaces/Engine;)V
 +
      iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProVideoPresenter;->mBasePresenter:Lcom/sec/android/app/camera/shootingmode/pro/ProBasePresenter;
  
-     iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
-@@ -6934,6 +6940,12 @@
- .method public onStartPreviewPrepared(Lcom/sec/android/app/camera/interfaces/CameraId;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/engine/interfaces/Engine$MakerSettings;)V
+     iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
+@@ -6066,6 +6072,12 @@
+ .method public onStartPreviewPrepared(ILcom/sec/android/app/camera/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Engine$MakerSettings;)V
      .locals 7
  
 +    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mView:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$View;
 +
-+    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iget-object v1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
-+    invoke-static {v0, v1, p1, p2, p3}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->onStartPreview(Ljava/lang/Object;Lcom/sec/android/app/camera/engine/interfaces/Engine;Lcom/sec/android/app/camera/interfaces/CameraId;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/engine/interfaces/Engine$MakerSettings;)V
++    invoke-static {v0, v1, p1, p2, p3}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->onStartPreview(Ljava/lang/Object;Lcom/sec/android/app/camera/interfaces/Engine;ILcom/sec/android/app/camera/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Engine$MakerSettings;)V
 +
      iget-object p1, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModePresenter;->mCameraSettings:Lcom/sec/android/app/camera/interfaces/CameraSettings;
  
      sget-object v0, Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;->SHUTTER_SPEED:Lcom/sec/android/app/camera/interfaces/CameraSettings$Key;
-@@ -7456,6 +7468,10 @@
+@@ -6635,6 +6647,10 @@
  .method public resetProSetting()V
      .locals 2
  
@@ -135,13 +146,13 @@ index 8cb94521..6f97960a 100644
      const-string v0, "ProVideoPresenter"
  
      const-string v1, "resetProSetting"
-diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali
-index c5eccf31..ca8035e3 100644
---- a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali
-+++ b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali
-@@ -1756,6 +1756,10 @@
+diff --git a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali
+index 4da9c60..737dfb7 100644
+--- a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali
++++ b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProVideoView.smali
+@@ -1021,6 +1021,10 @@
  .method public initialize()V
-     .locals 3
+     .locals 2
  
 +    const-string v0, "video"
 +
@@ -150,7 +161,7 @@ index c5eccf31..ca8035e3 100644
      iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeView;->mPresenter:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$Presenter;
  
      check-cast v0, Lcom/sec/android/app/camera/shootingmode/pro/ProVideoContract$Presenter;
-@@ -2349,6 +2353,8 @@
+@@ -1843,6 +1847,8 @@
  .method public setPreviewRect(Landroid/graphics/Rect;)V
      .locals 0
  
@@ -158,25 +169,25 @@ index c5eccf31..ca8035e3 100644
 +
      iput-object p1, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProVideoView;->mPreviewRect:Landroid/graphics/Rect;
  
-     invoke-direct {p0}, Lcom/sec/android/app/camera/shootingmode/pro/ProVideoView;->updateProManualSettingPosition()V
-@@ -2673,6 +2679,10 @@
+     return-void
+@@ -2033,6 +2039,10 @@
  .method public updateOrientation()V
-     .locals 3
+     .locals 2
  
 +    iget v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeView;->mOrientation:I
 +
 +    invoke-static {p0, v0}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->rotate(Landroid/view/ViewGroup;I)V
 +
-     iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProVideoView;->mViewBinding:LD2/a4;
+     iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProVideoView;->mViewBinding:Lp4/u7;
  
-     iget-object v0, v0, LD2/a4;->d:Lcom/sec/android/app/camera/shootingmode/pro/manualsetting/expandedpanel/ExpandedPanelView;
-diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProView.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProView.smali
-index c0445add..b5f58f7c 100644
---- a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProView.smali
-+++ b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/ProView.smali
-@@ -1743,6 +1743,10 @@
+     iget-object v0, v0, Lp4/u7;->f:Lcom/sec/android/app/camera/shootingmode/pro/procontrolpanel/ProControlPanelView;
+diff --git a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProView.smali b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProView.smali
+index 6f2f30f..b343fe2 100644
+--- a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProView.smali
++++ b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/ProView.smali
+@@ -886,6 +886,10 @@
  .method public initialize()V
-     .locals 3
+     .locals 2
  
 +    const-string v0, "photo"
 +
@@ -185,7 +196,7 @@ index c0445add..b5f58f7c 100644
      iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeView;->mPresenter:Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeContract$Presenter;
  
      check-cast v0, Lcom/sec/android/app/camera/shootingmode/pro/ProContract$Presenter;
-@@ -2360,6 +2364,8 @@
+@@ -1544,6 +1548,8 @@
  .method public setPreviewRect(Landroid/graphics/Rect;)V
      .locals 0
  
@@ -194,23 +205,23 @@ index c0445add..b5f58f7c 100644
      iput-object p1, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProView;->mPreviewRect:Landroid/graphics/Rect;
  
      iget-boolean p1, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProView;->mIsInterval:Z
-@@ -2725,6 +2731,10 @@
+@@ -1812,6 +1818,10 @@
  .method public updateOrientation()V
-     .locals 3
+     .locals 2
  
 +    iget v0, p0, Lcom/sec/android/app/camera/shootingmode/abstraction/AbstractShootingModeView;->mOrientation:I
 +
 +    invoke-static {p0, v0}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->rotate(Landroid/view/ViewGroup;I)V
 +
-     iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProView;->mViewBinding:LD2/E3;
+     iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/ProView;->mViewBinding:Lp4/g7;
  
-     iget-object v0, v0, LD2/E3;->d:Lcom/sec/android/app/camera/shootingmode/pro/manualsetting/expandedpanel/ExpandedPanelView;
-diff --git a/smali_classes4/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali
+     iget-object v0, v0, Lp4/g7;->g:Lcom/sec/android/app/camera/shootingmode/pro/procontrolpanel/ProControlPanelView;
+diff --git a/smali_classes3/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali
 new file mode 100644
-index 00000000..0c464bd4
+index 0000000..8409a4c
 --- /dev/null
-+++ b/smali_classes4/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali
-@@ -0,0 +1,938 @@
++++ b/smali_classes3/com/sec/android/app/camera/shootingmode/pro/VariableApertureButton.smali
+@@ -0,0 +1,936 @@
 +.class public final Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;
 +.super Landroid/widget/TextView;
 +
@@ -234,7 +245,7 @@ index 00000000..0c464bd4
 +
 +.field private mCollapsedPanelId:I
 +
-+.field private volatile mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++.field private volatile mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
 +.field private volatile mIndex:I
 +
@@ -429,7 +440,7 @@ index 00000000..0c464bd4
 +
 +    invoke-direct {v3, v0, p1}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 +
-+    const-string v4, "collapsed_panel"
++    const-string v4, "pro_control_panel"
 +
 +    invoke-static {v0, v4}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->getId(Landroid/content/Context;Ljava/lang/String;)I
 +
@@ -437,7 +448,7 @@ index 00000000..0c464bd4
 +
 +    iput v4, v3, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mCollapsedPanelId:I
 +
-+    const-string v4, "shutter_area_guideline"
++    const-string v4, "pro_control_panel"
 +
 +    invoke-static {v0, v4}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->getId(Landroid/content/Context;Ljava/lang/String;)I
 +
@@ -447,7 +458,7 @@ index 00000000..0c464bd4
 +
 +    const/4 v0, 0x0
 +
-+    iput v0, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->startToStart:I
++    iput v0, v2, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->endToEnd:I
 +
 +    const/high16 v0, 0x40c00000    # 6.0f
 +
@@ -463,7 +474,7 @@ index 00000000..0c464bd4
 +
 +    float-to-int v0, v0
 +
-+    invoke-virtual {v2, v0}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->setMarginStart(I)V
++    invoke-virtual {v2, v0}, Landroidx/constraintlayout/widget/ConstraintLayout$LayoutParams;->setMarginEnd(I)V
 +
 +    iget v0, v3, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mCollapsedPanelId:I
 +
@@ -636,7 +647,7 @@ index 00000000..0c464bd4
 +    goto :goto_0
 +.end method
 +
-+.method public static onStartPreview(Ljava/lang/Object;Lcom/sec/android/app/camera/engine/interfaces/Engine;Lcom/sec/android/app/camera/interfaces/CameraId;Lcom/sec/android/app/camera/engine/interfaces/Capability;Lcom/sec/android/app/camera/engine/interfaces/Engine$MakerSettings;)V
++.method public static onStartPreview(Ljava/lang/Object;Lcom/sec/android/app/camera/interfaces/Engine;ILcom/sec/android/app/camera/interfaces/Capability;Lcom/sec/android/app/camera/interfaces/Engine$MakerSettings;)V
 +    .locals 5
 +
 +    invoke-static {p0}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->find(Ljava/lang/Object;)Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;
@@ -671,7 +682,7 @@ index 00000000..0c464bd4
 +    return-void
 +
 +    :cond_0
-+    invoke-interface {p3}, Lcom/sec/android/app/camera/engine/interfaces/Capability;->getLensInfoAvailableApertures()[F
++    invoke-interface {p3}, Lcom/sec/android/app/camera/interfaces/Capability;->getLensInfoAvailableApertures()[F
 +
 +    move-result-object v0
 +
@@ -687,7 +698,7 @@ index 00000000..0c464bd4
 +
 +    move-result-object v3
 +
-+    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
++    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 +
 +    move-result-object v3
 +
@@ -723,9 +734,7 @@ index 00000000..0c464bd4
 +
 +    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    sget-object v2, Lcom/sec/android/app/camera/interfaces/CameraId;->BACK:Lcom/sec/android/app/camera/interfaces/CameraId;
-+
-+    if-ne p2, v2, :cond_1
++    if-nez p2, :cond_1
 +
 +    array-length v2, v0
 +
@@ -738,7 +747,7 @@ index 00000000..0c464bd4
 +    :cond_1
 +    if-eqz p1, :cond_2
 +
-+    iput-object p1, v1, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iput-object p1, v1, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
 +    :cond_2
 +    iput-object v0, v1, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mApertures:[F
@@ -755,7 +764,7 @@ index 00000000..0c464bd4
 +
 +    move-result-object v2
 +
-+    invoke-interface {p4, v0, v2}, Lcom/sec/android/app/camera/engine/interfaces/Engine$MakerSettings;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
++    invoke-interface {p4, v0, v2}, Lcom/sec/android/app/camera/interfaces/Engine$MakerSettings;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Object;)V
 +
 +    :cond_3
 +    invoke-virtual {v1}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->postInvalidate()V
@@ -862,13 +871,13 @@ index 00000000..0c464bd4
 +
 +    invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 +
-+    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
 +    instance-of v0, v0, Lcom/sec/android/app/camera/engine/CommonEngine;
 +
 +    if-eqz v0, :cond_1
 +
-+    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iget-object v0, p0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
 +    check-cast v0, Lcom/sec/android/app/camera/engine/CommonEngine;
 +
@@ -894,7 +903,7 @@ index 00000000..0c464bd4
 +
 +    move-result-object v1
 +
-+    iget-object v2, p0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iget-object v2, p0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
 +    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 +
@@ -909,7 +918,7 @@ index 00000000..0c464bd4
 +    goto :goto_1
 +.end method
 +
-+.method public static setEngine(Ljava/lang/Object;Lcom/sec/android/app/camera/engine/interfaces/Engine;)V
++.method public static setEngine(Ljava/lang/Object;Lcom/sec/android/app/camera/interfaces/Engine;)V
 +    .locals 1
 +
 +    invoke-static {p0}, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->find(Ljava/lang/Object;)Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;
@@ -918,7 +927,7 @@ index 00000000..0c464bd4
 +
 +    if-eqz v0, :cond_0
 +
-+    iput-object p1, v0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/engine/interfaces/Engine;
++    iput-object p1, v0, Lcom/sec/android/app/camera/shootingmode/pro/VariableApertureButton;->mEngine:Lcom/sec/android/app/camera/interfaces/Engine;
 +
 +    :cond_0
 +    return-void
@@ -1149,3 +1158,6 @@ index 00000000..0c464bd4
 +
 +    goto :goto_2
 +.end method
+-- 
+2.43.0
+

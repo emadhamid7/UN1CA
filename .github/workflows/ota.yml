@@ -27,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: ota
+  group: ota-${{ github.ref }}
 
 jobs:
   publish:

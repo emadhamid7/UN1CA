@@ -117,7 +117,9 @@
 
     move-result-object p0
 
-    invoke-static {p0, v0, v1}, Lcom/android/settings/Utils;->buildSummaryString(Ljava/lang/String;Ljava/util/List;I)Ljava/lang/String;
+    const/4 v2, 0x0
+
+    invoke-static {v2, v0, v1, p0}, Lcom/android/settings/Utils;->buildSummaryString(Landroid/content/Context;Ljava/util/List;ILjava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 

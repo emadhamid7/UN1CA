@@ -1,39 +1,91 @@
-From d3ec7ba1147d0c19fa934726b3f1acea0289445e Mon Sep 17 00:00:00 2001
-From: Salvo Giangreco <giangrecosalvo9@gmail.com>
-Date: Sat, 30 Aug 2025 15:36:27 +0200
+From 92548b4c472150098fc383b8eebe3a7f311ad5ee Mon Sep 17 00:00:00 2001
+From: emadhamid7 <198732144+emadhamid7@users.noreply.github.com>
+Date: Wed, 5 Jun 2024 22:57:32 +0200
 Subject: [PATCH] Disable ACH ringtone support
 
 ---
- smali_classes6/com/samsung/android/audio/Rune.smali       | 2 +-
- smali_classes6/com/samsung/android/vibrator/VibRune.smali | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../com/samsung/android/audio/Rune.smali      |  6 +++--
+ .../samsung/android/vibrator/VibRune.smali    | 22 +++++++++----------
+ 2 files changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/smali_classes6/com/samsung/android/audio/Rune.smali b/smali_classes6/com/samsung/android/audio/Rune.smali
-index da0fff18..67f0c356 100644
---- a/smali_classes6/com/samsung/android/audio/Rune.smali
-+++ b/smali_classes6/com/samsung/android/audio/Rune.smali
-@@ -435,7 +435,7 @@
- 
+diff --git a/smali_classes5/com/samsung/android/audio/Rune.smali b/smali_classes5/com/samsung/android/audio/Rune.smali
+index 7bd23de..37fe289 100644
+--- a/smali_classes5/com/samsung/android/audio/Rune.smali
++++ b/smali_classes5/com/samsung/android/audio/Rune.smali
+@@ -452,9 +452,11 @@
      sput-boolean v2, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_SOUND_THEME:Z
  
--    sput-boolean v2, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_ACH_RINGTONE:Z
-+    sput-boolean v1, Lcom/samsung/android/audio/Rune;->SEC_AUDIO_SUPPORT_ACH_RINGTONE:Z
+     .line 78
+-    const-string v0, "ACH"
++    const-string v0, ""
  
-     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-    invoke-virtual {v0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++    const-string v3, "ACH"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
  
-diff --git a/smali_classes6/com/samsung/android/vibrator/VibRune.smali b/smali_classes6/com/samsung/android/vibrator/VibRune.smali
-index 9c2b5121..cf1c264f 100644
---- a/smali_classes6/com/samsung/android/vibrator/VibRune.smali
-+++ b/smali_classes6/com/samsung/android/vibrator/VibRune.smali
-@@ -8,7 +8,7 @@
+     move-result v0
  
- .field public static final blacklist SUPPORT_4D_VIBRATION:Z = true
+diff --git a/smali_classes5/com/samsung/android/vibrator/VibRune.smali b/smali_classes5/com/samsung/android/vibrator/VibRune.smali
+index 2253e26..46bc62c 100644
+--- a/smali_classes5/com/samsung/android/vibrator/VibRune.smali
++++ b/smali_classes5/com/samsung/android/vibrator/VibRune.smali
+@@ -84,7 +84,9 @@
+     .line 44
+     const-string v1, "ACH"
  
--.field public static final blacklist SUPPORT_ACH:Z = true
-+.field public static final blacklist SUPPORT_ACH:Z = false
+-    invoke-virtual {v1, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++    const-string v2, ""
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
  
- .field public static final blacklist SUPPORT_ALWAYS_VIBRATE:Z
+     move-result v1
+ 
+@@ -95,9 +97,9 @@
+ 
+     move-result-object v1
+ 
+-    const-string v2, "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DC_MOTOR_HAPTIC_FEEDBACK"
++    const-string v3, "SEC_FLOATING_FEATURE_AUDIO_SUPPORT_DC_MOTOR_HAPTIC_FEEDBACK"
+ 
+-    invoke-virtual {v1, v2}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
++    invoke-virtual {v1, v3}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
+ 
+     move-result v1
+ 
+@@ -108,15 +110,15 @@
+ 
+     move-result-object v1
+ 
+-    const-string v2, "CountryISO"
++    const-string v3, "CountryISO"
+ 
+-    invoke-virtual {v1, v2}, Lcom/samsung/android/feature/SemCscFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
++    invoke-virtual {v1, v3}, Lcom/samsung/android/feature/SemCscFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+-    const-string v2, "JP"
++    const-string v3, "JP"
+ 
+-    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++    invoke-virtual {v3, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+ 
+     move-result v1
+ 
+@@ -127,11 +129,9 @@
+ 
+     move-result-object v1
+ 
+-    const-string v2, "CscFeature_SystemUI_ConfigDndExceptionPackage"
+-
+-    const-string v3, ""
++    const-string v3, "CscFeature_SystemUI_ConfigDndExceptionPackage"
+ 
+-    invoke-virtual {v1, v2, v3}, Lcom/samsung/android/feature/SemCscFeature;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-virtual {v1, v3, v2}, Lcom/samsung/android/feature/SemCscFeature;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
  
 -- 
-2.51.0
-
+2.43.0

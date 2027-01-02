@@ -146,10 +146,142 @@
     return-object p0
 .end method
 
+.method public static getListHorizontalPadding(Landroid/content/Context;)I
+    .locals 3
+
+    const-class v0, Landroid/view/WindowManager;
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/view/WindowManager;
+
+    if-eqz v0, :cond_2
+
+    invoke-interface {v0}, Landroid/view/WindowManager;->getCurrentWindowMetrics()Landroid/view/WindowMetrics;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/graphics/Rect;
+
+    invoke-virtual {v0}, Landroid/view/WindowMetrics;->getBounds()Landroid/graphics/Rect;
+
+    move-result-object v0
+
+    invoke-direct {v1, v0}, Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V
+
+    invoke-virtual {v1}, Landroid/graphics/Rect;->width()I
+
+    move-result v0
+
+    int-to-float v0, v0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
+
+    div-float/2addr v0, v2
+
+    invoke-virtual {v1}, Landroid/graphics/Rect;->height()I
+
+    move-result v1
+
+    int-to-float v1, v1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object v2
+
+    iget v2, v2, Landroid/util/DisplayMetrics;->density:F
+
+    div-float/2addr v1, v2
+
+    const v2, 0x44134000    # 589.0f
+
+    cmpl-float v2, v0, v2
+
+    if-ltz v2, :cond_0
+
+    const v2, 0x446fc000    # 959.0f
+
+    cmpg-float v2, v0, v2
+
+    if-gtz v2, :cond_0
+
+    const v2, 0x43cd8000    # 411.0f
+
+    cmpl-float v1, v1, v2
+
+    if-ltz v1, :cond_0
+
+    const v1, 0x3d8f5c29    # 0.07f
+
+    mul-float/2addr v0, v1
+
+    goto :goto_0
+
+    :cond_0
+    const/high16 v1, 0x44700000    # 960.0f
+
+    cmpl-float v1, v0, v1
+
+    if-ltz v1, :cond_1
+
+    const/high16 v1, 0x44520000    # 840.0f
+
+    sub-float/2addr v0, v1
+
+    const/high16 v1, 0x40000000    # 2.0f
+
+    div-float/2addr v0, v1
+
+    goto :goto_0
+
+    :cond_1
+    const/high16 v0, 0x41200000    # 10.0f
+
+    goto :goto_0
+
+    :cond_2
+    const/4 v0, 0x0
+
+    :goto_0
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    const/4 v1, 0x1
+
+    invoke-static {v1, v0, p0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
+
+    move-result p0
+
+    float-to-int p0, p0
+
+    return p0
+.end method
+
 .method public static getResourceId(Ljava/lang/String;Ljava/lang/String;)I
     .locals 3
 
-    sget-object v0, Lcom/android/settings/overlay/FeatureFactoryImpl;->_appContext:Lcom/android/settings/SettingsApplication;
+    invoke-static {}, Lcom/android/settings/overlay/FeatureFactory;->getAppContext()Landroid/content/Context;
+
+    move-result-object v0
 
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
