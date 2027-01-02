@@ -48,8 +48,9 @@ SMALI_PATCH "system" "system/framework/services.jar" \
 # Spoof ROT/IntegrityStatus in Knox Matrix
 if [ -f "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" ]; then
     LOG "- Downloading latest Knox Matrix app"
-    DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.kmxservice")" \
-        "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk"
+    DOWNLOAD_GALAXY_STORE_APP "com.samsung.android.kmxservice" \
+        "$WORK_DIR/system/system/priv-app/KmxService/KmxService.apk" || \
+        LOG "\033[0;33m! Not available for this One UI version, keeping the stock app\033[0m"
     SMALI_PATCH "system" "system/priv-app/KmxService/KmxService.apk" \
         "smali/com/samsung/android/kmxservice/common/util/RootOfTrust.smali" "return" \
         'getVerifiedBootState()I' '0'

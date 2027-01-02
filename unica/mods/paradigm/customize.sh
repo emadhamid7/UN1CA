@@ -45,5 +45,6 @@ LOG_STEP_OUT
 
 # Game Booster
 LOG "- Downloading latest Game Booster app"
-DOWNLOAD_FILE "$(GET_GALAXY_STORE_DOWNLOAD_URL "com.samsung.android.game.gametools")" \
-    "$WORK_DIR/system/system/priv-app/GameTools_Dream/GameTools_Dream.apk"
+DOWNLOAD_GALAXY_STORE_APP "com.samsung.android.game.gametools" \
+    "$WORK_DIR/system/system/priv-app/GameTools_Dream/GameTools_Dream.apk" || \
+    LOG "\033[0;33m! Not available for this One UI version, keeping the stock app\033[0m"

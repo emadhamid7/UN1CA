@@ -90,6 +90,8 @@ GET_GALAXY_STORE_DOWNLOAD_URL()
     # Galaxy S22 Ultra GBL_OPENX
     # Galaxy S25 Ultra KOR_SINGLEX
     DEVICES=("SM-S938B" "SM-S901E" "SM-S938N")
+    # Some apps are not offered to these devices with an older One UI version, try the source device too
+    [ "$SOURCE_FIRMWARE" ] && DEVICES+=("$(cut -d "/" -f 1 <<< "$SOURCE_FIRMWARE")")
 
     OS="$(GET_PROP "system" "ro.build.version.sdk")"
     ONEUI="$(GET_PROP "system" "ro.build.version.oneui")"
@@ -140,6 +142,25 @@ GET_GALAXY_STORE_DOWNLOAD_URL()
     done
 
     LOGE "No download URI found for app \"$PACKAGE\""
+    return 1
+}
+
+# DOWNLOAD_GALAXY_STORE_APP "<package name/id>" "<output path>"
+# Downloads the desired app from Samsung servers. Returns 1 and keeps the existing file when the app is not available.
+DOWNLOAD_GALAXY_STORE_APP()
+{
+    _CHECK_NON_EMPTY_PARAM "PACKAGE" "$1" || return 1
+    _CHECK_NON_EMPTY_PARAM "OUTPUT" "$2" || return 1
+
+    local URL
+    URL="$(GET_GALAXY_STORE_DOWNLOAD_URL "$1" 2> /dev/null)" || return 1
+
+    if DOWNLOAD_FILE "$URL" "$2.tmp" && unzip -tqq "$2.tmp" &> /dev/null; then
+        mv -f "$2.tmp" "$2"
+        return 0
+    fi
+
+    rm -f "$2.tmp"
     return 1
 }
 
